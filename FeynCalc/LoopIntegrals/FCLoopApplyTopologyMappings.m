@@ -230,7 +230,7 @@ FCLoopApplyTopologyMappings[expr_, {mappings_List, toposRaw_List}, OptionsPatter
 			FCPrint[1, "FCLoopApplyTopologyMappings: Done checking for the remaining loop momenta, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
 		];
 
-		If[	OptionValue[Collecting],
+		If[	OptionValue[Collecting] && optFCLoopCreateRulesToGLI,
 			FCPrint[1,"FCLoopApplyTopologyMappings: Collecting w.r.t. GLIs.", FCDoControl->optVerbose];
 			time = AbsoluteTime[];
 			res = Collect2[res,GLI,Factoring->optFactoring,TimeConstrained->optTimeConstrained,IsolateNames->optIsolateNames,
