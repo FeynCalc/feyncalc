@@ -68,7 +68,7 @@ FCAttachTypesettingRule[nu,"\[Nu]"];
 
 
 diags = InsertFields[CreateTopologies[2, 1 -> 1,
-		ExcludeTopologies -> {Tadpoles}], {V[1]} -> {V[1]},
+		ExcludeTopologies -> {Tadpoles,WFCorrections}], {V[1]} -> {V[1]},
 	InsertionLevel -> {Particles},Model -> FileNameJoin[{modelDir,"QCD-EPEM"}],
 GenericModel -> FileNameJoin[{modelDir,"QCD-EPEM"}],
 	ExcludeParticles -> {F[4], F[3, {2|3}],V[1]}];
@@ -139,7 +139,7 @@ amp[1] = (eQ^2 (3/2)^2 projector amp[0]) // Contract[#, FCParallelize -> True] &
 	FCParallelize -> True,Names->alderTopos2L];
 
 
-subTopos=FCLoopFindSubtopologies[topos];
+subTopos=FCLoopFindSubtopologies[topos,FCParallelize->True];
 
 
 mappings = FCLoopFindTopologyMappings[topos,PreferredTopologies->subTopos, FCParallelize -> True];
