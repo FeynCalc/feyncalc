@@ -114,7 +114,8 @@ Block[{	intConst, previousResult, tmp, time,
 ];
 
 integrateEquation[matrix_, previousResults_, intConstants_,var_,from_,to_] :=
+	(
 	(FCIteratedIntegral[#, var, from, to] & /@ ((matrix.previousResults))) + intConstants
-
+	);
 
 End[]
