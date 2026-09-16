@@ -60,6 +60,9 @@ FCFeynmanPrepare::failmsg =
 The problem reads: `1`"
 
 Begin["`Package`"]
+
+applyFRH;
+
 End[]
 
 Begin["`FCFeynmanPrepare`Private`"]
@@ -130,11 +133,22 @@ FCFeynmanPrepare[gli_, topo_FCTopology, opts:OptionsPattern[]] :=
 
 		optFinalSubstitutions = Join[OptionValue[FinalSubstitutions],topo[[5]]];
 
+		(*
+		Applying FRH to something like SPD[p,p]->0 when SPD[p]=0; was already set
+		via DownValues leads to weird rules like 0->0. To avoid this we use a helper
+		function applyFRH instead.
+
+		applyFRH[x_List,heads_]
+		*)
+
 		If[	!OptionValue[FCI],
 			optFinalSubstitutions = FCI[optFinalSubstitutions]
 		];
 
-		optFinalSubstitutions = FCI@FRH[optFinalSubstitutions];
+		optFinalSubstitutions = applyFRH[optFinalSubstitutions,{Pair,CartesianPair,TemporalPair,SP,SPD,CSP,CSPD}];
+
+
+		FCPrint[1, "FCFeynmanPrepare: Final substitutions: ", optFinalSubstitutions, FCDoControl -> fcszVerbose];
 
 		If[	!FreeQ[int,lmomsHead],
 			lmoms = Join[Cases2[int,lmomsHead],topo[[3]]],
@@ -200,7 +214,9 @@ FCFeynmanPrepare[glis_, topos:{__FCTopology}, opts:OptionsPattern[]] :=
 			finalSubstitutions = FCI[finalSubstitutions]
 		];
 
-		finalSubstitutions = FCI@FRH[finalSubstitutions];
+		finalSubstitutions = applyFRH[finalSubstitutions,{Pair,CartesianPair,TemporalPair,SP,SPD,CSP,CSPD}];
+
+		FCPrint[1, "FCFeynmanPrepare: Final substitutions: ", finalSubstitutions, FCDoControl -> fcszVerbose];
 
 		FCPrint[1, "FCFeynmanPrepare: Intermediate steps done, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->fcszVerbose];
 
@@ -232,7 +248,7 @@ FCFeynmanPrepare[toposRaw: {__FCTopology}, opts:OptionsPattern[]]:=
 	];
 
 FCFeynmanPrepare[topoRaw_FCTopology, opts:OptionsPattern[]] :=
-	Block[{topo,optFinalSubstitutions},
+	Block[{topo,topoKinematics,optFinalSubstitutions},
 
 		If[	OptionValue[FCVerbose]===False,
 			fcszVerbose=$VeryVerbose,
@@ -241,7 +257,7 @@ FCFeynmanPrepare[topoRaw_FCTopology, opts:OptionsPattern[]] :=
 			];
 		];
 
-		optFinalSubstitutions	= OptionValue[FinalSubstitutions];
+		optFinalSubstitutions	= Join[OptionValue[FinalSubstitutions],topoRaw[[5]]];
 
 		FCPrint[1,"FCFeynmanPrepare: Entry point: single topology.", FCDoControl->fcszVerbose];
 
@@ -250,11 +266,14 @@ FCFeynmanPrepare[topoRaw_FCTopology, opts:OptionsPattern[]] :=
 			{topo,optFinalSubstitutions} = FCI[{topoRaw,optFinalSubstitutions}]
 		];
 
+		optFinalSubstitutions = applyFRH[optFinalSubstitutions,{Pair,CartesianPair,TemporalPair,SP,SPD,CSP,CSPD}];
+
+		FCPrint[1, "FCFeynmanPrepare: Final substitutions: ", optFinalSubstitutions, FCDoControl -> fcszVerbose];
+
 		If[	!FCLoopValidTopologyQ[topo],
 			Message[FCFeynmanPrepare::failmsg, "The supplied topology is incorrect."];
 			Abort[]
 		];
-		optFinalSubstitutions = Join[optFinalSubstitutions,FCI@FRH[topo[[5]]]];
 
 		FCFeynmanPrepare[topo[[2]], topo[[3]], Join[{FCI->True,FinalSubstitutions->optFinalSubstitutions},
 			FilterRules[{opts}, Except[FCI | FinalSubstitutions]]]]
@@ -604,6 +623,17 @@ FCFeynmanPrepare[expr_/;FreeQ[expr,{GLI,FCTopology}], lmomsRaw_List /; !OptionQ[
 		res
 ];
 
+applyFRH[x_List,heads_List]:=
+	applyFRH[#,heads]&/@x;
+
+applyFRH[x_Rule,heads_List]:=
+	Block[{tmp},
+		tmp = FRH[x];
+		If[	TrueQ[!MemberQ[heads,Head[tmp[[1]]]]],
+			x,
+			tmp
+		]
+	];
 
 
 evalAr[] = 1;

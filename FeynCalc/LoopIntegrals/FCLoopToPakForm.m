@@ -112,6 +112,10 @@ FCLoopToPakForm[expr_, lmomsRaw_/; !OptionQ[lmomsRaw], OptionsPattern[]] :=
 		FCPrint[3, "FCLoopToPakForm: and: ", lmomsRaw, FCDoControl -> optVerbose];
 
 
+		optFinalSubstitutions = FeynCalc`Package`applyFRH[optFinalSubstitutions,{Pair,CartesianPair,TemporalPair,SP,SPD,CSP,CSPD,TC}];
+
+		FCPrint[1, "FCLoopToPakForm: Calling FCFeynmanPrepare.", FCDoControl -> optVerbose];
+
 		If[	OptionValue[FCI],
 			{ex, lmoms} = {expr,lmomsRaw},
 			{ex, lmoms, optFinalSubstitutions} = FCI[{expr, lmomsRaw, optFinalSubstitutions}]
