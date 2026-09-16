@@ -109,8 +109,7 @@ FCLoopCreateFactorizingRules[expr_, toposRaw:{__FCTopology}, OptionsPattern[]] :
 		factorizedInts	= Extract[tmp,posFactorizing];
 		FCPrint[1,"FCLoopCreateFactorizingRules: Done extracting factorizing integrals, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
 
-		time=AbsoluteTime[];
-		FCPrint[1,"FCLoopCreateFactorizingRules: Applying FCLoopToGLI." , FCDoControl->optVerbose];
+
 		uniqueInts = Cases2[factorizedInts,loopInt];
 
 		FCPrint[3,"FCLoopCreateFactorizingRules: Unique integrals: ", uniqueInts , FCDoControl->optVerbose];
@@ -135,6 +134,9 @@ FCLoopCreateFactorizingRules[expr_, toposRaw:{__FCTopology}, OptionsPattern[]] :
 		];
 
 		tmp=Transpose[uniqueInts/.loopInt->List];
+
+		time=AbsoluteTime[];
+		FCPrint[1,"FCLoopCreateFactorizingRules: Applying FCLoopToGLI." , FCDoControl->optVerbose];
 
 		{aux,topos} = FCLoopToGLI[tmp[[1]],tmp[[2]],FinalSubstitutions->tmp[[3]],Names->OptionValue[Names],Unique->OptionValue[Unique],FCParallelize->optFCParallelize];
 		FCPrint[1, "FCLoopCreateFactorizingRules: FCLoopToGLI done, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];

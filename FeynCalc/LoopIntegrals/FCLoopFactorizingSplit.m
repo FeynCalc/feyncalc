@@ -328,6 +328,8 @@ removeUnusedMomenta[{int_, lmoms_List}, uniqueMomenta_, optVerbose_] :=
 		(*	Some of the loop momentum combinations can be immediately discarded by observing
 			that they do not appear in all propagators
 		*)
+
+		(*subsets = subsets/.lmoms:>Unevaluated[Sequence[]];*)
 		FCPrint[4, "FCLoopFactorizingSplit: removeUnusedMomenta: Raw loop momentum candidates: ", subsets, FCDoControl -> optVerbose];
 		subsets = Map[If[SelectFree[int,#]===1,
 				#,
@@ -339,6 +341,14 @@ removeUnusedMomenta[{int_, lmoms_List}, uniqueMomenta_, optVerbose_] :=
 					Throw[#]
 		];) &, subsets]];
 		lmomsToNullify = SelectFree[lmoms, res];
+
+		FCPrint[4, "FCLoopFactorizingSplit: removeUnusedMomenta: Loop momenta to nullify: ", lmomsToNullify, FCDoControl -> optVerbose];
+
+		(*subsets=SelectFree[subsets,lmoms];*)
+		If[lmomsToNullify===lmoms,
+			Return[{int,lmoms}]
+		];
+
 		If[	res==={},
 			Message[FCLoopFactorizingSplit::failmsg,"Something went wrong when trying to determine the loop momenta to keep"];
 			Abort[]
