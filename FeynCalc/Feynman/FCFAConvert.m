@@ -103,18 +103,18 @@ FCFAConvert[(FeynArts`FAFeynAmpList)[infos__][diags___], OptionsPattern[]] :=
 				repRulePolVectors,inMoms,outMoms,liNames,polVecs,loopMoms,dim,
 				sunNames, sunfNames, repRuleSUNIndices, repRuleSUNFIndices,
 				prefactor, inFAMoms, outFAMoms, loopFAMoms, lorentzIndices,
-				sunIndices, sunfIndices, sumOverInds, check},
+				sunIndices, sunfIndices, sumOverInds, check, optDropSumOver},
 
-		inMoms		= OptionValue[IncomingMomenta];
-		outMoms		= OptionValue[OutgoingMomenta];
-		loopMoms	= OptionValue[LoopMomenta];
-		liNames		= OptionValue[LorentzIndexNames];
-		sunNames	= OptionValue[SUNIndexNames];
-		sunfNames	= OptionValue[SUNFIndexNames];
-		polVecs		= OptionValue[TransversePolarizationVectors];
-		dim			= OptionValue[ChangeDimension];
-		prefactor	= OptionValue[Prefactor];
-
+		inMoms			= OptionValue[IncomingMomenta];
+		outMoms			= OptionValue[OutgoingMomenta];
+		loopMoms		= OptionValue[LoopMomenta];
+		liNames			= OptionValue[LorentzIndexNames];
+		sunNames		= OptionValue[SUNIndexNames];
+		sunfNames		= OptionValue[SUNFIndexNames];
+		polVecs			= OptionValue[TransversePolarizationVectors];
+		dim				= OptionValue[ChangeDimension];
+		prefactor		= OptionValue[Prefactor];
+		optDropSumOver	= OptionValue[DropSumOver];
 
 		repRuleMomenta = {};
 		repRuleLorentzIndices={};
@@ -140,6 +140,11 @@ FCFAConvert[(FeynArts`FAFeynAmpList)[infos__][diags___], OptionsPattern[]] :=
 		diagsConverted = FCPrepareFAAmp[diagsConverted,UndoChiralSplittings->OptionValue[UndoChiralSplittings],SMP->OptionValue[SMP],
 			FeynAmpDenominatorCombine->OptionValue[FeynAmpDenominatorCombine], DropIndexSum->OptionValue[DropIndexSum]];
 
+
+		If[	OptionValue[InitialSubstitutions]=!={},
+			diagsConverted = diagsConverted //. OptionValue[InitialSubstitutions]
+		];
+
 		diagsConverted = prefactor diagsConverted;
 
 		(*
@@ -150,16 +155,22 @@ FCFAConvert[(FeynArts`FAFeynAmpList)[infos__][diags___], OptionsPattern[]] :=
 			contain color deltas for quark-boson vertices (except for QCD vertices), it is important
 			to warn the	user who wants to remove SumOver in such diagrams.
 		 *)
-		If[	OptionValue[DropSumOver],
+		If[	optDropSumOver=!=False,
 			If[	!FreeQ[diagsConverted,FeynArts`SumOver],
-				sumOverInds=Cases[diagsConverted,FeynArts`SumOver[a_,__]:>a,Infinity]//Union;
+				If[	optDropSumOver===True,
+					sumOverInds=Cases[diagsConverted,FeynArts`SumOver[a_,__]:>a,Infinity]//Union,
+					sumOverInds=Cases[diagsConverted,FeynArts`SumOver[a_,__]/;MemberQ[optDropSumOver,Head[a]]:>a,Infinity]//Union
+				];
 				check = Map[Function[x,Map[Count[x,#,Infinity]&,sumOverInds]],diagsConverted];
 				If[!FreeQ[check,1],
 					Message[FCFAConvert::sumOverWarn];
 					FCPrint[0, "FCFAConvert: Affected diagrams: ", Position[check, x_ /; ! FreeQ[x, 1]]]
 				]
 			];
-			diagsConverted = diagsConverted/.FeynArts`SumOver[___]:> 1
+			If[	optDropSumOver===True,
+				diagsConverted = diagsConverted/.FeynArts`SumOver[___]:> 1,
+				diagsConverted = diagsConverted/.FeynArts`SumOver[head_[__],__]/; MemberQ[optDropSumOver,head]:> 1
+			]
 		];
 
 
@@ -233,9 +244,6 @@ FCFAConvert[(FeynArts`FAFeynAmpList)[infos__][diags___], OptionsPattern[]] :=
 			Dispatch[repRuleSUNFIndices] /. repRulePolVectors;
 
 
-		If[	OptionValue[InitialSubstitutions]=!={},
-			diagsConverted = diagsConverted /. OptionValue[InitialSubstitutions]
-		];
 
 		If[	OptionValue[ChangeDimension]=!=False,
 			diagsConverted= ChangeDimension[diagsConverted,dim]
