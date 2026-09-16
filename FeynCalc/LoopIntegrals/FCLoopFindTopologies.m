@@ -54,6 +54,7 @@ Options[FCLoopFindTopologies] = {
 	ExtraPropagators			 -> {},
 	FCE							 -> False,
 	FCI 						 -> False,
+	FeynAmpDenominatorExplicit	 -> False,
 	FCParallelize				 -> True,
 	FCLoopBasisOverdeterminedQ	 -> True,
 	FCLoopGetKinematicInvariants -> True,
@@ -708,9 +709,18 @@ FCLoopFindTopologies[expr_, lmoms_List, OptionsPattern[]] :=
 				time=AbsoluteTime[];
 				FCPrint[1,"FCLoopFindTopologies: Collecting w.r.t the unique denominators.", FCDoControl->optVerbose];
 				exFinal = Collect2[exFinal,GLI,Factoring->optFactoring,IsolateNames->OptionValue[IsolateNames],IsolateFast->OptionValue[IsolateFast],
-				Head->optHead];
+				Head->optHead, FCParallelize-> optFCParallelize];
 				FCPrint[1, "FCLoopFindTopologies: Done collecting w.r.t the unique denominators, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
 		];
+
+		If[	OptionValue[FeynAmpDenominatorExplicit],
+			time=AbsoluteTime[];
+			FCPrint[1,"FCLoopFindTopologies: Applying FeynAmpDenominatorExplicit.", FCDoControl->optVerbose];
+			exFinal = FeynAmpDenominatorExplicit[exFinal,FCI->True];
+			FCPrint[1, "FCLoopFindTopologies: Done applying FeynAmpDenominatorExplicit, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
+		];
+
+
 
 		If[Head[ex]=!=List && Head[exFinal]===List && Length[exFinal]===1,
 			exFinal=First[exFinal]
