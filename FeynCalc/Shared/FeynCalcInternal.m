@@ -47,10 +47,164 @@ tmp1::usage="";
 tmp2::usage="";
 holdDOT::usage="";
 
+
+fciRules = {
+	SpinorU 			:> tospinor,
+	SpinorUBar			:> tospinor,
+	SpinorV				:> tospinorv,
+	SpinorVBar			:> tospinorv,
+
+	SpinorUD 			:> tospinorD,
+	SpinorUBarD			:> tospinorD,
+	SpinorVD			:> tospinorvD,
+	SpinorVBarD			:> tospinorvD,
+
+	SUNF 				:> tosunf,
+	MetricTensor 		:> metricT,
+	DiracMatrix		  	:> diracM,
+	DiracSlash			:> diracS,
+	DIDelta				:> didelta,
+	PIDelta				:> pidelta,
+	FourVector			:> fourV,
+
+	SD					:> sdeltacont,
+	SDF					:> sfdeltacont,
+	SUNDelta			:> sdeltacont,
+	SUNFDelta			:> sfdeltacont,
+	SUND				:> tosund,
+	SUNDeltaContract	:> sdeltacontr,
+	SUNFDeltaContract	:> sfdeltacontr,
+	SUNT 				:> sunTint,
+	SUNTF 				:> sunTFint,
+
+	SFAD 				:> sfadint,
+	FAD 				:> fadint,
+	GFAD 				:> gfadint,
+	CFAD 				:> cfadint,
+
+	FVD 				:> fvd,
+	FVE 				:> fve,
+	FV 					:> fv,
+
+	DCHN 				:> dchn,
+	PCHN 				:> pchn,
+
+	LeviCivita 			:> levicivita,
+	LC 					:> lc,
+	LCD 				:> lcd,
+
+	MT 					:> mt,
+	MTD 				:> mtd,
+	MTE 				:> mte,
+
+	GA 					:> ga,
+	GAD 				:> gad,
+	GAE 				:> gae,
+	GS 					:> gs,
+	GSD 				:> gsd,
+	GSE 				:> gse,
+
+	SP 					:> sp,
+	SPD 				:> spd,
+	SPE				 	:> spe,
+
+
+	Hold[SP]			:> spHold,
+	Hold[SPD]			:> spdHold,
+	Hold[SPE]		 	:> speHold,
+
+	TC 					:> tc,
+	CV 					:> cv,
+	CVD 				:> cvd,
+	CVE 				:> cve,
+
+	KD					:> kd,
+	KDD 				:> kdd,
+	KDE 				:> kde,
+
+	CSP 				:> csp,
+	CSPD 				:> cspd,
+	CSPE 				:> cspe,
+
+	Hold[CSP]			:> cspHold,
+	Hold[CSPD]			:> cspdHold,
+	Hold[CSPE]		 	:> cspeHold,
+
+	CLC 				:> clc,
+	CLCD 				:> clcd,
+
+	TGA 				:> tga,
+	CGA 				:> cga,
+	CGAD 				:> cgad,
+	CGAE 				:> cgae,
+
+	CGS 				:> cgs,
+	CGSD 				:> cgsd,
+	CGSE 				:> cgse,
+
+	SI 					:> si,
+	SID 				:> sid,
+	SIE 				:> sie,
+
+	SIS 				:> sis,
+	SISD				:> sisd,
+	SISE 				:> sise,
+
+	CSI 				:> csi,
+	CSID 				:> csid,
+	CSIE 				:> csie,
+
+	CSIS 				:> csis,
+	CSISD 				:> csisd,
+	CSISE 				:> csise,
+
+	LCPP 				:> lcpp,
+
+	GSLP 				:> gslp,
+	GSLN 				:> gsln,
+	GSLR 				:> gslr,
+	GSLPD 				:> gslpd,
+	GSLND 				:> gslnd,
+	GSLRD 				:> gslrd,
+
+	GALP 				:> galp,
+	GALN 				:> galn,
+	GALR 				:> galr,
+	GALPD				:> galpd,
+	GALND 				:> galnd,
+	GALRD 				:> galrd,
+
+	FVLP 				:> fvlp,
+	FVLN 				:> fvln,
+	FVLR 				:> fvlr,
+	FVLPD 				:> fvlpd,
+	FVLND 				:> fvlnd,
+	FVLRD 				:> fvlrd,
+
+
+	MTLP 				:> mtlp,
+	MTLN 				:> mtln,
+	MTLR 				:> mtlr,
+	MTLPD 				:> mtlpd,
+	MTLND 				:> mtlnd,
+	MTLRD 				:> mtlrd,
+
+
+	SPLP 				:> splp,
+	SPLN 				:> spln,
+	SPLR 				:> splr,
+	SPLPD 				:> splpd,
+	SPLND			 	:> splnd,
+	SPLRD 				:> splrd
+};
+
+fciHeads = First/@fciRules;
+
 FCI = FeynCalcInternal;
 
 Options[FeynCalcInternal] = {
-	FinalSubstitutions -> {}
+	FinalSubstitutions	-> {},
+	MaxIterations		-> 20
 };
 
 SetAttributes[FeynCalcInternal, HoldFirst];
@@ -70,183 +224,49 @@ sdeltacontr[a_, b_] :=
 sfdeltacontr[a_, b_] :=
 	SUNFDeltaContract[SUNFIndex[a], SUNFIndex[b]];
 
+FeynCalcInternal[expr_, OptionsPattern[]] :=
+	Block[{rules, reversedRules, optFinalSubstitutions, res},
 
-FeynCalcInternal[x_, opts___Rule] :=
-	Block[{ru, revru, uru},
-		uru = FinalSubstitutions /. {opts} /. Options[FeynCalcInternal];
-		uru = Flatten[{uru}];
+		optFinalSubstitutions = OptionValue[FinalSubstitutions];
 
-		ru =  Join[	{
-
-			SpinorU 			:> tospinor,
-			SpinorUBar			:> tospinor,
-			SpinorV				:> tospinorv,
-			SpinorVBar			:> tospinorv,
-
-			SpinorUD 			:> tospinorD,
-			SpinorUBarD			:> tospinorD,
-			SpinorVD			:> tospinorvD,
-			SpinorVBarD			:> tospinorvD,
-
-			SUNF 				:> tosunf,
-			MetricTensor 		:> metricT,
-			DiracMatrix		  	:> diracM,
-			DiracSlash			:> diracS,
-			DIDelta				:> didelta,
-			PIDelta				:> pidelta,
-			FourVector			:> fourV,
-
-			SD					:> sdeltacont,
-			SDF					:> sfdeltacont,
-			SUNDelta			:> sdeltacont,
-			SUNFDelta			:> sfdeltacont,
-			SUND				:> tosund,
-			SUNDeltaContract	:> sdeltacontr,
-			SUNFDeltaContract	:> sfdeltacontr,
-			SUNT 				:> sunTint,
-			SUNTF 				:> sunTFint,
-
-			SFAD 				:> sfadint,
-			FAD 				:> fadint,
-			GFAD 				:> gfadint,
-			CFAD 				:> cfadint,
-
-			FVD 				:> fvd,
-			FVE 				:> fve,
-			FV 					:> fv,
-
-			DCHN 				:> dchn,
-			PCHN 				:> pchn,
-
-			LeviCivita 			:> levicivita,
-			LC 					:> lc,
-			LCD 				:> lcd,
-
-			MT 					:> mt,
-			MTD 				:> mtd,
-			MTE 				:> mte,
-
-			GA 					:> ga,
-			GAD 				:> gad,
-			GAE 				:> gae,
-			GS 					:> gs,
-			GSD 				:> gsd,
-			GSE 				:> gse,
-
-			SP 					:> sp,
-			SPD 				:> spd,
-			SPE				 	:> spe,
-
-			TC 					:> tc,
-			CV 					:> cv,
-			CVD 				:> cvd,
-			CVE 				:> cve,
-
-			KD					:> kd,
-			KDD 				:> kdd,
-			KDE 				:> kde,
-
-			CSP 				:> csp,
-			CSPD 				:> cspd,
-			CSPE 				:> cspe,
-
-			CLC 				:> clc,
-			CLCD 				:> clcd,
-
-			TGA 				:> tga,
-			CGA 				:> cga,
-			CGAD 				:> cgad,
-			CGAE 				:> cgae,
-
-			CGS 				:> cgs,
-			CGSD 				:> cgsd,
-			CGSE 				:> cgse,
-
-			SI 					:> si,
-			SID 				:> sid,
-			SIE 				:> sie,
-
-			SIS 				:> sis,
-			SISD				:> sisd,
-			SISE 				:> sise,
-
-			CSI 				:> csi,
-			CSID 				:> csid,
-			CSIE 				:> csie,
-
-			CSIS 				:> csis,
-			CSISD 				:> csisd,
-			CSISE 				:> csise,
-
-			LCPP 				:> lcpp,
-
-
-			GSLP 				:> gslp,
-			GSLN 				:> gsln,
-			GSLR 				:> gslr,
-			GSLPD 				:> gslpd,
-			GSLND 				:> gslnd,
-			GSLRD 				:> gslrd,
-
-			GALP 				:> galp,
-			GALN 				:> galn,
-			GALR 				:> galr,
-			GALPD				:> galpd,
-			GALND 				:> galnd,
-			GALRD 				:> galrd,
-
-			FVLP 				:> fvlp,
-			FVLN 				:> fvln,
-			FVLR 				:> fvlr,
-			FVLPD 				:> fvlpd,
-			FVLND 				:> fvlnd,
-			FVLRD 				:> fvlrd,
-
-
-			MTLP 				:> mtlp,
-			MTLN 				:> mtln,
-			MTLR 				:> mtlr,
-			MTLPD 				:> mtlpd,
-			MTLND 				:> mtlnd,
-			MTLRD 				:> mtlrd,
-
-
-			SPLP 				:> splp,
-			SPLN 				:> spln,
-			SPLR 				:> splr,
-			SPLPD 				:> splpd,
-			SPLND			 	:> splnd,
-			SPLRD 				:> splrd
+		rules =  Join[
+			{
+				LC[a___][b___]			:> lcl[{a},{b}],
+				LCD[a___][b___]			:> lcdl[{a},{b}],
+				CLC[a___][b___]			:> clcl[{a},{b}],
+				CLCD[a___][b___] 		:> clcdl[{a},{b}],
+				LeviCivita[a___][b___]	:> levicivital[{a},{b}]
 			},
+			fciRules,
 			{ScalarProduct :> scalarP},
 			{Dot -> DOT},
 			{ChiralityProjector[1] :> DiracGamma[6]},
 			{ChiralityProjector[-1] :> DiracGamma[7]}
 		];
 
-		revru = Map[Reverse, ru];
+		reversedRules = Map[Reverse, rules];
 
-		If[uru =!={},
-				ru = Join[ru,uru]
+		If[optFinalSubstitutions =!={},
+				rules = Join[rules,optFinalSubstitutions]
 		];
 
-		If[ru =!={}, ReplaceRepeated[x//.{
-			LC[a___][b___] :> lcl[{a},{b}],
-			LCD[a___][b___] :> lcdl[{a},{b}],
-			CLC[a___][b___] :> clcl[{a},{b}],
-			CLCD[a___][b___] :> clcdl[{a},{b}],
-			LeviCivita[a___][b___] :> levicivital[{a},{b}]}, Dispatch[ru], MaxIterations -> 20] /.
-				{mt :> MT,
-				fv :>  FV} /. Dispatch[revru], x
-		]
+		If[	FreeQ2[expr,Join[{LC,LCD,CLC,CLCD,LeviCivita},fciHeads,{ScalarProduct,ChiralityProjector}]],
+			Return[expr]
+		];
+
+		res =  ReplaceRepeated[expr, Dispatch[rules], MaxIterations -> OptionValue[MaxIterations]];
+
+		res = res /. Dispatch[reversedRules];
+
+		res
 	];
 
 loin1[x_,___] :=
 	x;
 
-metricT[ x_, y_,op_:{} ] :=
-	Pair[ LorentzIndex[x,Dimension/.op/.Options[MetricTensor] ],
-	LorentzIndex[y,Dimension/.op/.Options[MetricTensor] ];						];
+metricT[x_, y_,op_:{} ] :=
+	Pair[LorentzIndex[x,Dimension/.op/.Options[MetricTensor] ],
+		LorentzIndex[y,Dimension/.op/.Options[MetricTensor] ]];
 
 metricT[a_ b_, opt___] :=
 	metricT[a, b, opt];
@@ -584,12 +604,42 @@ spd[a_,b_] :=
 spe[a_,b_] :=
 	Pair[Momentum[a, D-4], Momentum[b,D-4]];
 
+spHold[a_,b_] :=
+	Hold[Pair][Momentum[a], Momentum[b]];
+spdHold[a_,b_] :=
+	Hold[Pair][Momentum[a, D], Momentum[b,D]];
+speHold[a_,b_] :=
+	Hold[Pair][Momentum[a, D-4], Momentum[b,D-4]];
+
+spHold[a_] :=
+	Hold[Pair][Momentum[a], Momentum[a]];
+spdHold[a_] :=
+	Hold[Pair][Momentum[a, D], Momentum[a,D]];
+speHold[a_] :=
+	Hold[Pair][Momentum[a, D-4], Momentum[a,D-4]];
+
+
 csp[a_,b_] :=
 	CartesianPair[CartesianMomentum[a], CartesianMomentum[b]];
 cspd[a_,b_] :=
 	CartesianPair[CartesianMomentum[a, D-1], CartesianMomentum[b,D-1]];
 cspe[a_,b_] :=
 	CartesianPair[CartesianMomentum[a, D-4], CartesianMomentum[b,D-4]];
+
+cspHold[a_,b_] :=
+	Hold[CartesianPair][CartesianMomentum[a], CartesianMomentum[b]];
+cspdHold[a_,b_] :=
+	Hold[CartesianPair][CartesianMomentum[a, D-1], CartesianMomentum[b,D-1]];
+cspeHold[a_,b_] :=
+	Hold[CartesianPair][CartesianMomentum[a, D-4], CartesianMomentum[b,D-4]];
+
+
+cspHold[a_] :=
+	Hold[CartesianPair][CartesianMomentum[a], CartesianMomentum[a]];
+cspdHold[a_] :=
+	Hold[CartesianPair][CartesianMomentum[a, D-1], CartesianMomentum[a,D-1]];
+cspeHold[a_] :=
+	Hold[CartesianPair][CartesianMomentum[a, D-4], CartesianMomentum[a,D-4]];
 
 fvd[a_,b_] :=
 	Pair[Momentum[a, D], LorentzIndex[b,D]];
