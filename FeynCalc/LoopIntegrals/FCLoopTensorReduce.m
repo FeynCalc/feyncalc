@@ -351,13 +351,7 @@ FCLoopTensorReduce[expr_, toposRaw_List, OptionsPattern[]] :=
 
 				ltrHoldNames = FCMakeSymbols[ltrHold, Range[1, $KernelCount], List];
 				With[{vvv = ltrHoldNames},ParallelEvaluate[FCContext`FCLoopTensorReduce`ltrHoldNames= vvv;,DistributedContexts -> None]];
-				res = Collect2[res, LorentzIndex, Factoring -> False, IsolateNames -> ltrHoldNames, IsolateFast -> True, FCParallelize->True]
-				(*res = Collect2[res, LorentzIndex, Factoring -> ltrHold, FCParallelize->optFCParallelize];
-				ruLHS = Cases2[res, ltrHold];
-				ruRHS = Table[ltrHoldAbb[i], {i, 1, Length[ruLHS]}];
-				ruAbb = Thread[Rule[ruLHS, ruRHS]];
-				ruRev =	(Reverse/@ruAbb) /. ltrHold -> Identity;
-				res = res /. Dispatch[ruAbb]*),
+				res = Collect2[res, LorentzIndex, Factoring -> False, IsolateNames -> ltrHoldNames, IsolateFast -> True, FCParallelize->True],
 				res = Collect2[res, LorentzIndex, Factoring -> False, IsolateNames -> ltrHold, IsolateFast -> True]
 			];
 			FCPrint[1, "FCLoopTensorReduce: Collecting done, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
@@ -381,7 +375,7 @@ FCLoopTensorReduce[expr_, toposRaw_List, OptionsPattern[]] :=
 		If[	OptionValue[Collecting],
 			time=AbsoluteTime[];
 			FCPrint[1,"FCLoopTensorReduce: Applying Collect2.", FCDoControl->optVerbose];
-			res = Collect2[res,loopMoms,Factoring->OptionValue[Factoring],TimeConstrained->OptionValue[TimeConstrained], FCParallelize->optFCParallelize];
+			res = Collect2[res,loopMoms,Factoring->optFactoring,TimeConstrained->optTimeConstrained, FCParallelize->optFCParallelize];
 			FCPrint[1, "FCLoopTensorReduce: Collect2 done, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
 		];
 
