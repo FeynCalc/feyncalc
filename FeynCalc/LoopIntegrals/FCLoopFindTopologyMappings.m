@@ -116,7 +116,8 @@ FCLoopFindTopologyMappings[toposRaw:{__FCTopology}, OptionsPattern[]] :=
 			preferredIDs, finalMappings, list, topoIDs, mappedTopoIDs, unmappedTopoIDs,
 			relevantTopoIDs, optFinalSubstitutions, allTopos, relevantTopos, optSubtopologyMarker,
 			bigTopos, subTopos, tmp, rulesSubtopoToTopo, optInitialSubstitutions, optMomentum,
-			optFCParallelize, optVerbose, assoc, mappingIDs, selectorFun, duplicates, optSelect},
+			optFCParallelize, optVerbose, assoc, mappingIDs, selectorFun, duplicates, optSelect,
+			verboseFCLoopFindIntegralMappings},
 
 		If[	OptionValue[FCVerbose] === False,
 			optVerbose = $VeryVerbose,
@@ -124,14 +125,14 @@ FCLoopFindTopologyMappings[toposRaw:{__FCTopology}, OptionsPattern[]] :=
 			optVerbose = OptionValue[FCVerbose]];
 		];
 
-		optPreferredTopologies 					= OptionValue[PreferredTopologies];
-		optFinalSubstitutions 					= OptionValue[FinalSubstitutions];
-		optSubtopologyMarker 					= OptionValue[SubtopologyMarker];
-		optInitialSubstitutions					= OptionValue[InitialSubstitutions];
-		optMomentum								= OptionValue[Momentum];
-		optFCParallelize						= OptionValue[FCParallelize];
+		optPreferredTopologies 										= OptionValue[PreferredTopologies];
+		optFinalSubstitutions 											= OptionValue[FinalSubstitutions];
+		optSubtopologyMarker 										= OptionValue[SubtopologyMarker];
+		optInitialSubstitutions											= OptionValue[InitialSubstitutions];
+		optMomentum														= OptionValue[Momentum];
+		optFCParallelize														= OptionValue[FCParallelize];
 		optFCVerboseFCLoopFindMomentumShifts	= OptionValue["FCVerboseFCLoopFindMomentumShifts"];
-		optSelect								= OptionValue[Select];
+		optSelect																	= OptionValue[Select];
 
 		FCPrint[1, "FCLoopFindTopologyMappings: Entering.", FCDoControl -> optVerbose];
 		FCPrint[3, "FCLoopFindTopologyMappings: Entering with: ", toposRaw[[All,1]], FCDoControl -> optVerbose];
@@ -196,8 +197,12 @@ FCLoopFindTopologyMappings[toposRaw:{__FCTopology}, OptionsPattern[]] :=
 
 		time=AbsoluteTime[];
 		FCPrint[1, "FCLoopFindTopologyMappings: Calling FCLoopFindIntegralMappings.", FCDoControl -> optVerbose];
+		If[	optVerbose===-1,
+				verboseFCLoopFindIntegralMappings= -1,
+				verboseFCLoopFindIntegralMappings = 0
+		];
 		pakMappings = FCLoopFindIntegralMappings[allTopos, FCI->True, FinalSubstitutions->optFinalSubstitutions,
-			List->True, LightPak -> OptionValue[LightPak], FCParallelize->optFCParallelize, Select->optSelect];
+			List->True, LightPak -> OptionValue[LightPak], FCParallelize->optFCParallelize, Select->optSelect, FCVerbose -> optVerbose];
 		FCPrint[1, "FCLoopFindTopologyMappings: FCLoopFindIntegralMappings done, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
 
 		time=AbsoluteTime[];
