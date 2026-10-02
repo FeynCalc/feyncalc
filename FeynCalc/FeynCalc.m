@@ -30,7 +30,7 @@ If[ ($VersionNumber < 10.0) && StringFreeQ[$Version, "Mathics"],
 ];
 
 (*    Set the version number    *)
-FeynCalc`$FeynCalcVersion = "10.2.1";
+FeynCalc`$FeynCalcVersion = "10.2.2";
 
 fcGlobalToFeynCalc[varG_String, defaultVal_]:=
 	fcGlobalToFeynCalc[varG, varG, defaultVal];
