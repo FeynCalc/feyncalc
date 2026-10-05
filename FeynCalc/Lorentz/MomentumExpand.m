@@ -115,7 +115,8 @@ momExpand[ex_, head_, optMomentum_]:=
 	Block[{listOrig,listEval,repRule},
 		listOrig = Cases2[ex,head];
 		listEval = listOrig/. head -> momSplit[head, optMomentum] /. head -> expandVec[head] /. linearizeVec -> head /. noexpand -> Identity;
-		repRule = Thread[Rule[listOrig,listEval]];
+		(*this fixes issues with patterns *)
+		repRule = Thread[Rule[Verbatim/@listOrig,listEval]];
 		(ex /. Dispatch[repRule])
 	];
 
@@ -130,12 +131,14 @@ momSplit[head_, moms_List][a_,dim___]:=
 
 (*
 	Since the following functions cannot be normally assigned downvalues, they
-	are safe for memoization.
+	are safe for memoization. But we should not memoize patterns!
 *)
+expandVec[head_][y_,dim___] /; FCPatternFreeQ[{head,y,dim}] :=
+      expandVec[head][y,dim] =
+      Distribute[linearizeVec[Expand[ExpandAll[y], head], hold[dim]]] /. hold->Sequence;
 
-
-expandVec[head_][y_,dim___] :=	expandVec[head][y,dim] =
-	Distribute[linearizeVec[Expand[ExpandAll[y], head], hold[dim]]] /. hold->Sequence;
+expandVec[head_][y_,dim___] /; !FCPatternFreeQ[{head,y,dim}] :=
+      Distribute[linearizeVec[Expand[ExpandAll[y], head], hold[dim]]] /. hold->Sequence;
 
 linearizeVec[n_?NumberQ z_, dim___] :=
 	n linearizeVec[z, dim];

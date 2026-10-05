@@ -44,8 +44,8 @@ FeynAmpDenominator[
 	 Momentum[k1, D] + Momentum[gkin*meta*n*u0b, D] -
 	  Momentum[meta*nb*u0b, D]/2,
 	 0, -2*gkin*meta^2*u0b^2, {1, 1}]]}, {k1, k2}, {n,
-nb}, {Hold[SPD][n] -> 0, Hold[SPD][nb] -> 0,
-Hold[SPD][n, nb] -> 2}, {}]}"},
+nb}, {Hold[Pair][Momentum[n, D], Momentum[n, D]] -> 0, Hold[Pair][Momentum[nb, D], Momentum[nb, D]] -> 0,
+Hold[Pair][Momentum[n, D], Momentum[nb, D]] -> 2}, {}]}"},
 {"fcstFCLoopReplaceQuadraticEikonalPropagators-ID2",
 "FCLoopReplaceQuadraticEikonalPropagators[{FCTopology[pfrTopo226, \
 {SFAD[{{k2, 0}, {0, 1}, 1}], SFAD[{{k1, 0}, {0, 1}, 1}], SFAD[{{k1 - \
@@ -91,8 +91,8 @@ FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] - \
 (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, -2*gkin*meta^2*u0b, {1, \
 1}]], FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, \
 D] - (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, \
--2*gkin*meta^2*u0b^2, {1, 1}]]}, {k1, k2}, {n, nb}, {Hold[SPD][n] -> \
-0, Hold[SPD][nb] -> 0, Hold[SPD][n, nb] -> 2}, {}]}"},
+-2*gkin*meta^2*u0b^2, {1, 1}]]}, {k1, k2}, {n, nb}, {Hold[Pair][Momentum[n, D], Momentum[n, D]] -> \
+0, Hold[Pair][Momentum[nb, D], Momentum[nb, D]] -> 0, Hold[Pair][Momentum[n, D], Momentum[nb, D]] -> 2}, {}]}"},
 {"fcstFCLoopReplaceQuadraticEikonalPropagators-ID3",
 "FCLoopReplaceQuadraticEikonalPropagators[{FCTopology[preTopoDia2,{\
 SFAD[{{k2,0},{0,1},1}],SFAD[{{k1,0},{0,1},1}],SFAD[{{0,k2.nb},{2*gkin*\
@@ -121,7 +121,7 @@ FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + k2, D] \
 - gkin*meta*Momentum[n, D], 0, 0, {1, 1}]], \
 FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] - \
 gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]}, {k1, k2}, {n, \
-nb}, {Hold[SPD][n] -> 0, Hold[SPD][nb] -> 0, Hold[SPD][n, nb] -> 2}, \
+nb}, {Hold[Pair][Momentum[n, D], Momentum[n, D]] -> 0, Hold[Pair][Momentum[nb, D], Momentum[nb, D]] -> 0, Hold[Pair][Momentum[n, D], Momentum[nb, D]] -> 2}, \
 {}]}"},
 {"fcstFCLoopReplaceQuadraticEikonalPropagators-ID4",
 "FCLoopReplaceQuadraticEikonalPropagators[{FCTopology[preTopoDia3,{\
@@ -155,6 +155,6 @@ FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] + \
 FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - k2, D] \
 + (meta*Momentum[2*gkin*n - 2*gkin*n*u0b - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b + 2*gkin*meta^2*u0b^2, {1, 1}]]}, {k1, k2}, {n, \
-nb}, {Hold[SPD][n] -> 0, Hold[SPD][nb] -> 0, Hold[SPD][n, nb] -> 2}, \
+nb}, {Hold[Pair][Momentum[n, D], Momentum[n, D]] -> 0, Hold[Pair][Momentum[nb, D], Momentum[nb, D]] -> 0, Hold[Pair][Momentum[n, D], Momentum[nb, D]] -> 2}, \
 {}]}"}
 })

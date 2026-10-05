@@ -347,12 +347,12 @@ m[p3,D],Momentum[p3,D]]->0,Hold[Pair][Momentum[p4,D],Momentum[p4,D]]->0\
 SFAD[{{p5, 0}, {0, 1}, 1}], SFAD[{{p5 - p6, 0}, {0, 1}, 1}], \
 SFAD[{{p3 - p6, 0}, {0, 1}, 1}], SFAD[{{p2 + p3 - p6, 0}, {0, 1}, 1}], \
 SFAD[{{p2 + p3 - p5, 0}, {0, 1}, 1}]}, {p5, p6}, {p2, p3}, \
-{Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 0, \
-Hold[Pair][Momentum[p3, D], Momentum[p3, D]] -> 0, \
-Hold[Pair][Momentum[p4, D], Momentum[p4, D]] -> 0, \
-Hold[Pair][Momentum[p2, D], Momentum[p4, D]] -> s24/2, \
-Hold[Pair][Momentum[p3, D], Momentum[p4, D]] -> s34/2, \
-Hold[Pair][Momentum[p2, D], Momentum[p3, D]] -> s23/2}, {}], \
+{Hold[SPD][p2, p2] -> 0, \
+Hold[SPD][p3, p3] -> 0, \
+Hold[SPD][p4, p4] -> 0, \
+Hold[SPD][p2, p4] -> s24/2, \
+Hold[SPD][p3, p4] -> s34/2, \
+Hold[SPD][p2, p3] -> s23/2}, {}], \
 {FCGV[\"PakFormHead\"][x[1]*x[2] + x[1]*x[3] - s23*x[1]*x[2]*x[3] + \
 x[1]*x[4] + x[2]*x[4] + x[3]*x[4] - s23*x[1]*x[3]*x[4] - \
 s23*x[2]*x[3]*x[4] + x[1]*x[5] + x[2]*x[5] - s23*x[1]*x[2]*x[5] + \

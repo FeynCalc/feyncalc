@@ -663,28 +663,28 @@ FCTopology[fctopo, {SFAD[{{I*p1, 0}, {0, -1}, 1}],
 "{FCTopology[fctopo, {SFAD[{{I*p1, 0}, {0, -1}, 1}], \
 SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], SFAD[{{I*(p1 - q), 0}, {0, -1}, \
 1}], SFAD[{{0, p1 . p3}, {0, -1}, 1}], SFAD[{{0, p3 . q}, {0, -1}, \
-1}]}, {p1, p3}, {q}, {Hold[Pair][Momentum[q, D], Momentum[q, D]] -> \
+1}]}, {p1, p3}, {q}, {Hold[SPD][q, q] -> \
 mb^2}, {}], FCTopology[\"fctopoRx1\", {SFAD[{{(-I)*p3, 0}, {-mc^2, \
 -1}, 1}], SFAD[{{I*(p1 - q), 0}, {0, -1}, 1}], SFAD[{{0, p1 . p3}, \
 {0, -1}, 1}], SFAD[{{0, p3 . q}, {0, -1}, 1}]}, {p1, p3}, {q}, \
-{Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}], FCTopology[\"fctopoRx4\", \
 {SFAD[{{I*p1, 0}, {0, -1}, 1}], SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], \
 SFAD[{{I*(p1 - q), 0}, {0, -1}, 1}], SFAD[{{0, p3 . q}, {0, -1}, \
-1}]}, {p1, p3}, {q}, {Hold[Pair][Momentum[q, D], Momentum[q, D]] -> \
+1}]}, {p1, p3}, {q}, {Hold[SPD][q, q] -> \
 mb^2}, {FCGV[\"SubtopologyOf\"] -> fctopo}], \
 FCTopology[\"fctopoRx5\", {SFAD[{{I*p1, 0}, {0, -1}, 1}], \
 SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], SFAD[{{I*(p1 - q), 0}, {0, -1}, \
 1}], SFAD[{{0, p1 . p3}, {0, -1}, 1}]}, {p1, p3}, {q}, \
-{Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}], FCTopology[\"fctopoRx1x5\", \
 {SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], SFAD[{{I*(p1 - q), 0}, {0, \
 -1}, 1}], SFAD[{{0, p1 . p3}, {0, -1}, 1}]}, {p1, p3}, {q}, \
-{Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}], FCTopology[\"fctopoRx4x5\", \
 {SFAD[{{I*p1, 0}, {0, -1}, 1}], SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], \
 SFAD[{{I*(p1 - q), 0}, {0, -1}, 1}]}, {p1, p3}, {q}, \
-{Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}]}"},
 {"fcstFCLoopFindSubtopologies-ID9",
 "FCLoopFindSubtopologies[{FCTopology[topo1,{SFAD[{{q2,0},{0,1},1}],S\
@@ -713,23 +713,23 @@ ir][Momentum[q,D],Momentum[q,D]]->mb^2},{}],FCE->True]",
 "{FCTopology[\"fctopoRx1\", {SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], \
 SFAD[{{I*(p1 - q), 0}, {0, -1}, 1}], SFAD[{{0, p1 . p3}, {0, -1}, 1}], \
 SFAD[{{0, p3 . q}, {0, -1}, 1}]}, {p1, p3}, {q}, \
-{Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}], FCTopology[\"fctopoRx4\", \
 {SFAD[{{I*p1, 0}, {0, -1}, 1}], SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], \
 SFAD[{{I*(p1 - q), 0}, {0, -1}, 1}], SFAD[{{0, p3 . q}, {0, -1}, 1}]}, \
-{p1, p3}, {q}, {Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{p1, p3}, {q}, {Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}], FCTopology[\"fctopoRx5\", \
 {SFAD[{{I*p1, 0}, {0, -1}, 1}], SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], \
 SFAD[{{I*(p1 - q), 0}, {0, -1}, 1}], SFAD[{{0, p1 . p3}, {0, -1}, 1}]}, \
-{p1, p3}, {q}, {Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{p1, p3}, {q}, {Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}], FCTopology[\"fctopoRx1x5\", \
 {SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], SFAD[{{I*(p1 - q), 0}, {0, -1}, \
 1}], SFAD[{{0, p1 . p3}, {0, -1}, 1}]}, {p1, p3}, {q}, \
-{Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}], FCTopology[\"fctopoRx4x5\", \
 {SFAD[{{I*p1, 0}, {0, -1}, 1}], SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], \
 SFAD[{{I*(p1 - q), 0}, {0, -1}, 1}]}, {p1, p3}, {q}, \
-{Hold[Pair][Momentum[q, D], Momentum[q, D]] -> mb^2}, \
+{Hold[SPD][q, q] -> mb^2}, \
 {FCGV[\"SubtopologyOf\"] -> fctopo}]}"}, \
 {"fcstFCLoopFindSubtopologies-ID11",
 "FCLoopFindSubtopologies[FCTopology[T1,{FAD[p1],FAD[p2],FAD[p1-Q],F\

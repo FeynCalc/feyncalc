@@ -109,7 +109,7 @@ FCLoopAugmentTopology[topoRaw_FCTopology, extraPropsRaw_List, OptionsPattern[]] 
 		extmoms = Join[extmoms,newmoms];
 
 		If[	OptionValue[Hold],
-			optFinalSubstitutions = optFinalSubstitutions/. {Pair->Hold[Pair]};
+			optFinalSubstitutions = optFinalSubstitutions/. {Pair->Hold[Pair]} /. Hold[Hold[Pair]]-> Hold[Pair];
 		];
 
 		optFinalSubstitutions  = SelectNotFree[optFinalSubstitutions,extmoms];

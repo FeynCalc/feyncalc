@@ -48,25 +48,25 @@ mentum[p2,D],Momentum[p1,D]]->13/10,Hold[Pair][Momentum[p2,D],Momentum\
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{-1/4*p2 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> (-p1 + \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> (-p1 + \
 p2 - 4*q1)/4}, GLI[topo0, {n1_, n2_, n6_, n4_, n5_, n3_}] :> \
 GLI[topoB, {n1, n2, n3, n4, n5, n6}]}, {FCTopology[topoA, {SFAD[{{q2, \
 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], SFAD[{{q1, 0}, \
 {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + \
 p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, \
-1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] \
--> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> q1, \
+1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] \
+-> 1, Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> q1, \
 q2 -> q2}, GLI[topoA, {n1_, n2_, n3_, n4_, n5_, n6_}] :> GLI[topoB, \
 {n1, n2, n3, n4, n5, n6}]}}, {FCTopology[topoB, {SFAD[{{q2, 0}, {0, 1}, \
 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, \
 {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, \
-{p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{p1, p2}, {Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID2",
 "FCLoopFindTopologyMappings[{FCTopology[topo0,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{q2+p1,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{q1-p2/4,0\
@@ -89,25 +89,25 @@ m[p2,D],Momentum[p1,D]]->13/10,Hold[Pair][Momentum[p2,D],Momentum[p2,D\
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{-1/4*p2 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> (-p1 + \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> (-p1 + \
 p2 - 4*q1)/4}, GLI[topo0, {n1_, n2_, n6_, n4_, n5_, n3_}] :> \
 GLI[topoB, {n1, n2, n3, n4, n5, n6}]}, {FCTopology[topoA, {SFAD[{{q2, \
 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], SFAD[{{q1, 0}, \
 {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + \
 p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, \
-1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] \
--> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> q1, \
+1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] \
+-> 1, Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> q1, \
 q2 -> q2}, GLI[topoA, {n1_, n2_, n3_, n4_, n5_, n6_}] :> GLI[topoB, \
 {n1, n2, n3, n4, n5, n6}]}}, {FCTopology[topoB, {SFAD[{{q2, 0}, {0, 1}, \
 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, \
 {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, \
-{p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{p1, p2}, {Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID3",
 "FCLoopFindTopologyMappings[{FCTopology[topo0,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{q2+p1,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{q1-p2/4,0\
@@ -142,17 +142,16 @@ mentum[p2,D],Momentum[p1,D]]->13/10,Hold[Pair][Momentum[p2,D],Momentum\
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{-1/4*p2 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> p1 - \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> p1 - \
 q1 - q2, q2 -> -p1 + q1}, GLI[topo0, {n2_, n1_, n3_, n4_, n5_, n6_}] :> \
 GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}, {FCTopology[topoA, \
 {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], \
 SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], \
 SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + \
-q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, \
-D], Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] \
--> 13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], \
+q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] \
+-> 13/10, Hold[SPD][p2, p2] -> 1}, {}], \
 {q1 -> (-5*p1 + p2 + 4*q1 + 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n2_, \
 n1_, n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 {FCTopology[topo1, {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{-p1 + q1, 0}, \
@@ -160,9 +159,9 @@ n1_, n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 q2, 0}, {1/16, 1}, 1}], SFAD[{{-p1 + p2/4 + q1 + q2, 0}, {0, 1}, 1}], \
 SFAD[{{(-5*p1)/4 + p2/2 + q1, 0}, {1/16, 1}, 1}], SFAD[{{(-5*p1)/4 + \
 p2/4 + q1 + q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID4",
 "FCLoopFindTopologyMappings[{FCTopology[topo0,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{q2+p1,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{q1-p2/4,0\
@@ -191,17 +190,16 @@ emove->False],FCE->True,FCVerbose->-2]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{-1/4*p2 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> p1 - \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> p1 - \
 q1 - q2, q2 -> -p1 + q1}, GLI[topo0, {n2_, n1_, n3_, n4_, n5_, n6_}] :> \
 GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}, {FCTopology[topoA, \
 {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], \
 SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], \
 SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + \
-q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, \
-D], Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] \
--> 13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], \
+q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] \
+-> 13/10, Hold[SPD][p2, p2] -> 1}, {}], \
 {q1 -> (-5*p1 + p2 + 4*q1 + 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n2_, \
 n1_, n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 {FCTopology[topo1, {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{-p1 + q1, 0}, \
@@ -209,9 +207,9 @@ n1_, n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 q2, 0}, {1/16, 1}, 1}], SFAD[{{-p1 + p2/4 + q1 + q2, 0}, {0, 1}, 1}], \
 SFAD[{{(-5*p1)/4 + p2/2 + q1, 0}, {1/16, 1}, 1}], SFAD[{{(-5*p1)/4 + \
 p2/4 + q1 + q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID5",
 "FCLoopFindTopologyMappings[{FCTopology[topo0,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{q2+p1,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{q1-p2/4,0\
@@ -240,26 +238,24 @@ E->True,FCVerbose->-2]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{-1/4*p2 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> q2, \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> q2, \
 q2 -> -p1 + q1}, GLI[topo0, {n3_, n1_, n2_, n4_, n5_, n6_}] :> \
 GLI[topo2, {n1, n2, n3, n4, 0, n5, n6}]}, {FCTopology[topoA, \
 {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], \
 SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], \
 SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + \
-q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, \
-D], Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] \
--> 13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], \
+q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] \
+-> 13/10, Hold[SPD][p2, p2] -> 1}, {}], \
 {q1 -> (-p1 + p2 - 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n3_, n1_, \
 n6_, n4_, n5_, n2_}] :> GLI[topo2, {n1, n2, n3, n4, 0, n5, n6}]}}, \
 {FCTopology[topo2, {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{q2, 0}, {1/16, \
 1}, 1}], SFAD[{{-p1 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p2 + q2, 0}, \
 {0, 1}, 1}], SFAD[{{-p1 + q1 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{(-5*p1)/4 + p2/2 + q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + \
-q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, \
-D], Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] \
--> 13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, \
+q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] \
+-> 13/10, Hold[SPD][p2, p2] -> 1}, \
 {}]}}"}, {"fcstFCLoopFindTopologyMappings-ID6",
 "FCLoopFindTopologyMappings[{FCTopology[fctopology1,{SFAD[{{p1+Q,0},{0\
 ,1},1}],SFAD[{{p2,0},{m1^2,1},1}],SFAD[{{p1,0},{m1^2,1},1}],SFAD[{{p1+p\
@@ -589,29 +585,29 @@ fctopology7, {SFAD[{{l, 0}, {0, 1}, 1}],
 FCE -> True]",
 "{{{FCTopology[fctopology7, {SFAD[{{l, 0}, {0, 1}, 1}], SFAD[{{l - \
 P/2, 0}, {mQ^2, 1}, 1}], SFAD[{{k1 + l - P/2, 0}, {mQ^2, 1}, 1}]}, {l}, \
-{k1, P}, {Hold[Pair][Momentum[k1, D], Momentum[k1, D]] -> 0, \
-Hold[Pair][Momentum[P, D], Momentum[q, D]] -> 0, \
-Hold[Pair][Momentum[P, D], Momentum[P, D]] -> 4*mQ^2, \
-Hold[Pair][Momentum[k1, D], Momentum[P, D]] -> 2*mQ^2, \
-Hold[Pair][Momentum[k2, D], Momentum[P, D]] -> 2*mQ^2, \
-Hold[Pair][Momentum[k1, D], Momentum[k2, D]] -> 2*mQ^2}, {}], {l -> \
+{k1, P}, {Hold[SPD][k1, k1] -> 0, \
+Hold[SPD][P, q] -> 0, \
+Hold[SPD][P, P] -> 4*mQ^2, \
+Hold[SPD][k1, P] -> 2*mQ^2, \
+Hold[SPD][k2, P] -> 2*mQ^2, \
+Hold[SPD][k1, k2] -> 2*mQ^2}, {}], {l -> \
 -l}, GLI[fctopology7, {n1_, n2_, n3_}] :> GLI[fctopology6, {n1, n2, \
 n3}]}}, {FCTopology[fctopology3, {SFAD[{{l, 0}, {mQ^2, 1}, 1}], \
 SFAD[{{l - P/2, 0}, {0, 1}, 1}], SFAD[{{k1 + l - P, 0}, {mQ^2, 1}, 1}]}, \
-{l}, {k1, P}, {Hold[Pair][Momentum[k1, D], Momentum[k1, D]] -> 0, \
-Hold[Pair][Momentum[P, D], Momentum[q, D]] -> 0, \
-Hold[Pair][Momentum[P, D], Momentum[P, D]] -> 4*mQ^2, \
-Hold[Pair][Momentum[k1, D], Momentum[P, D]] -> 2*mQ^2, \
-Hold[Pair][Momentum[k2, D], Momentum[P, D]] -> 2*mQ^2, \
-Hold[Pair][Momentum[k1, D], Momentum[k2, D]] -> 2*mQ^2}, {}], \
+{l}, {k1, P}, {Hold[SPD][k1, k1] -> 0, \
+Hold[SPD][P, q] -> 0, \
+Hold[SPD][P, P] -> 4*mQ^2, \
+Hold[SPD][k1, P] -> 2*mQ^2, \
+Hold[SPD][k2, P] -> 2*mQ^2, \
+Hold[SPD][k1, k2] -> 2*mQ^2}, {}], \
 FCTopology[fctopology6, {SFAD[{{l, 0}, {0, 1}, 1}], SFAD[{{l + P/2, 0}, \
 {mQ^2, 1}, 1}], SFAD[{{k1 - l - P/2, 0}, {mQ^2, 1}, 1}]}, {l}, {k1, P}, \
-{Hold[Pair][Momentum[k1, D], Momentum[k1, D]] -> 0, \
-Hold[Pair][Momentum[P, D], Momentum[q, D]] -> 0, \
-Hold[Pair][Momentum[P, D], Momentum[P, D]] -> 4*mQ^2, \
-Hold[Pair][Momentum[k1, D], Momentum[P, D]] -> 2*mQ^2, \
-Hold[Pair][Momentum[k2, D], Momentum[P, D]] -> 2*mQ^2, \
-Hold[Pair][Momentum[k1, D], Momentum[k2, D]] -> 2*mQ^2}, {}]}}"}, \
+{Hold[SPD][k1, k1] -> 0, \
+Hold[SPD][P, q] -> 0, \
+Hold[SPD][P, P] -> 4*mQ^2, \
+Hold[SPD][k1, P] -> 2*mQ^2, \
+Hold[SPD][k2, P] -> 2*mQ^2, \
+Hold[SPD][k1, k2] -> 2*mQ^2}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID13",
 "FCLoopFindTopologyMappings[{FCTopology[
 asyR1prop2Ltopo22012X01101NAux1, {SFAD[{{I*p1, 0}, {0, -1}, 1}],
@@ -667,14 +663,13 @@ PreferredTopologies -> {{FCTopology[
 	asyR1prop2Ltopo22012X01101NAux1C}]}}, FCE -> True]",
 "{{{FCTopology[asyR1prop2Ltopo22012X01101NAux1, {SFAD[{{I*p1, 0}, \
 {0, -1}, 1}], SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], SFAD[{{I*(p1 - q), \
-0}, {0, -1}, 1}]}, {p1, p3}, {q}, {Hold[Pair][Momentum[q, D], \
-Momentum[q, D]] -> mb^2}, {}], {p3 -> -p3}, \
+0}, {0, -1}, 1}]}, {p1, p3}, {q}, {Hold[SPD][q, q] -> mb^2}, {}], {p3 -> -p3}, \
 GLI[asyR1prop2Ltopo22012X01101NAux1, {n1_, n2_, n3_}] :> \
 GLI[asyR1prop2Ltopo22012X01101NAux1C, {n1, n2, n3, 0, 0}]}}, \
 {FCTopology[asyR1prop2Ltopo22012X01101NAux1C, {SFAD[{{I*p1, 0}, {0, \
 -1}, 1}], SFAD[{{(-I)*p3, 0}, {-mc^2, -1}, 1}], SFAD[{{I*(p1 - q), 0}, \
 {0, -1}, 1}], SFAD[{{0, p1 . p3}, {0, -1}, 1}], SFAD[{{0, p3 . q}, {0, \
--1}, 1}]}, {p1, p3}, {q}, {Hold[Pair][Momentum[q, D], Momentum[q, D]] \
+-1}, 1}]}, {p1, p3}, {q}, {Hold[SPD][q, q] \
 -> mb^2}, {}]}}"}, {"fcstFCLoopFindTopologyMappings-ID14",
 "DataType[gkin, FCVariable] = True;
 DataType[meta, FCVariable] = True;
@@ -707,7 +702,7 @@ gkin meta u0b (k1 + k2) . n -
 k2) . nb)}, {0, 1}, 1}], SFAD[{{k1, 2*gkin*meta*k1 . n - meta*u0b*k1 . \
 nb}, {2*gkin*meta^2*u0b, 1}, 1}], SFAD[{{k1 + k2, 2*gkin*meta*u0b*(k1 \
 + k2) . n - meta*u0b*(k1 + k2) . nb}, {2*gkin*meta^2*u0b^2, 1}, 1}]}, \
-{k1, k2}, {n, nb}, {Hold[SPD][n] -> 0, Hold[SPD][nb] -> 0, \
+{k1, k2}, {n, nb}, {Hold[SPD][n, n] -> 0, Hold[SPD][nb, nb] -> 0, \
 Hold[SPD][n, nb] -> 2}, {}], {k1 -> -k1, k2 -> (-2*k2 + \
 meta*nb*u0b)/2}, GLI[mytopo79, {n5_, n2_, n4_, n1_, n3_, n7_, n6_}] :> \
 GLI[mytopo67, {n1, n2, n3, n4, n5, n6, n7}]}}, {FCTopology[mytopo67, \
@@ -716,7 +711,7 @@ k2, 0}, {0, 1}, 1}], SFAD[{{0, -k1 . nb}, {0, 1}, 1}], SFAD[{{k2, \
 -(meta*u0b*k2 . nb)}, {0, 1}, 1}], SFAD[{{k1 + k2, \
 -2*gkin*meta*u0b*(k1 + k2) . n}, {0, 1}, 1}], SFAD[{{k1, \
 -2*gkin*meta*k1 . n + meta*u0b*k1 . nb}, {2*gkin*meta^2*u0b, 1}, 1}]}, \
-{k1, k2}, {n, nb}, {Hold[SPD][n] -> 0, Hold[SPD][nb] -> 0, \
+{k1, k2}, {n, nb}, {Hold[SPD][n, n] -> 0, Hold[SPD][nb, nb] -> 0, \
 Hold[SPD][n, nb] -> 2}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID15",
 "DataType[gkin, FCVariable] = True; DataType[meta, FCVariable] = \
@@ -754,7 +749,7 @@ gkin*meta*Momentum[n, D] + (meta*u0b*Momentum[nb, D])/2, 0, \
 FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] + \
 Momentum[k2, D] - gkin*meta*Momentum[n, D] + (meta*u0b*Momentum[nb, \
 D])/2, 0, -2*gkin*meta^2*u0b, {1, 1}]]}, {k1, k2}, {n, nb}, \
-{Hold[SPD][n] -> 0, Hold[SPD][nb] -> 0, Hold[SPD][n, nb] -> 2}, {}], \
+{Hold[Pair][Momentum[n, D], Momentum[n, D]] -> 0, Hold[Pair][Momentum[nb, D], Momentum[nb, D]] -> 0, Hold[Pair][Momentum[n, D], Momentum[nb, D]] -> 2}, {}], \
 {k1 -> -k1}, GLI[pfrTopo100, {n1_, n2_, n3_, n4_, n5_}] :> \
 GLI[pfrTopo1, {n1, n2, n3, n4, n5}]}}, {FCTopology[pfrTopo1, \
 {FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D], 0, \
@@ -768,7 +763,7 @@ gkin*meta*Momentum[n, D] - (meta*u0b*Momentum[nb, D])/2, 0, \
 FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] - \
 Momentum[k2, D] + gkin*meta*Momentum[n, D] - (meta*u0b*Momentum[nb, \
 D])/2, 0, -2*gkin*meta^2*u0b, {1, 1}]]}, {k1, k2}, {n, nb}, \
-{Hold[SPD][n] -> 0, Hold[SPD][nb] -> 0, Hold[SPD][n, nb] -> 2}, \
+{Hold[Pair][Momentum[n, D], Momentum[n, D]] -> 0, Hold[Pair][Momentum[nb, D], Momentum[nb, D]] -> 0, Hold[Pair][Momentum[n, D], Momentum[nb, D]] -> 2}, \
 {}]}}"}, {"fcstFCLoopFindTopologyMappings-ID16",
 "FCLoopFindTopologyMappings[
 {FCTopology[
@@ -800,19 +795,16 @@ PreferredTopologies -> {FCTopology[
 	pp}, {FCGV[\"SubtopologyOf\"] -> pfrTopo1}]}, FCVerbose -> -1,
 FCE -> True]",
 "{{{FCTopology[pfrTopo1, {SFAD[{{l - p, 0}, {0, 1}, 1}], SFAD[{{l, \
-0}, {auxm^2, 1}, 1}]}, {l}, {p}, {Hold[Pair][Momentum[p, D], \
-Momentum[p, D]] -> pp}, {}], {l -> l}, GLI[pfrTopo1, {n1_, n2_}] :> \
+0}, {auxm^2, 1}, 1}]}, {l}, {p}, {Hold[SPD][p, p] -> pp}, {}], {l -> l}, GLI[pfrTopo1, {n1_, n2_}] :> \
 GLI[fctopology1PFR1, {n1, n2}]}, {FCTopology[fctopology1PFR12, \
-{SFAD[{{l, 0}, {auxm^2, 1}, 1}]}, {l}, {p}, {Hold[Pair][Momentum[p, D], \
-Momentum[p, D]] -> pp}, {}], {l -> l}, GLI[fctopology1PFR12, {n1_}] :> \
+{SFAD[{{l, 0}, {auxm^2, 1}, 1}]}, {l}, {p}, {Hold[SPD][p, p] -> pp}, {}], {l -> l}, GLI[fctopology1PFR12, {n1_}] :> \
 GLI[fctopology1PFR1, {0, n1}]}, {FCTopology[pfrTopo2, {SFAD[{{l, 0}, \
-{auxm^2, 1}, 1}]}, {l}, {p}, {Hold[Pair][Momentum[p, D], Momentum[p, \
-D]] -> pp}, {}], {l -> l}, GLI[pfrTopo2, {n1_}] :> \
+{auxm^2, 1}, 1}]}, {l}, {p}, {Hold[SPD][p, p] -> pp}, {}], {l -> l}, GLI[pfrTopo2, {n1_}] :> \
 GLI[fctopology1PFR1, {0, n1}]}}, {FCTopology[fctopology1PFR1, \
 {SFAD[{{l - p, 0}, {0, 1}, 1}], SFAD[{{l, 0}, {auxm^2, 1}, 1}]}, {l}, \
-{p}, {Hold[Pair][Momentum[p, D], Momentum[p, D]] -> pp}, {}], \
+{p}, {Hold[SPD][p, p] -> pp}, {}], \
 FCTopology[fctopology1PFR3, {SFAD[{{l, 0}, {0, 1}, 1}], SFAD[{{l - p, \
-0}, {0, 1}, 1}]}, {l}, {p}, {Hold[Pair][Momentum[p, D], Momentum[p, D]] \
+0}, {0, 1}, 1}]}, {l}, {p}, {Hold[SPD][p, p] \
 -> pp}, {}]}}"}, {"fcstFCLoopFindTopologyMappings-ID17",
 "FCLoopFindTopologyMappings[{FCTopology[topoA,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{p1+q2,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{p1/4+q1,0\
@@ -837,18 +829,18 @@ FCVerboseFCLoopFindMomentumShifts\"->-1,FCE->True]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, \
 {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> (-p1 + \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> (-p1 + \
 p2 - 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n3_, n1_, n6_, n4_, n5_, \
 n2_}] :> GLI[topo2, {n1, n2, n3, n4, 0, n5, n6}]}}, {FCTopology[topo2, \
 {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{-p1 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p2 + q2, 0}, {0, 1}, 1}], \
 SFAD[{{-p1 + q1 + q2, 0}, {1/16, 1}, 1}], SFAD[{{(-5*p1)/4 + p2/2 + \
 q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + q2, 0}, {1/16, 1}, 1}]}, \
-{q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> \
-1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> \
+1, Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID18",
 "FCLoopFindTopologyMappings[{FCTopology[topoA,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{p1+q2,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{p1/4+q1,0\
@@ -873,9 +865,9 @@ FCVerboseFCLoopFindMomentumShifts\"->-1,FCE->True]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, \
 {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> \
 (-5*p1 + p2 + 4*q1 + 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n2_, n1_, \
 n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 {FCTopology[topo1, {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{-p1 + q1, 0}, \
@@ -883,9 +875,9 @@ n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 q2, 0}, {1/16, 1}, 1}], SFAD[{{-p1 + p2/4 + q1 + q2, 0}, {0, 1}, 1}], \
 SFAD[{{(-5*p1)/4 + p2/2 + q1, 0}, {1/16, 1}, 1}], SFAD[{{(-5*p1)/4 + \
 p2/4 + q1 + q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID19",
 "FCLoopFindTopologyMappings[{FCTopology[topoA,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{p1+q2,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{p1/4+q1,0\
@@ -904,17 +896,17 @@ FCVerboseFCLoopFindMomentumShifts\"->-1,FCE->True]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, \
 {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> q1, \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> q1, \
 q2 -> q2}, GLI[topoA, {n1_, n2_, n3_, n4_, n5_, n6_}] :> GLI[topoB, \
 {n1, n2, n3, n4, n5, n6}]}}, {FCTopology[topoB, {SFAD[{{q2, 0}, {0, 1}, \
 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, \
 {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, \
-{p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{p1, p2}, {Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID20",
 "FCLoopFindTopologyMappings[{FCTopology[topoA,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{p1+q2,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{p1/4+q1,0\
@@ -944,17 +936,17 @@ FCVerboseFCLoopFindMomentumShifts\"->-1,FCE->True]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, \
 {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> q1, \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> q1, \
 q2 -> q2}, GLI[topoA, {n1_, n2_, n3_, n4_, n5_, n6_}] :> GLI[topoB, \
 {n1, n2, n3, n4, n5, n6}]}}, {FCTopology[topoB, {SFAD[{{q2, 0}, {0, 1}, \
 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, \
 {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, \
-{p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}]}}"}, \
+{p1, p2}, {Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID21",
 "FCLoopFindTopologyMappings[{FCTopology[
 topoA, {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{q2 + p1, 0}, {1, 1}, 1}],
@@ -1001,18 +993,18 @@ True]", "{{{FCTopology[topoA, {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{p1 + \
 q2, 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> \
 (-5*p1 + p2 + 4*q1 + 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n2_, n1_, \
 n6_, n4_, n5_, n3_}] :> GLI[topo1Rx3, {n1, n2, n3, n4, n5, n6}]}}, \
 {FCTopology[topo1Rx3, {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{-p1 + q1, 0}, \
 {0, 1}, 1}], SFAD[{{-p1 + q1 + q2, 0}, {1/16, 1}, 1}], SFAD[{{-p1 + \
 p2/4 + q1 + q2, 0}, {0, 1}, 1}], SFAD[{{(-5*p1)/4 + p2/2 + q1, 0}, \
 {1/16, 1}, 1}], SFAD[{{(-5*p1)/4 + p2/4 + q1 + q2, 0}, {1/16, 1}, 1}]}, \
-{q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> \
-1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, \
+{q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> \
+1, Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, \
 {FCGV[\"SubtopologyOf\"] -> topo1}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID22",
 "FCLoopFindTopologyMappings[{FCTopology[topo0,{SFAD[{{q2,0},{0,1},1\
@@ -1075,26 +1067,25 @@ omentum[p2,D]]->1},{}]}],FCE->True]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{-1/4*p2 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> p1 - \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> p1 - \
 q1 - q2, q2 -> -p1 + q1}, GLI[topo0, {n2_, n1_, n3_, n4_, n5_, n6_}] :> \
 GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}, {FCTopology[topoA, \
 {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], \
 SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], \
 SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + \
-q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, \
-D], Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] \
--> 13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], \
+q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] \
+-> 13/10, Hold[SPD][p2, p2] -> 1}, {}], \
 {q1 -> (-5*p1 + p2 + 4*q1 + 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n2_, \
 n1_, n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}, \
 {FCTopology[topoB, {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, \
 {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, \
 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - \
 p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> \
 (-5*p1 + p2 + 4*q1 + 4*q2)/4, q2 -> -p1 + q1}, GLI[topoB, {n2_, n1_, \
 n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 {FCTopology[topo1, {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{-p1 + q1, 0}, \
@@ -1102,16 +1093,15 @@ n6_, n4_, n5_, n3_}] :> GLI[topo1, {n1, n2, 0, n3, n4, n5, n6}]}}, \
 q2, 0}, {1/16, 1}, 1}], SFAD[{{-p1 + p2/4 + q1 + q2, 0}, {0, 1}, 1}], \
 SFAD[{{(-5*p1)/4 + p2/2 + q1, 0}, {1/16, 1}, 1}], SFAD[{{(-5*p1)/4 + \
 p2/4 + q1 + q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], \
 FCTopology[topo2, {SFAD[{{q1, 0}, {1, 1}, 1}], SFAD[{{q2, 0}, {1/16, \
 1}, 1}], SFAD[{{-p1 + q1, 0}, {0, 1}, 1}], SFAD[{{-1/4*p2 + q2, 0}, \
 {0, 1}, 1}], SFAD[{{-p1 + q1 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{(-5*p1)/4 + p2/2 + q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + \
-q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, \
-D], Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] \
--> 13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, \
+q2, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] \
+-> 13/10, Hold[SPD][p2, p2] -> 1}, \
 {}]}}"}, {"fcstFCLoopFindTopologyMappings-ID23",
 "FCLoopFindTopologyMappings[{FCTopology[topo0,{SFAD[{{q2,0},{0,1},1\
 }],SFAD[{{p1+q2,0},{1,1},1}],SFAD[{{q1,0},{1/16,1},1}],SFAD[{{-1/4*p2+q\
@@ -1156,26 +1146,24 @@ omentum[p2,D]]->1},{}]}],FCE->True]",
 0}, {1, 1}, 1}], SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{-1/4*p2 + q1, \
 0}, {0, 1}, 1}], SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], \
 SFAD[{{p1/4 - p2/4 + q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, \
-{Hold[Pair][Momentum[p1, D], Momentum[p1, D]] -> 1, \
-Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> 13/10, \
-Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], {q1 -> p1 - \
+{Hold[SPD][p1, p1] -> 1, \
+Hold[SPD][p2, p1] -> 13/10, \
+Hold[SPD][p2, p2] -> 1}, {}], {q1 -> p1 - \
 q1 - q2, q2 -> -p1 + q1}, GLI[topo0, {n2_, n1_, n3_, n4_, n5_, n6_}] :> \
 GLI[\"topo1Rx3\", {n1, n2, n3, n4, n5, n6}]}, {FCTopology[topoA, \
 {SFAD[{{q2, 0}, {0, 1}, 1}], SFAD[{{p1 + q2, 0}, {1, 1}, 1}], \
 SFAD[{{q1, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 + q1, 0}, {0, 1}, 1}], \
 SFAD[{{-1/4*p1 + p2/2 + q2, 0}, {1/16, 1}, 1}], SFAD[{{p1/4 - p2/4 + \
-q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, \
-D], Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] \
--> 13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, {}], \
+q1, 0}, {1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] \
+-> 13/10, Hold[SPD][p2, p2] -> 1}, {}], \
 {q1 -> (-5*p1 + p2 + 4*q1 + 4*q2)/4, q2 -> -p1 + q1}, GLI[topoA, {n2_, \
 n1_, n6_, n4_, n5_, n3_}] :> GLI[\"topo1Rx3\", {n1, n2, n3, n4, n5, \
 n6}]}}, {FCTopology[\"topo1Rx3\", {SFAD[{{q1, 0}, {1, 1}, 1}], \
 SFAD[{{-p1 + q1, 0}, {0, 1}, 1}], SFAD[{{-p1 + q1 + q2, 0}, {1/16, 1}, \
 1}], SFAD[{{-p1 + p2/4 + q1 + q2, 0}, {0, 1}, 1}], SFAD[{{(-5*p1)/4 + \
 p2/2 + q1, 0}, {1/16, 1}, 1}], SFAD[{{(-5*p1)/4 + p2/4 + q1 + q2, 0}, \
-{1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[Pair][Momentum[p1, D], \
-Momentum[p1, D]] -> 1, Hold[Pair][Momentum[p2, D], Momentum[p1, D]] -> \
-13/10, Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 1}, \
+{1/16, 1}, 1}]}, {q1, q2}, {p1, p2}, {Hold[SPD][p1, p1] -> 1, Hold[SPD][p2, p1] -> \
+13/10, Hold[SPD][p2, p2] -> 1}, \
 {FCGV[\"SubtopologyOf\"] -> topo1}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID24",
 "FCLoopFindTopologyMappings[{FCTopology[
@@ -1225,21 +1213,20 @@ fctopology2Rx7, {FeynAmpDenominator[
 SFAD[{{p5, 0}, {0, 1}, 1}], SFAD[{{p5 - p6, 0}, {0, 1}, 1}], \
 SFAD[{{p3 - p6, 0}, {0, 1}, 1}], SFAD[{{p2 + p3 - p6, 0}, {0, 1}, 1}], \
 SFAD[{{p2 + p3 - p5, 0}, {0, 1}, 1}]}, {p5, p6}, {p2, p3}, \
-{Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 0, \
-Hold[Pair][Momentum[p3, D], Momentum[p3, D]] -> 0, \
-Hold[Pair][Momentum[p4, D], Momentum[p4, D]] -> 0, \
-Hold[Pair][Momentum[p2, D], Momentum[p4, D]] -> s24/2, \
-Hold[Pair][Momentum[p3, D], Momentum[p4, D]] -> s34/2, \
-Hold[Pair][Momentum[p2, D], Momentum[p3, D]] -> s23/2}, {}], \
+{Hold[SPD][p2, p2] -> 0, \
+Hold[SPD][p3, p3] -> 0, \
+Hold[SPD][p4, p4] -> 0, \
+Hold[SPD][p2, p4] -> s24/2, \
+Hold[SPD][p3, p4] -> s34/2, \
+Hold[SPD][p2, p3] -> s23/2}, {}], \
 FCTopology[fctopology2Rx7, {SFAD[{{p6, 0}, {0, 1}, 1}], SFAD[{{p5, 0}, \
 {0, 1}, 1}], SFAD[{{p5 - p6, 0}, {0, 1}, 1}], SFAD[{{p2 - p6, 0}, {0, \
 1}, 1}], SFAD[{{p2 + p3 - p6, 0}, {0, 1}, 1}], SFAD[{{p2 + p3 - p5, 0}, \
-{0, 1}, 1}]}, {p5, p6}, {p2, p3}, {Hold[Pair][Momentum[p2, D], \
-Momentum[p2, D]] -> 0, Hold[Pair][Momentum[p3, D], Momentum[p3, D]] -> \
-0, Hold[Pair][Momentum[p4, D], Momentum[p4, D]] -> 0, \
-Hold[Pair][Momentum[p2, D], Momentum[p4, D]] -> s24/2, \
-Hold[Pair][Momentum[p3, D], Momentum[p4, D]] -> s34/2, \
-Hold[Pair][Momentum[p2, D], Momentum[p3, D]] -> s23/2}, {}]}}"}, \
+{0, 1}, 1}]}, {p5, p6}, {p2, p3}, {Hold[SPD][p2, p2] -> 0, Hold[SPD][p3, p3] -> \
+0, Hold[SPD][p4, p4] -> 0, \
+Hold[SPD][p2, p4] -> s24/2, \
+Hold[SPD][p3, p4] -> s34/2, \
+Hold[SPD][p2, p3] -> s23/2}, {}]}}"}, \
 {"fcstFCLoopFindTopologyMappings-ID25",
 "FCLoopFindTopologyMappings[{FCTopology[
 fctopology1Rx7, {FeynAmpDenominator[
@@ -1288,20 +1275,19 @@ fctopology2Rx7, {FeynAmpDenominator[
 SFAD[{{p5, 0}, {0, 1}, 1}], SFAD[{{p5 - p6, 0}, {0, 1}, 1}], \
 SFAD[{{p2 - p6, 0}, {0, 1}, 1}], SFAD[{{p2 + p3 - p6, 0}, {0, 1}, 1}], \
 SFAD[{{p2 + p3 - p5, 0}, {0, 1}, 1}]}, {p5, p6}, {p2, p3}, \
-{Hold[Pair][Momentum[p2, D], Momentum[p2, D]] -> 0, \
-Hold[Pair][Momentum[p3, D], Momentum[p3, D]] -> 0, \
-Hold[Pair][Momentum[p4, D], Momentum[p4, D]] -> 0, \
-Hold[Pair][Momentum[p2, D], Momentum[p4, D]] -> s24/2, \
-Hold[Pair][Momentum[p3, D], Momentum[p4, D]] -> s34/2, \
-Hold[Pair][Momentum[p2, D], Momentum[p3, D]] -> s23/2}, {}], {p5 -> \
+{Hold[SPD][p2, p2] -> 0, \
+Hold[SPD][p3, p3] -> 0, \
+Hold[SPD][p4, p4] -> 0, \
+Hold[SPD][p2, p4] -> s24/2, \
+Hold[SPD][p3, p4] -> s34/2, \
+Hold[SPD][p2, p3] -> s23/2}, {}], {p5 -> \
 p2 + p3 - p5, p6 -> p2 + p3 - p6}, GLI[fctopology2Rx7, {n5_, n6_, n3_, \
 n4_, n1_, n2_}] :> GLI[fctopology1Rx7, {n1, n2, n3, n4, n5, n6}]}}, \
 {FCTopology[fctopology1Rx7, {SFAD[{{p6, 0}, {0, 1}, 1}], SFAD[{{p5, 0}, \
 {0, 1}, 1}], SFAD[{{p5 - p6, 0}, {0, 1}, 1}], SFAD[{{p3 - p6, 0}, {0, \
 1}, 1}], SFAD[{{p2 + p3 - p6, 0}, {0, 1}, 1}], SFAD[{{p2 + p3 - p5, 0}, \
-{0, 1}, 1}]}, {p5, p6}, {p2, p3}, {Hold[Pair][Momentum[p2, D], \
-Momentum[p2, D]] -> 0, Hold[Pair][Momentum[p3, D], Momentum[p3, D]] -> \
-0, Hold[Pair][Momentum[p4, D], Momentum[p4, D]] -> 0, \
-Hold[Pair][Momentum[p2, D], Momentum[p4, D]] -> s24/2, \
-Hold[Pair][Momentum[p3, D], Momentum[p4, D]] -> s34/2, \
-Hold[Pair][Momentum[p2, D], Momentum[p3, D]] -> s23/2}, {}]}}"}};
+{0, 1}, 1}]}, {p5, p6}, {p2, p3}, {Hold[SPD][p2, p2] -> 0, Hold[SPD][p3, p3] -> \
+0, Hold[SPD][p4, p4] -> 0, \
+Hold[SPD][p2, p4] -> s24/2, \
+Hold[SPD][p3, p4] -> s34/2, \
+Hold[SPD][p2, p3] -> s23/2}, {}]}}"}};

@@ -75,6 +75,5 @@ FCE -> True, FCVerbose -> -1]",
 Q*SPD[k, n] + (la^2*m^2*(Q - la^2*SPD[k, nb]))/Q, 1}, 1}],
 SFAD[{{k, -((m^2*k . n)/Q) - Q*k . nb}, {-m^2, 1}, 1}], SFAD[{{0, k . n},
 {0, 1}, 1}]}, {k}, {n, nb},
-{Hold[Pair][Momentum[nb, D], Momentum[nb, D]] -> 0, Hold[Pair][Momentum[n, D],
-Momentum[n, D]] -> 0, Hold[Pair][Momentum[n, D], Momentum[nb, D]] -> 2}, {}]"}
+{Hold[SPD][nb, nb] -> 0, Hold[SPD][n, n] -> 0, Hold[SPD][n, nb] -> 2}, {}]"}
 })

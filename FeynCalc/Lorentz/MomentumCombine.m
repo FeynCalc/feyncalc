@@ -70,7 +70,8 @@ Options[MomentumCombine] = {
 	LeafCount				-> 1,
 	NumberQ 				-> True,
 	Select					-> {},
-	SP 						-> True
+	SP 						-> True,
+	TC						-> True
 };
 
 MomentumCombine[expr_, OptionsPattern[]] :=
@@ -120,6 +121,10 @@ MomentumCombine[expr_, OptionsPattern[]] :=
 
 		If[	OptionValue[FV],
 			rules = Join[rules,rulesFV[optExcept]]
+		];
+
+		If[	OptionValue[TC] && !FreeQ[ex,TemporalPair],
+			rules = Join[rules,rulesTC[optExcept]]
 		];
 
 		If[	OptionValue[SP],
@@ -365,10 +370,10 @@ rulesSP[optQuadratic_, optExcept_, optExcludeScalarProducts_,optNumberQ_] := {
 		CartesianPair[a, CartesianMomentum[Expand[n3 x + n4 y],dim]]/; !optNumberQ && a[[1]]=!=x && a[[1]]=!=y && FreeQ2[{n3,n4},{Pair,CartesianPair,TemporalPair,FeynAmpDenominator,DOT}] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. CartesianPair[a_CartesianMomentum, CartesianMomentum[x_, dim_:3]] + n3_. CartesianPair[a_CartesianMomentum, CartesianMomentum[y_, dim_:3]]):>
-		n3 CartesianPair[a, CartesianMomentum[Expand[x + y],dim]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 CartesianPair[a, CartesianMomentum[Expand[x + y],dim]] /; !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. CartesianPair[a_CartesianMomentum, CartesianMomentum[x_, dim_:3]] - n3_. CartesianPair[a_CartesianMomentum, CartesianMomentum[y_, dim_:3]]):>
-		n3 CartesianPair[a, CartesianMomentum[Expand[x - y],dim]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y]
+		n3 CartesianPair[a, CartesianMomentum[Expand[x - y],dim]] /; !MemberQ[optExcept,x] && !MemberQ[optExcept,y]
 }
 
 rulesFV[optExcept_] := {
@@ -376,10 +381,10 @@ rulesFV[optExcept_] := {
 		Pair[a, Momentum[ Expand[n3 x + n4 y],dim]]/; (NumberQ[n3] && NumberQ[n4] && n3=!=n4) && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. Pair[a_LorentzIndex, Momentum[x_, dim_:4]] + n3_. Pair[a_LorentzIndex, Momentum[y_, dim_:4]]):>
-		n3 Pair[a, Momentum[Expand[x+y], dim]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 Pair[a, Momentum[Expand[x+y], dim]] /; !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. Pair[a_LorentzIndex, Momentum[x_, dim_:4]] - n3_. Pair[a_LorentzIndex, Momentum[y_, dim_:4]]):>
-		n3 Pair[a, Momentum[Expand[x-y], dim]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 Pair[a, Momentum[Expand[x-y], dim]] /; !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 
 	(n3_. Pair[LightConePerpendicularComponent[a_LorentzIndex,n_,nb_], LightConePerpendicularComponent[Momentum[x_, dim_:4],n_,nb_]]
@@ -388,34 +393,32 @@ rulesFV[optExcept_] := {
 
 	(n3_. Pair[LightConePerpendicularComponent[a_LorentzIndex,n_,nb_], LightConePerpendicularComponent[Momentum[x_, dim_:4],n_,nb_]] +
 	n3_. Pair[LightConePerpendicularComponent[a_LorentzIndex,n_,nb_], LightConePerpendicularComponent[Momentum[y_, dim_:4],n_,nb_]]):>
-		n3 Pair[LightConePerpendicularComponent[a,n,nb], LightConePerpendicularComponent[Momentum[Expand[x+y], dim],n,nb]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 Pair[LightConePerpendicularComponent[a,n,nb], LightConePerpendicularComponent[Momentum[Expand[x+y], dim],n,nb]] /; !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. Pair[LightConePerpendicularComponent[a_LorentzIndex,n_,nb_], LightConePerpendicularComponent[Momentum[x_, dim_:4],n_,nb_]] -
 	n3_. Pair[LightConePerpendicularComponent[a_LorentzIndex,n_,nb_], LightConePerpendicularComponent[Momentum[y_, dim_:4],n_,nb_]]):>
-		n3 Pair[LightConePerpendicularComponent[a,n,nb], LightConePerpendicularComponent[Momentum[Expand[x-y], dim],n,nb]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 Pair[LightConePerpendicularComponent[a,n,nb], LightConePerpendicularComponent[Momentum[Expand[x-y], dim],n,nb]] /; !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. CartesianPair[a_CartesianIndex, CartesianMomentum[x_, dim_:3]] + n4_. CartesianPair[a_CartesianIndex, CartesianMomentum[y_, dim_:3]]):>
 		CartesianPair[a, CartesianMomentum[ Expand[n3 x + n4 y],dim]]/; (NumberQ[n3] && NumberQ[n4]  && n3=!=n4) && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. CartesianPair[a_CartesianIndex, CartesianMomentum[x_, dim_:3]] + n3_. CartesianPair[a_CartesianIndex, CartesianMomentum[y_, dim_:3]]):>
-		n3 CartesianPair[a, CartesianMomentum[Expand[x+y], dim]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 CartesianPair[a, CartesianMomentum[Expand[x+y], dim]]/; !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. CartesianPair[a_CartesianIndex, CartesianMomentum[x_, dim_:3]] - n3_. CartesianPair[a_CartesianIndex, CartesianMomentum[y_, dim_:3]]):>
-		n3 CartesianPair[a, CartesianMomentum[Expand[x-y], dim]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 CartesianPair[a, CartesianMomentum[Expand[x-y], dim]]/; !MemberQ[optExcept,x] && !MemberQ[optExcept,y]
+};
 
+
+rulesTC[optExcept_] := {	
 	(n3_. TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[x_]] + n4_. TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[y_]]):>
 		TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[ Expand[n3 x + n4 y]]]/; (NumberQ[n3] && NumberQ[n4]  && n3=!=n4) && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[x_]] + n3_. TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[y_]]):>
-		n3 TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[Expand[x+y]]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
+		n3 TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[Expand[x+y]]]/; !MemberQ[optExcept,x] && !MemberQ[optExcept,y],
 
 	(n3_. TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[x_]] - n3_. TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[y_]]):>
-		n3 TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[Expand[x-y]]] && !MemberQ[optExcept,x] && !MemberQ[optExcept,y]
-
-(*
-	(n3_. Pair[a_LorentzIndex, Momentum[x_,dim_:4]] + n4_. Pair[a_LorentzIndex, Momentum[y_,dim_:4]]):>
-		Pair[a, Expand[MomentumExpand[n3 Momentum[x, dim] + n4 Momentum[y,dim]]]]/;
-			(!NumberQ[n3] || !NumberQ[n4]) && FreeQ2[{n3,n4},{LorentzIndex,Momentum,Pair}]*)
+		n3 TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[Expand[x-y]]]/; !MemberQ[optExcept,x] && !MemberQ[optExcept,y]
 };
 
 rulesLC = {
