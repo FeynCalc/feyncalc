@@ -33,9 +33,40 @@ If[testType===4,
 
 LaunchKernels[2];
 
+
+progressLogger[mtFile_String] :=
+      Module[{done = 0, total = Missing[], idToFile = Missing[], current = "", lastLen = 0,
+                      dir = FileBaseName[mtFile], base = VerbosePrintLogger[], show, afterOutput},
+              show[] := Module[{str},
+                      If[     MissingQ[total],
+                              total = Total[Length /@ Select[ToExpression /@ Names["Tests`" <> dir <> "`*"], ListQ]]
+                      ];
+                      str = ToString[done] <> "/" <> ToString[Max[total, done]] <> " done" <>
+                              If[current =!= "", ", running " <> current, ""];
+                      WriteString[$Output, "\r" <> str <> StringRepeat[" ", Max[0, lastLen - StringLength[str]]]];
+                      lastLen = StringLength[str]
+              ];
+              (* after the base logger printed failure details, the progress line starts afresh *)
+              afterOutput[event_, tr_] := (WriteString[$Output, "\n"]; base[event][tr]; lastLen = 0; done++; show[]);
+              Join[base, <|
+                      "LogTestInfo"                   -> Function[{id, idx, sec},
+                              If[     MissingQ[idToFile],
+                                      idToFile = Association[Flatten[Function[f,
+                                              Thread[StringCases[ReadString[f], RegularExpression["\"(fcst[^\"]+)\""] -> "$1"] -> FileBaseName[f]]] /@
+                                              FileNames["*.test", DirectoryName[mtFile]]]]
+                              ];
+                              current = Lookup[idToFile, ToString[id], ToString[id]];
+                              show[]],
+                      "LogSuccess"                    -> Function[{tr}, done++; show[]],
+                      "LogFailure"                    -> Function[{tr}, afterOutput["LogFailure", tr]],
+                      "LogMessagesFailure"    -> Function[{tr}, afterOutput["LogMessagesFailure", tr]],
+                      "LogError"                              -> Function[{tr}, afterOutput["LogError", tr]]
+              |>]
+      ];
+
 testRunner[test_String]:=
 	(time=AbsoluteTime[];
-	If[!MUnit`TestRun[test,Loggers->{VerbosePrintLogger[]}],
+	If[!MUnit`TestRun[test,Loggers->{progressLogger[FileBaseName[test]]}],
 		FCPrint[0,"\n ERROR! Some tests from ", test, " failed! Test run aborted!\n",UseWriteString->True];
 		Exit[1],
 		FCPrint[0,"\nTiming: ", N[AbsoluteTime[] - time, 4], " seconds",UseWriteString->True];
