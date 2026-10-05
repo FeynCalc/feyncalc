@@ -200,14 +200,75 @@ fciRules = {
 
 fciHeads = First/@fciRules;
 
+
+rules =  Join[
+	{
+		LC[a___][b___]			:> lcl[{a},{b}],
+		LCD[a___][b___]			:> lcdl[{a},{b}],
+		CLC[a___][b___]			:> clcl[{a},{b}],
+		CLCD[a___][b___] 		:> clcdl[{a},{b}],
+		LeviCivita[a___][b___]	:> levicivital[{a},{b}]
+	},
+	fciRules,
+	{ScalarProduct :> scalarP},
+	{Dot -> DOT},
+	{ChiralityProjector[1] :> DiracGamma[6]},
+	{ChiralityProjector[-1] :> DiracGamma[7]}
+];
+
+reversedRules = Dispatch[Map[Reverse, rules]];
+
+rules = Dispatch[rules];
+
+relevantSymbols = Alternatives@@(Join[{LC,LCD,CLC,CLCD,LeviCivita},fciHeads,{ScalarProduct,ChiralityProjector}])
+
 FCI = FeynCalcInternal;
 
 Options[FeynCalcInternal] = {
+	FCVerbose 			-> False,
 	FinalSubstitutions	-> {},
 	MaxIterations		-> 20
 };
 
 SetAttributes[FeynCalcInternal, HoldFirst];
+
+FeynCalcInternal[expr_, OptionsPattern[]] :=
+	Block[{ex, finalRules, optFinalSubstitutions, optVerbose, res},
+
+		If [OptionValue[FCVerbose]===False,
+				optVerbose=$VeryVerbose,
+				If[MatchQ[OptionValue[FCVerbose], _Integer],
+					optVerbose=OptionValue[FCVerbose]
+				];
+		];
+
+		optFinalSubstitutions = OptionValue[FinalSubstitutions];
+
+		(* to avoid multiple evaluations of expr because of HoldFirst *)
+		ex = expr;
+
+		FCPrint[1,"FeynCalcInternal: Entering.", FCDoControl->optVerbose];
+		FCPrint[3,"FeynCalcInternal: Entering with: ", ex, FCDoControl->optVerbose];
+
+		finalRules = rules;
+
+		If[	optFinalSubstitutions =!={},
+				finalRules = Dispatch[Join[Normal[finalRules],optFinalSubstitutions]]
+		];
+
+		If[	FreeQ[ex, relevantSymbols],
+			Return[ex]
+		];
+
+		res =  ReplaceRepeated[ex, finalRules, MaxIterations -> OptionValue[MaxIterations]];
+
+		res = res /. reversedRules;
+
+		FCPrint[1,"FeynCalcInternal: Leaving.", FCDoControl->optVerbose];
+		FCPrint[3,"FeynCalcInternal: Leaving with: ", res, FCDoControl->optVerbose];
+
+		res
+	];
 
 sdeltacont[a_, b_] :=
 	SUNDelta[SUNIndex[a], SUNIndex[b]];
@@ -224,46 +285,6 @@ sdeltacontr[a_, b_] :=
 sfdeltacontr[a_, b_] :=
 	SUNFDeltaContract[SUNFIndex[a], SUNFIndex[b]];
 
-FeynCalcInternal[expr_, OptionsPattern[]] :=
-	Block[{rules, reversedRules, optFinalSubstitutions, res},
-
-		optFinalSubstitutions = OptionValue[FinalSubstitutions];
-
-		rules =  Join[
-			{
-				LC[a___][b___]			:> lcl[{a},{b}],
-				LCD[a___][b___]			:> lcdl[{a},{b}],
-				CLC[a___][b___]			:> clcl[{a},{b}],
-				CLCD[a___][b___] 		:> clcdl[{a},{b}],
-				LeviCivita[a___][b___]	:> levicivital[{a},{b}]
-			},
-			fciRules,
-			{ScalarProduct :> scalarP},
-			{Dot -> DOT},
-			{ChiralityProjector[1] :> DiracGamma[6]},
-			{ChiralityProjector[-1] :> DiracGamma[7]}
-		];
-
-		reversedRules = Map[Reverse, rules];
-
-		If[optFinalSubstitutions =!={},
-				rules = Join[rules,optFinalSubstitutions]
-		];
-
-		If[	FreeQ2[expr,Join[{LC,LCD,CLC,CLCD,LeviCivita},fciHeads,{ScalarProduct,ChiralityProjector}]],
-			Return[expr]
-		];
-
-		res =  ReplaceRepeated[expr, Dispatch[rules], MaxIterations -> OptionValue[MaxIterations]];
-
-		res = res /. Dispatch[reversedRules];
-
-		res
-	];
-
-loin1[x_,___] :=
-	x;
-
 metricT[x_, y_,op_:{} ] :=
 	Pair[LorentzIndex[x,Dimension/.op/.Options[MetricTensor] ],
 		LorentzIndex[y,Dimension/.op/.Options[MetricTensor] ]];
@@ -275,7 +296,7 @@ metricT[a_^2 , opt___] :=
 	metricT[a, a, opt];
 
 metricT[x__] :=
-	(metricT@@({x} /. LorentzIndex -> loin1));
+	(metricT@@({x} /. LorentzIndex[z_,___] :> z));
 
 metricT[x_, x_,op_:{}] :=
 	(Dimension/.op/.Options[MetricTensor]);
@@ -526,23 +547,22 @@ sfadint2[b__List] :=
 	FeynAmpDenominator @@ Map[spropp[#,sfadim,sfadEtaSign]&, {b}/. Repeated->repeated];
 
 propp[{x_}]:=
-	PropagatorDenominator[Momentum[x, fadim],0]//MomentumExpand;
+	PropagatorDenominator[MomentumExpand[Momentum[x, fadim]],0];
 
 (* Pattern matching related *)
 propp[{repeated[{x_, m_}]}]:=
-	Repeated[PropagatorDenominator[Momentum[x, fadim],
-	m] // MomentumExpand];
+	Repeated[PropagatorDenominator[MomentumExpand[Momentum[x, fadim]], m]];
 
 propp[{x_, m_}]:=
-	PropagatorDenominator[Momentum[x, fadim],
-	m] // MomentumExpand;
+	PropagatorDenominator[MomentumExpand[Momentum[x, fadim]],
+	m];
 
 
 cproppMomPart[{ex1_,ex2_}, dim_]:=
-	{CartesianMomentum[ex1, dim], ex2}//MomentumExpand;
+	{MomentumExpand[CartesianMomentum[ex1, dim]], If[FreeQ[ex2, CartesianMomentum], ex2, MomentumExpand[ex2]]};
 
 cproppMomPart[ex_/;Head[ex]=!=List, dim_]:=
-	{CartesianMomentum[ex, dim],0}//MomentumExpand;
+	{MomentumExpand[CartesianMomentum[ex, dim]],0};
 
 
 cproppMassPart[{m2_, etasign_}, _]:=
@@ -568,10 +588,10 @@ cpropp[{a_,  b_ , n_:1}, dim_, etaOpt_]:=
 
 
 sproppMomPart[{ex1_,ex2_}, dim_]:=
-	{Momentum[ex1, dim], ex2}//MomentumExpand;
+	{MomentumExpand[Momentum[ex1, dim]], If[FreeQ[ex2, Momentum], ex2, MomentumExpand[ex2]]};
 
 sproppMomPart[ex_/;Head[ex]=!=List, dim_]:=
-	{Momentum[ex, dim],0}//MomentumExpand;
+	{MomentumExpand[Momentum[ex, dim]],0};
 
 (*Notice that m^2 has the minus sign by default!*)
 sproppMassPart[{m2_, etasign_}, _]:=
