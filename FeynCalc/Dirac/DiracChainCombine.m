@@ -42,8 +42,8 @@ rulesMain = {
 	(* Works also for Expand[DiracChainExpand[DCHN[1 + GA5, i, j] DCHN[1 + GA5, k, l]]]*)
 	(n1_. DiracChain[x_, i1: (DiracIndex|ExplicitDiracIndex|Spinor)[__], i2: (DiracIndex|ExplicitDiracIndex|Spinor)[__]] +
 		n2_. DiracChain[y_, i1: (DiracIndex|ExplicitDiracIndex|Spinor)[__], i2: (DiracIndex|ExplicitDiracIndex|Spinor)[__]])/;
-		!(Denominator[n1]===1 && Denominator[n2]===1 && NonCommFreeQ[{n1,n2}] && FreeQ[{n1,n2}, DiracChain]) && Expand[(n1-n2)]==0 :>
-			n1 DiracChain[mark (x - y), i1, i2]
+		!(Denominator[n1]===1 && Denominator[n2]===1 && NonCommFreeQ[{n1,n2}] && FreeQ[{n1,n2}, DiracChain]) && (n1 === n2 || PossibleZeroQ[n1 - n2]) :>
+			n1 DiracChain[mark (x + y), i1, i2]
 };
 
 
