@@ -57,12 +57,10 @@ End[]
 
 Begin["`SUNSimplify`Private`"]
 
-dummyInd::usage="";
 optSUNTraceEvaluate::usage="";
 
 Options[SUNSimplify] = {
 	Check				-> True,
-	Collecting			-> True,
 	Explicit			-> False,
 	FCI 				-> False,
 	FCE 				-> False,
@@ -116,10 +114,9 @@ SUNSimplify[expr_List, opts:OptionsPattern[]] :=
 
 SUNSimplify[expr_/; !MemberQ[{List,Equal},Head[expr]], OptionsPattern[]] :=
 	Block[{	ex, temp, optSUNNToCACF, optExplicit, optFactoring, time, sunsiIso, listColoredObjects,
-			listColoredObjectsEval, finalRepRule, optSUNFJacobi, optCollecting, res, optTimeConstrained,
+			listColoredObjectsEval, finalRepRule, optSUNFJacobi, res, optTimeConstrained,
 			listColorFactor, listColorFactorEval, check, mark, hash, optVerbose},
 
-		optCollecting		= OptionValue[Collecting];
 		optFactoring		= OptionValue[Factoring];
 		optSUNNToCACF		= OptionValue[SUNNToCACF];
 		optExplicit			= OptionValue[Explicit];
@@ -149,7 +146,7 @@ SUNSimplify[expr_/; !MemberQ[{List,Equal},Head[expr]], OptionsPattern[]] :=
 		temp = FCColorIsolate[temp, FCI->True,Isolate->True, IsolateFast->True, IsolateNames->sunsiIso, Head->sunObj,
 			ClearHeads->{sunObj}, ExceptHeads->{SUNN,CA,CF}, "ExpandNestedDOTs" -> True, FCTraceExpand->True];
 		FCPrint[1,"SUNSimplify: collecting done, timing: ", N[AbsoluteTime[] - time, 4] , FCDoControl->optVerbose];
-		FCPrint[3, "SUNSimplify: After collecting terms w.r.t. coloredcolorSimplifyFromSUNF2SUND2 objects: ",temp, FCDoControl->optVerbose];
+		FCPrint[3, "SUNSimplify: After collecting terms w.r.t. colored objects: ",temp, FCDoControl->optVerbose];
 
 		(*	Verify that all color expressions have been properly isolated *)
 		If[	OptionValue[Check],
@@ -422,16 +419,16 @@ colorSimplifyToSUNF2SUND2[rest_. sund[r1___, a_SUNIndex, r2___] sund[r3___, a_SU
 
 
 colorSimplifyFromSUNF2SUND2[rest_. sunf2[a_SUNIndex,b_SUNIndex,c_SUNIndex,d_SUNIndex]] :=
-	(
-	dummyInd=SUNIndex[FCGV[ToString[Unique["sun"]]]];
-	colorSimplifyFromSUNF2SUND2[rest sunf[dummyInd,a,b] sunf[dummyInd,c,d]]
-	);
+	Block[{dummyInd},
+		dummyInd=SUNIndex[FCGV[ToString[Unique["sun"]]]];
+		colorSimplifyFromSUNF2SUND2[rest sunf[dummyInd,a,b] sunf[dummyInd,c,d]]
+	];
 
 colorSimplifyFromSUNF2SUND2[rest_. sund2[a_SUNIndex,b_SUNIndex,c_SUNIndex,d_SUNIndex]] :=
-	(
-	dummyInd=SUNIndex[FCGV[ToString[Unique["sun"]]]];
-	colorSimplifyFromSUNF2SUND2[rest sund[dummyInd,a,b] sund[dummyInd,c,d]]
-	);
+	Block[{dummyInd},
+		dummyInd=SUNIndex[FCGV[ToString[Unique["sun"]]]];
+		colorSimplifyFromSUNF2SUND2[rest sund[dummyInd,a,b] sund[dummyInd,c,d]]
+	];
 
 
 
@@ -590,18 +587,18 @@ colorSimplifyGeneric[rest_. sunf[_SUNIndex,_SUNIndex,_SUNIndex]^2]:=
 colorSimplifyGeneric[rest_. sund[_SUNIndex,_SUNIndex,_SUNIndex]^2]:=
 	-2 (4-CA^2) CF colorSimplifyGeneric[rest];
 
-(* f^abc f^abd = N d^{cd} *)
+(* f^abc f^abd = N kd^{cd} *)
 colorSimplifyGeneric[rest_. sunf[r1___,a_SUNIndex,r2___,b_SUNIndex,r3___] sunf[r4___,a_SUNIndex,r5___,b_SUNIndex,r6___]] :=
 			SUNN (-1)^(Length[{r2}] + Length[{r5}]) colorSimplifyGeneric[rest SUNDelta[r2,r3,r1,r5,r6,r4]];
 
 colorSimplifyGeneric[rest_. sunf[r1___,a_SUNIndex,r2___,b_SUNIndex,r3___] sunf[r4___,b_SUNIndex,r5___,a_SUNIndex,r6___]] :=
 			SUNN (-1)^(Length[{r2}] + Length[{r5}]+1) colorSimplifyGeneric[rest SUNDelta[r2,r3,r1,r5,r6,r4]];
 
-(* d^abc d^abd = (N^2-4)/N d^{cd} *)
+(* d^abc d^abd = (N^2-4)/N kd^{cd} *)
 colorSimplifyGeneric[rest_. sund[r1___,a_SUNIndex,r2___,b_SUNIndex,r3___] sund[s1___,a_SUNIndex,s2___,b_SUNIndex,s3___]] :=
 			(SUNN^2 - 4)/SUNN colorSimplifyGeneric[rest SUNDelta[r1,r2,r3,s1,s2,s3]];
 
-(* d^abc d^abd = (N^2-4)/N d^{cd} *)
+(* d^abc d^abd = (N^2-4)/N kd^{cd} *)
 colorSimplifyGeneric[rest_. sund[r1___,a_SUNIndex,r2___,b_SUNIndex,r3___] sund[s1___,b_SUNIndex,s2___,a_SUNIndex,s3___]] :=
 			(SUNN^2 - 4)/SUNN colorSimplifyGeneric[rest SUNDelta[r1,r2,r3,s1,s2,s3]];
 
@@ -621,7 +618,7 @@ colorSimplifyGeneric[_. sunf[___,a_SUNIndex,___,b_SUNIndex,___] sund[___,b_SUNIn
 (* Products of a single SUNF/SUND with a SUNT 							  *)
 (* ---------------------------------------------------------------------- *)
 
-(* f^abc T^a = i [T^b, T^c] *)
+(* f^abc T^a = - i [T^b, T^c] *)
 colorSimplifyGeneric[rest_. sunf[r1___,a_SUNIndex, r2___] SUNT[a_SUNIndex]]:=
 	(
 	I colorSimplifyGeneric[rest holdDOTColor[SUNT[Last[{r2,r1}]], SUNT[First[{r2,r1}]]]] -
@@ -649,7 +646,7 @@ colorSimplifyGeneric[rest_. sunf[r1___,a_SUNIndex, r2___] sunTrace[holdDOTColor[
 	I colorSimplifyGeneric[rest sunTrace[holdDOTColor[r3,SUNT[First[{r2,r1}]], SUNT[Last[{r2,r1}]],r4]]]
 	)/; Length[{r2,r1}]===2;
 
-(* d^abc T^a = {T^b,T^c} - 1/N d^bc *)
+(* d^abc T^a = {T^b,T^c} - 1/N kd^bc *)
 colorSimplifyGeneric[rest_. sund[r1___,a_SUNIndex, r2___] SUNT[a_SUNIndex]] :=
 	(
 	colorSimplifyGeneric[rest holdDOTColor[SUNT[Last[{r2,r1}]], SUNT[First[{r2,r1}]]]] +
@@ -747,10 +744,10 @@ colorSimplifyGeneric[rest_. sunf2[b_, c_SUNIndex, d_, a_SUNIndex] sunf[r1___,a_S
 	to convert one of them into a product of two sunf symbols.
 *)
 colorSimplifyGeneric[rest_. sunf2[x__] sunf2[a_SUNIndex,b_SUNIndex,c_SUNIndex,d_SUNIndex]] :=
-	(
-	dummyInd=SUNIndex[FCGV[ToString[Unique["sun"]]]];
-	colorSimplifyGeneric[rest sunf2[x] sunf[dummyInd,a,b] sunf[dummyInd,c,d]]
-	);
+	Block[{dummyInd},
+		dummyInd=SUNIndex[FCGV[ToString[Unique["sun"]]]];
+		colorSimplifyGeneric[rest sunf2[x] sunf[dummyInd,a,b] sunf[dummyInd,c,d]]
+	];
 
 
 (* d_2^abci d_2^idea *)
@@ -823,11 +820,11 @@ sunf[a_SUNIndex,b_SUNIndex,c_SUNIndex]:=
 		f_2^aabc = 0
 		f_2^abcc = 0
 
-		f_2^abac = N d^bc
-		f_2^abcb = N d^ac
+		f_2^abac = N kd^bc
+		f_2^abcb = N kd^ac
 
-		f_2^abca = -N d^bc
-		f_2^abbc = -N d^ac
+		f_2^abca = -N kd^bc
+		f_2^abbc = -N kd^ac
 
 *)
 
@@ -869,12 +866,6 @@ sunf2[a_,b_SUNIndex,b_SUNIndex,c_]:=
 		d_2^abcd =  d_2^cdab
 
 	*)
-
-sund2[a_,a_,b__]:=
-	0/; FCPatternFreeQ[{a,b}];
-
-sund2[a__,b_,b_]:=
-	0/; FCPatternFreeQ[{a,b}];
 
 sund2[a_,b_,c_,d_]:=
 	sund2[b,a,c,d]/; !OrderedQ[{a,b}] && FCPatternFreeQ[{a,b,c,d}];

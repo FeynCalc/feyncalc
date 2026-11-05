@@ -321,6 +321,66 @@ SUNFIndex[k], SUNFIndex[l]])/2"},
     x13, x02] SUNF[x07, x14, x04] SUNF[x01, x10, x11] SUNF[x09, x13, \
    x06] SUNF[x03, x07, x08], SUNIndexNames -> {z}]",
 "1/4*CA^3*SUNF[SUNIndex[x04], SUNIndex[x05], SUNIndex[z]] SUNF[SUNIndex[x10], \
-  SUNIndex[x11], SUNIndex[z]]"}
+  SUNIndex[x11], SUNIndex[z]]"},
+{"fcstSUNSimplify-ID87",
+"SUNSimplify[SUND[i,i,a]SUND[j,k,a],SUNIndexNames->{u,v,w}]","0"},
+{"fcstSUNSimplify-ID88",
+"SUNSimplify[SUND[a,i,i]SUND[a,j,k],SUNIndexNames->{u,v,w}]","0"},
+{"fcstSUNSimplify-ID89",
+"SUNSimplify[SUNF[i,i,a]SUNF[j,k,a],SUNIndexNames->{u,v,w}]","0"},
+{"fcstSUNSimplify-ID90",
+"SUNSimplify[SUND[i,j,i]SUND[k,j,l],SUNIndexNames->{u,v,w}]","0"},
+{"fcstSUNSimplify-ID91",
+"SUNSimplify[SUND[a,b,b]SUND[a,c,c],SUNIndexNames->{u,v,w}]","0"},
+{"fcstSUNSimplify-ID92",
+"SUNSimplify[SUND[i,j,k]SUND[i,j,k],SUNIndexNames->{u,v,w}]",
+"-2*(4 - CA^2)*CF"},
+{"fcstSUNSimplify-ID93",
+"SUNSimplify[SUNF[i,j,k]SUNF[i,j,l],SUNIndexNames->{u,v,w}]",
+"CA*SUNDelta[SUNIndex[k], SUNIndex[l]]"},
+{"fcstSUNSimplify-ID94",
+"SUNSimplify[SUNF[i,j,a]SUNF[i,j,b],SUNIndexNames->{u,v,w}]",
+"CA*SUNDelta[SUNIndex[a], SUNIndex[b]]"},
+{"fcstSUNSimplify-ID95",
+"SUNSimplify[SUNF[i,a,b]SUNF[j,a,b],SUNIndexNames->{u,v,w}]",
+"CA*SUNDelta[SUNIndex[i], SUNIndex[j]]"},
+{"fcstSUNSimplify-ID96",
+"SUNSimplify[SUNF[i,a,b]SUNF[i,c,d],SUNIndexNames->{u,v,w}]",
+"SUNF[SUNIndex[a], SUNIndex[b], SUNIndex[u]]*SUNF[SUNIndex[c], \
+SUNIndex[d], SUNIndex[u]]"},
+{"fcstSUNSimplify-ID97",
+"SUNSimplify[SUNF[a,b,i]SUNF[c,i,d],SUNIndexNames->{u,v,w}]",
+"-(SUNF[SUNIndex[a], SUNIndex[b], SUNIndex[u]]*SUNF[SUNIndex[c], \
+SUNIndex[d], SUNIndex[u]])"},
+{"fcstSUNSimplify-ID98",
+"SUNSimplify[SUNF[a,i,b]SUNF[c,i,d],SUNIndexNames->{u,v,w}]",
+"SUNF[SUNIndex[a], SUNIndex[b], SUNIndex[u]]*SUNF[SUNIndex[c], \
+SUNIndex[d], SUNIndex[u]]"},
+{"fcstSUNSimplify-ID99",
+"SUNSimplify[SUNF[i,a,b]SUNF[c,d,i],SUNIndexNames->{u,v,w}]",
+"SUNF[SUNIndex[a], SUNIndex[b], SUNIndex[u]]*SUNF[SUNIndex[c], \
+SUNIndex[d], SUNIndex[u]]"},
+{"fcstSUNSimplify-ID100",
+"SUNSimplify[SUNF[x,a,b]SUNF[x,c,d]SUNF[a,p,q],SUNIndexNames->{u,v,w}]",
+"-(SUNF[SUNIndex[b], SUNIndex[u], SUNIndex[v]]*SUNF[SUNIndex[c], \
+SUNIndex[d], SUNIndex[v]]*SUNF[SUNIndex[p], SUNIndex[q], SUNIndex[u]])"},
+{"fcstSUNSimplify-ID101",
+"SUNSimplify[SUNF[i,a,b]SUNF[i,c,d],SUNFJacobi->True,SUNIndexNames->{u,v,w}]",
+"-(SUNF[SUNIndex[a], SUNIndex[d], SUNIndex[u]]*SUNF[SUNIndex[b], \
+SUNIndex[c], SUNIndex[u]]) + SUNF[SUNIndex[a], SUNIndex[c], \
+SUNIndex[u]]*SUNF[SUNIndex[b], SUNIndex[d], SUNIndex[u]]"},
+{"fcstSUNSimplify-ID102",
+"SUNSimplify[SUNF[a,b,i]SUNF[c,d,i],SUNFJacobi->True,SUNIndexNames->{u,v,w}]",
+"-(SUNF[SUNIndex[a], SUNIndex[d], SUNIndex[u]]*SUNF[SUNIndex[b], \
+SUNIndex[c], SUNIndex[u]]) + SUNF[SUNIndex[a], SUNIndex[c], \
+SUNIndex[u]]*SUNF[SUNIndex[b], SUNIndex[d], SUNIndex[u]]"},
+{"fcstSUNSimplify-ID103",
+"SUNSimplify[SUNF[a,r,s]SUNF[b,r,s],SUNNToCACF->False,SUNIndexNames->{u,v,w}]",
+"SUNN*SUNDelta[SUNIndex[a], SUNIndex[b]]"},
+{"fcstSUNSimplify-ID104","SUNSimplify[SUNF[a,b,c]SUNF[a,b,c],SUNNToCACF->True]",
+"2*CA^2*CF"},
+{"fcstSUNSimplify-ID105",
+"SUNSimplify[SUNTrace[SUNT[a,b],SUNTraceEvaluate->True],\
+SUNIndexNames->{u,v,w}]","SUNDelta[SUNIndex[a], SUNIndex[b]]/2"}
 };
 

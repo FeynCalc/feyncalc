@@ -40,8 +40,6 @@ End[]
 
 Begin["`SUNTrace`Private`"]
 
-sTrVerbose::usage="";
-
 Options[SUNTrace] = {
 	FCColorIsolate		-> True,
 	FCVerbose			-> False,
@@ -62,7 +60,7 @@ SUNTrace[0, OptionsPattern[]] :=
 
 
 SUNTrace[expr_, OptionsPattern[]] :=
-	Block[{	ex, res, time, sunHead, sunObjects,
+	Block[{	ex, res, time, sunHead, sunObjects, sTrVerbose,
 			sunObjectsEval, null1, null2, freePart, sunPart, repRule,
 			optSUNIndexNames},
 

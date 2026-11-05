@@ -94,6 +94,30 @@ i]*SUNF[a, b, j]*SUNF[e, i, j])/16"},
 {"fcstSUNTrace-ID24",
 "SUNTrace[SUNT[a] . SUNT[b] . SUNT[c] - SUNT[c] . SUNT[b] . SUNT[a],
 SUNTraceEvaluate -> True]",
-"(I/2)*SUNF[SUNIndex[a], SUNIndex[b], SUNIndex[c]]"}
+"(I/2)*SUNF[SUNIndex[a], SUNIndex[b], SUNIndex[c]]"},
+{"fcstSUNTrace-ID25",
+"SUNTrace[SUNT[a,b],SUNTraceEvaluate->True,FCColorIsolate->False]",
+"SUNDelta[SUNIndex[a], SUNIndex[b]]/2"},
+{"fcstSUNTrace-ID26",
+"SUNTrace[SUNT[a].SUNT[b].SUNT[c],SUNTraceEvaluate->True,FCColorIsolate->False]",
+"SUND[SUNIndex[a], SUNIndex[b], SUNIndex[c]]/4 + (I/4)*SUNF[SUNIndex[a], \
+SUNIndex[b], SUNIndex[c]]"},
+{"fcstSUNTrace-ID27",
+"SUNTrace[SUNT[a,b,c,d],SUNTraceEvaluate->True,SUNIndexNames->{al,be,ga,de}]",
+"(SUND[SUNIndex[a], SUNIndex[al], SUNIndex[d]]*SUND[SUNIndex[al], \
+SUNIndex[b], SUNIndex[c]])/8 - (SUND[SUNIndex[a], SUNIndex[al], \
+SUNIndex[c]]*SUND[SUNIndex[al], SUNIndex[b], SUNIndex[d]])/8 + \
+(SUND[SUNIndex[a], SUNIndex[al], SUNIndex[b]]*SUND[SUNIndex[al], \
+SUNIndex[c], SUNIndex[d]])/8 + (SUNDelta[SUNIndex[a], \
+SUNIndex[d]]*SUNDelta[SUNIndex[b], SUNIndex[c]])/(4*SUNN) - \
+(SUNDelta[SUNIndex[a], SUNIndex[c]]*SUNDelta[SUNIndex[b], \
+SUNIndex[d]])/(4*SUNN) + (SUNDelta[SUNIndex[a], SUNIndex[b]]*SUNDelta[\
+SUNIndex[c], SUNIndex[d]])/(4*SUNN) + (I/8)*SUND[SUNIndex[al], SUNIndex[b], \
+SUNIndex[c]]*SUNF[SUNIndex[a], SUNIndex[al], SUNIndex[d]] + \
+(I/8)*SUND[SUNIndex[a], SUNIndex[al], SUNIndex[d]]*SUNF[SUNIndex[al], \
+SUNIndex[b], SUNIndex[c]]"},
+{"fcstSUNTrace-ID28","SUNTrace[SUNN,SUNTraceEvaluate->True]","SUNN^2"},
+{"fcstSUNTrace-ID29","SUNTrace[SUNT[i,i],SUNTraceEvaluate->True]",
+"(-1 + SUNN^2)/2"}
 };
 
