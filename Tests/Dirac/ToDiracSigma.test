@@ -38,5 +38,35 @@ ToDiracSigma[#, CGA[j], CGA[i]] & // FCE","DiracSigma[CGA[i], CGA[j]]"},
 {"fcstToDiracSigma-ID9", "ToDiracSigma[GA[i, j] == x, GA[i], GA[j], FCE -> True]",
 "-I DiracSigma[GA[i], GA[j]] + MT[i, j] == x"},
 {"fcstToDiracSigma-ID10", "ToDiracSigma[{GA[i, j], GA[j, i]}, GA[i], GA[j], FCE -> True]",
-"{-I DiracSigma[GA[i], GA[j]] + MT[i, j], GA[j].GA[i]}"}
+"{-I DiracSigma[GA[i], GA[j]] + MT[i, j], GA[j].GA[i]}"},
+{"fcstToDiracSigma-ID11", "ToDiracSigma[GA[i, j], GA[i], GA[j], DotSimplify\
+-> False]",
+"(-I)*DiracSigma[DiracGamma[LorentzIndex[i]], DiracGamma[LorentzIndex[j]]] +\
+Pair[LorentzIndex[i], LorentzIndex[j]]"},
+{"fcstToDiracSigma-ID12", "Quiet[CheckAbort[ToDiracSigma[GA[i, j], SP[p, q],\
+GA[i]], \"ABORTED\"]]",
+"\"ABORTED\""},
+{"fcstToDiracSigma-ID13", "ToDiracSigma[GA[mu, nu, ro, si], GA[nu], GA[ro],\
+FCE -> True]",
+"(-I)*GA[mu] . DiracSigma[GA[nu], GA[ro]] . GA[si] + GA[mu] . GA[si]*MT[nu, ro]"},
+{"fcstToDiracSigma-ID14", "ToDiracSigma[GA[i, j, i, j], GA[i], GA[j], FCE ->\
+True]",
+"MT[i, j]*((-I)*DiracSigma[GA[i], GA[j]] + MT[i, j]) -\
+I*((-I)*DiracSigma[GA[i], GA[j]] . DiracSigma[GA[i], GA[j]] +\
+DiracSigma[GA[i], GA[j]]*MT[i, j])"},
+{"fcstToDiracSigma-ID15", "ToDiracSigma[GA[mu, nu], GA[i], GA[j], FCE ->\
+True]",
+"GA[mu] . GA[nu]"},
+{"fcstToDiracSigma-ID16", "ToDiracSigma[Spinor[Momentum[p1], m1].GA[i, j]\
+.Spinor[Momentum[p2], m2], GA[i], GA[j], FCE -> True]",
+"(-I)*Spinor[Momentum[p1], m1, 1] . DiracSigma[GA[i], GA[j]] . Spinor[\
+Momentum[p2], m2, 1] + Spinor[Momentum[p1], m1, 1] . Spinor[Momentum[p2], \
+m2, 1]*MT[i, j]"},
+{"fcstToDiracSigma-ID17", "ToDiracSigma[CGA[i, j, k, l], CGA[i], CGA[j], FCE\
+-> True]",
+"(-I)*DiracSigma[CGA[i], CGA[j]] . CGA[k] . CGA[l] - CGA[k] . CGA[l]*KD[i, j]"},
+{"fcstToDiracSigma-ID18", "ToDiracSigma[DiracTrace[GAD[i].GAD[j]], GA[i],\
+GA[j]]",
+"DiracTrace[DiracGamma[LorentzIndex[i, D], D] . DiracGamma[LorentzIndex[j, D],\
+D]]"}
 })

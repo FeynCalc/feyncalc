@@ -39,5 +39,31 @@ FCE -> True]","DCHN[GA[mu].GA[nu].GA[mu], i, j] FV[p, nu] == x"},
 {"fcstDiracChainFactor-ID6","DiracChainFactor[{DCHN[GA[mu].GA[nu].GA[mu] FV[p, nu], i, j],
 DCHN[GA[mu].GA[s].GA[mu] FV[p, s], i, j]
 }, FCE -> True]","{DCHN[GA[mu].GA[nu].GA[mu], i, j] FV[p, nu],
-DCHN[GA[mu].GA[s].GA[mu], i, j] FV[p, s]}"}
+DCHN[GA[mu].GA[s].GA[mu], i, j] FV[p, s]}"},
+{"fcstDiracChainFactor-ID7", "DiracChainFactor[DCHN[GS[p].GS[q] SP[a, b], i,\
+j]]",
+"DiracChain[DiracGamma[Momentum[p]] . DiracGamma[Momentum[q]], DiracIndex[i],\
+DiracIndex[j]]*Pair[Momentum[a], Momentum[b]]"},
+{"fcstDiracChainFactor-ID8", "DiracChainFactor[DCHN[GA[5], i, j]]",
+"DiracChain[DiracGamma[5], DiracIndex[i], DiracIndex[j]]"},
+{"fcstDiracChainFactor-ID9", "DiracChainFactor[DCHN[2 GS[p], i, j]]",
+"2*DiracChain[DiracGamma[Momentum[p]], DiracIndex[i], DiracIndex[j]]"},
+{"fcstDiracChainFactor-ID10", "DiracChainFactor[DCHN[MT[i, j], i, j]]",
+"DiracChain[1, DiracIndex[i], DiracIndex[j]]*Pair[LorentzIndex[i],\
+LorentzIndex[j]]"},
+{"fcstDiracChainFactor-ID11", "DiracChainFactor[CI[p, q] DCHN[GS[p], i, j]]",
+"CI[p, q]*DiracChain[DiracGamma[Momentum[p]], DiracIndex[i], DiracIndex[j]]"},
+{"fcstDiracChainFactor-ID12", "DiracChainFactor[DCHN[GS[p] + SP[a, b] GS[q],\
+i, j]]",
+"DiracChain[DiracGamma[Momentum[p]] + DiracGamma[Momentum[q]]*Pair[Momentum[a],\
+Momentum[b]], DiracIndex[i], DiracIndex[j]]"},
+{"fcstDiracChainFactor-ID13", "DiracChainFactor[DCHN[SP[a, b] GS[p], i, j]\
+DCHN[GS[q], j, i]]",
+"DiracChain[DiracGamma[Momentum[p]], DiracIndex[i],\
+DiracIndex[j]]*DiracChain[DiracGamma[Momentum[q]], DiracIndex[j],\
+DiracIndex[i]]*Pair[Momentum[a], Momentum[b]]"},
+{"fcstDiracChainFactor-ID14", "DiracChainFactor[DCHN[DiracSigma[GS[p],\
+GS[q]], i, j]]",
+"DiracChain[DiracSigma[DiracGamma[Momentum[p]], DiracGamma[Momentum[q]]],\
+DiracIndex[i], DiracIndex[j]]"}
 });

@@ -27,5 +27,40 @@ GAD[al].GAD[i2].GAD[i3].GAD[i4].GAD[i5].GAD[be].GAD[ga].GAD[
 GAD[al].GAD[j2].GAD[j3].GAD[j4].GAD[j5].GAD[nu].GAD[rho].GAD[
 	si]] LCD[be, ga, i6, mu] LCD[j6, nu, rho, si]"},
 {"fcstToLarin-ID3","FCE[ToLarin[GAD[i1, i2, i3, i4, i5].CGA[i6].GA[5]]]",
-"GAD[i1].GAD[i2].GAD[i3].GAD[i4].GAD[i5].CGA[i6].GA[5]"}
+"GAD[i1].GAD[i2].GAD[i3].GAD[i4].GAD[i5].CGA[i6].GA[5]"},
+{"fcstToLarin-ID4", "ToLarin[GA[5].GAD[mu]]",
+"DiracGamma[5] . DiracGamma[LorentzIndex[mu, D], D]"},
+{"fcstToLarin-ID5", "ToLarin[GAD[mu].GAD[nu]]",
+"DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[nu, D], D]"},
+{"fcstToLarin-ID6", "FCCanonicalizeDummyIndices[ToLarin[GAD[mu].GA[5]],\
+LorentzIndexNames -> {al, be, ga}]",
+"(-1/6*I)*DiracGamma[LorentzIndex[al, D], D] . DiracGamma[LorentzIndex[be, D],\
+ D] . DiracGamma[LorentzIndex[ga, D], D]*Eps[LorentzIndex[mu, D],\
+ LorentzIndex[al, D], LorentzIndex[be, D], LorentzIndex[ga, D]]"},
+{"fcstToLarin-ID7", "FCE[FCCanonicalizeDummyIndices[ToLarin[GAD[mu].GA[5]],\
+LorentzIndexNames -> {al, be, ga}]]",
+"(I/6)*GAD[al] . GAD[be] . GAD[ga]*LCD[al, be, ga, mu]"},
+{"fcstToLarin-ID8", "FCCanonicalizeDummyIndices[ToLarin[GAD[mu].GA[5].GAD[nu].GA[5]],\
+LorentzIndexNames -> {al, be, ga, si, rho, sig, tau, kap}]",
+"-1/36*(DiracGamma[LorentzIndex[al, D], D] . DiracGamma[LorentzIndex[be, D], D] \
+. DiracGamma[LorentzIndex[ga, D], D] . DiracGamma[LorentzIndex[si, D], D] \
+. DiracGamma[LorentzIndex[rho, D], D] . DiracGamma[LorentzIndex[sig, D], D]*\
+Eps[LorentzIndex[mu, D], LorentzIndex[al, D], LorentzIndex[be, D], \
+LorentzIndex[ga, D]]*Eps[LorentzIndex[nu, D], LorentzIndex[si, D], \
+LorentzIndex[rho, D], LorentzIndex[sig, D]])"},
+{"fcstToLarin-ID9", "FCCanonicalizeDummyIndices[ToLarin[GS[p].GA[5], \
+Dimension -> 4], LorentzIndexNames -> {al, be, ga}]",
+"(-1/6*I)*DiracGamma[LorentzIndex[al]] . DiracGamma[LorentzIndex[be]] . \
+DiracGamma[LorentzIndex[ga]]*Eps[Momentum[p], LorentzIndex[al], \
+LorentzIndex[be], LorentzIndex[ga]]"},
+{"fcstToLarin-ID10", "FCCanonicalizeDummyIndices[ToLarin[GAD[mu].GAD[nu].GA[5]],\
+LorentzIndexNames -> {al, be, ga}]",
+"(-1/6*I)*DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[al, D], \
+D] . DiracGamma[LorentzIndex[be, D], D] . DiracGamma[LorentzIndex[ga, D], D]*\
+Eps[LorentzIndex[nu, D], LorentzIndex[al, D], LorentzIndex[be, D], \
+LorentzIndex[ga, D]]"},
+{"fcstToLarin-ID11", "ToLarin[GA[5].GAD[mu] == x]",
+"DiracGamma[5] . DiracGamma[LorentzIndex[mu, D], D] == x"},
+{"fcstToLarin-ID12", "ToLarin[{GS[p].GA[5], GA[mu]}]",
+"{DiracGamma[Momentum[p]] . DiracGamma[5], DiracGamma[LorentzIndex[mu]]}"}
 }

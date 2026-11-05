@@ -30,5 +30,54 @@ Tests`Dirac`fcstDiracSubstitute67 =
 {"fcstDiracSubstitute67-ID5","DiracSubstitute67[GA[6, mu] == x, FCE -> True]",
 "(1/2 + GA[5]/2).GA[mu] == x"},
 {"fcstDiracSubstitute67-ID6","DiracSubstitute67[{GA[6, mu], GA[7, nu]}, FCE -> True]",
-"{(1/2 + GA[5]/2).GA[mu], (1/2 - GA[5]/2).GA[nu]}"}
+"{(1/2 + GA[5]/2).GA[mu], (1/2 - GA[5]/2).GA[nu]}"},
+{"fcstDiracSubstitute67-ID7", "DiracSubstitute67[GA[mu]]",
+"DiracGamma[LorentzIndex[mu]]"},
+{"fcstDiracSubstitute67-ID8", "DiracSubstitute67[GA[5]]",
+"DiracGamma[5]"},
+{"fcstDiracSubstitute67-ID9", "DiracSubstitute67[GA[6].GA[7]]",
+"(1/2 + DiracGamma[5]/2) . (1/2 - DiracGamma[5]/2)"},
+{"fcstDiracSubstitute67-ID10", "DiracSubstitute67[GAD[mu].GA[6]]",
+"DiracGamma[LorentzIndex[mu, D], D] . (1/2 + DiracGamma[5]/2)"},
+{"fcstDiracSubstitute67-ID11", "DiracSubstitute67[Spinor[Momentum[p1], m1]\
+.GA[7].Spinor[Momentum[p2], m2]]",
+"Spinor[Momentum[p1], m1, 1] . (1/2 - DiracGamma[5]/2) . Spinor[Momentum[p2],\
+ m2, 1]"},
+{"fcstDiracSubstitute67-ID12", "DiracSubstitute5[DiracSubstitute67[GA[6] -\
+GA[7]]]",
+"DiracGamma[6] - DiracGamma[7]"}
+,
+{"fcstDiracSubstitute67-ID13",
+"DiracSubstitute67[GAD[6]]",
+"1/2 + DiracGamma[5]/2"},
+{"fcstDiracSubstitute67-ID14",
+"DiracSubstitute67[GA[6].GA[mu].GA[6], FCI -> False]",
+"(1/2 + DiracGamma[5]/2) . DiracGamma[LorentzIndex[mu]] . (1/2 +\
+DiracGamma[5]/2)"},
+{"fcstDiracSubstitute67-ID15",
+"DiracSubstitute67[GA[6] + x GA[7]]",
+"1/2 + x*(1/2 - DiracGamma[5]/2) + DiracGamma[5]/2"},
+{"fcstDiracSubstitute67-ID16",
+"DiracSubstitute67[{GA[6], x GA[7], GA[mu]}]",
+"{1/2 + DiracGamma[5]/2, x*(1/2 - DiracGamma[5]/2),\
+DiracGamma[LorentzIndex[mu]]}"},
+{"fcstDiracSubstitute67-ID17",
+"DiracSubstitute67[GA[7] - GA[6], FCE -> True]",
+"-GA[5]"},
+{"fcstDiracSubstitute67-ID18",
+"DiracSubstitute67[DiracChain[GA[6], GA[mu], GA[7]], FCE -> True]",
+"DCHN[1/2 + GA[5]/2, GA[mu], 1/2 - GA[5]/2]"},
+{"fcstDiracSubstitute67-ID19",
+"DiracSubstitute67[Spinor[p1, -GA[6] . GA[p2] . GA[7]]]",
+"Spinor[p1, -(1/2 + DiracGamma[5]/2) . DiracGamma[LorentzIndex[p2]] . (1/2\
+- DiracGamma[5]/2), 1]"},
+{"fcstDiracSubstitute67-ID20",
+"DiracSubstitute67[f[GA[6], GA[7]], FCI -> True]",
+"f[GA[6], GA[7]]"},
+{"fcstDiracSubstitute67-ID21",
+"DiracSubstitute67[GA[6] == GA[7]]",
+"1/2 + DiracGamma[5]/2 == 1/2 - DiracGamma[5]/2"},
+{"fcstDiracSubstitute67-ID22",
+"DiracSubstitute67[GA[GAD[6]]]",
+"DiracGamma[LorentzIndex[1/2 + DiracGamma[5]/2]]"}
 });

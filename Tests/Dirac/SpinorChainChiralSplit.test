@@ -61,5 +61,26 @@ FCE -> True]","{Spinor[Momentum[p1], m1, 1].GSD[p].GA[6].Spinor[-Momentum[p2], m
 	1] - Spinor[Momentum[p1], m1, 1].GSD[p].GA[
 	7].Spinor[-Momentum[p2], m2, 1],
 Spinor[Momentum[p1], m1, 1].GSD[p].GS[p1].GA[6].Spinor[-Momentum[p2],
-	m2, 1]}"}
+	m2, 1]}"},
+{"fcstSpinorChainChiralSplit-ID9", "SpinorChainChiralSplit[SpinorUBar[p1,m1].GS[q].SpinorV[p2,m2]]",
+"Spinor[Momentum[p1], m1, 1] . DiracGamma[Momentum[q]] . DiracGamma[6] .\
+Spinor[-Momentum[p2], m2, 1] + Spinor[Momentum[p1], m1, 1] .\
+DiracGamma[Momentum[q]] . DiracGamma[7] . Spinor[-Momentum[p2], m2, 1]"},
+{"fcstSpinorChainChiralSplit-ID10", "SpinorChainChiralSplit[SpinorUBar[p1,m1].GS[q].GA[5].SpinorV[p2,m2]]",
+"Spinor[Momentum[p1], m1, 1] . DiracGamma[Momentum[q]] . DiracGamma[6] .\
+Spinor[-Momentum[p2], m2, 1] - Spinor[Momentum[p1], m1, 1] .\
+DiracGamma[Momentum[q]] . DiracGamma[7] . Spinor[-Momentum[p2], m2, 1]"},
+{"fcstSpinorChainChiralSplit-ID11", "SpinorChainChiralSplit[SpinorChainChiralSplit[SpinorUBar[p1,m1].GS[q].SpinorV[p2,m2]]]",
+"Spinor[Momentum[p1], m1, 1] . DiracGamma[Momentum[q]] . (DiracGamma[6] +\
+DiracGamma[7]) . Spinor[-Momentum[p2], m2, 1]"},
+{"fcstSpinorChainChiralSplit-ID12", "SpinorChainChiralSplit[SpinorUBar[p1,m1].GS[q].SpinorV[p2,m2]\
+SpinorUBar[p3,m3].GS[t].SpinorV[p4,m4]]",
+"(Spinor[Momentum[p1], m1, 1] . DiracGamma[Momentum[q]] . DiracGamma[6] .\
+Spinor[-Momentum[p2], m2, 1] + Spinor[Momentum[p1], m1, 1] .\
+DiracGamma[Momentum[q]] . DiracGamma[7] . Spinor[-Momentum[p2], m2,\
+1])*(Spinor[Momentum[p3], m3, 1] . DiracGamma[Momentum[t]] . DiracGamma[6] .\
+Spinor[-Momentum[p4], m4, 1] + Spinor[Momentum[p3], m3, 1] .\
+DiracGamma[Momentum[t]] . DiracGamma[7] . Spinor[-Momentum[p4], m4, 1])"},
+{"fcstSpinorChainChiralSplit-ID13", "SpinorChainChiralSplit[GAD[mu]]",
+"DiracGamma[LorentzIndex[mu, D], D]"}
 });

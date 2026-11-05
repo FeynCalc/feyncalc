@@ -56,5 +56,20 @@ DiracSigma[GSD[q], GSD[r]] + DiracSigma[GSD[q], GSD[s]])"},
 FCE -> True]", "DiracSigma[GSD[p], GSD[r + x]] + DiracSigma[GSD[q], GSD[r + x]] == x"},
 {"fcstDiracSigmaExpand-ID12", "DiracSigmaExpand[{DiracSigma[GSD[p] + GSD[q], GSD[r + x]],
 DiracSigma[GSD[a] + GSD[b], GSD[r + x]]}, FCE -> True]", "{DiracSigma[GSD[p], GSD[r + x]] + DiracSigma[GSD[q], GSD[r + x]],
-DiracSigma[GSD[a], GSD[r + x]] + DiracSigma[GSD[b], GSD[r + x]]}"}
+DiracSigma[GSD[a], GSD[r + x]] + DiracSigma[GSD[b], GSD[r + x]]}"},
+{"fcstDiracSigmaExpand-ID13", "DiracSigmaExpand[DiracSigma[GSD[p + q],\
+GSD[r]], DiracGammaExpand -> True, Momentum ->\
+{p}, FCE -> True]",
+"DiracSigma[GSD[p], GSD[r]] + DiracSigma[GSD[q], GSD[r]]"},
+{"fcstDiracSigmaExpand-ID14", "DiracSigmaExpand[DiracSigma[GSD[p + q],\
+GSD[r]], DiracGammaExpand -> True, Momentum ->\
+{s}, FCE -> True]",
+"DiracSigma[GSD[p + q], GSD[r]]"},
+{"fcstDiracSigmaExpand-ID15", "DiracSigmaExpand[DiracSigma[GAD[mu], GAD[nu]],\
+FCE -> True]",
+"DiracSigma[GAD[mu], GAD[nu]]"},
+{"fcstDiracSigmaExpand-ID16", "DiracSigmaExpand[DiracSigma[CGS[p + q],\
+CGS[r]], DiracGammaExpand -> True, FCE ->\
+True]",
+"DiracSigma[CGS[p], CGS[r]] + DiracSigma[CGS[q], CGS[r]]"}
 });

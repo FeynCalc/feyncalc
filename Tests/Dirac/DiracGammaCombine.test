@@ -51,5 +51,42 @@ FCE -> True]", "CGA[i].(m + 5 CGS[p]).CGA[j]"},
 {"fcstDiracGammaCombine-ID15", "DiracGammaCombine[GSLR[p, n, nb] + GSLR[q, n, nb], FCE -> True]",
 "GSLR[p + q, n, nb]"},
 {"fcstDiracGammaCombine-ID16", "DiracGammaCombine[GSLRD[p, n, nb] + GSLRD[q, n, nb], FCE -> True]",
-"GSLRD[p + q, n, nb]"}
+"GSLRD[p + q, n, nb]"},
+{"fcstDiracGammaCombine-ID17", "DiracGammaCombine[GSD[p] + GSD[q]]",
+"DiracGamma[Momentum[p + q, D], D]"},
+{"fcstDiracGammaCombine-ID18", "DiracGammaCombine[a GS[p] + GS[q]]",
+"a*DiracGamma[Momentum[p]] + DiracGamma[Momentum[q]]"},
+{"fcstDiracGammaCombine-ID19", "DiracGammaCombine[2 GS[p] + a GS[q] + GS[p]]",
+"3*DiracGamma[Momentum[p]] + a*DiracGamma[Momentum[q]]"},
+{"fcstDiracGammaCombine-ID20", "DiracGammaCombine[GS[p] + GS[q] + GS[r]]",
+"DiracGamma[Momentum[p + q + r]]"},
+{"fcstDiracGammaCombine-ID21", "DiracGammaCombine[GSLR[Momentum[p], n1, nb] +\
+GSLR[Momentum[q], n2, nb]]",
+"DiracGamma[LightConePerpendicularComponent[Momentum[p], Momentum[n1],\
+Momentum[nb]]] + DiracGamma[LightConePerpendicularComponent[Momentum[q],\
+Momentum[n2], Momentum[nb]]]"},
+{"fcstDiracGammaCombine-ID22", "DiracGammaCombine[2 GSLR[Momentum[p], n, nb]\
++ GSLR[Momentum[q], n, nb] + 3\
+GSLR[Momentum[p], n, nb]]",
+"DiracGamma[LightConePerpendicularComponent[Momentum[5*p + q], Momentum[n],\
+Momentum[nb]]]"},
+{"fcstDiracGammaCombine-ID23", "DiracGammaCombine[m + SP[p, q]]",
+"m + Pair[Momentum[p], Momentum[q]]"},
+{"fcstDiracGammaCombine-ID24", "DiracGammaCombine[DiracGamma[Momentum[p, 4],\
+4] + DiracGamma[Momentum[q, 4], 4], FCI ->\
+True]",
+"DiracGamma[Momentum[p + q]]"},
+{"fcstDiracGammaCombine-ID25", "DiracGammaCombine[GAD[mu] + GAD[nu]]",
+"DiracGamma[LorentzIndex[mu, D], D] + DiracGamma[LorentzIndex[nu, D], D]"},
+{"fcstDiracGammaCombine-ID26", "DiracGammaCombine[GS[p] GS[q]]",
+"DiracGamma[Momentum[p]]*DiracGamma[Momentum[q]]"},
+{"fcstDiracGammaCombine-ID27", "DiracGammaCombine[CGS[p] + CGS[q]]",
+"DiracGamma[CartesianMomentum[p + q]]"},
+{"fcstDiracGammaCombine-ID28", "DiracGammaCombine[CGS[p] + CGS[q] + CGS[r]]",
+"DiracGamma[CartesianMomentum[p + q + r]]"},
+{"fcstDiracGammaCombine-ID29", "DiracGammaCombine[CGS[p] + CGS[q], FCE ->\
+True]",
+"CGS[p + q]"},
+{"fcstDiracGammaCombine-ID30", "DiracGammaCombine[2 CGS[p] + CGS[q]]",
+"DiracGamma[CartesianMomentum[2*p + q]]"}
 });
