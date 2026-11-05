@@ -87,7 +87,7 @@ FCDiracIsolate[expr_/; !MemberQ[{List,Equal},expr], OptionsPattern[]] :=
 	Block[{	res, null1, null2, ex,tmp, head, selectionList,
 			time, fcdiVerbose, headsList, headsOrig, optTimeConstrained,
 			optHead, headR, allHeads, allHeadsEval, headNoMatrix, collectList,
-			optSplit, aux},
+			optSplit, aux, optLorentzIndex, optCartesianIndex},
 
 		If [OptionValue[FCVerbose]===False,
 			fcdiVerbose=$VeryVerbose,
@@ -96,31 +96,43 @@ FCDiracIsolate[expr_/; !MemberQ[{List,Equal},expr], OptionsPattern[]] :=
 			];
 		];
 
-		optTimeConstrained = OptionValue[TimeConstrained];
-		optSplit = OptionValue[Split];
-		headsOrig =  Complement[FeynCalc`Package`DiracHeadsList,OptionValue[ExceptHeads]];
-		headsList = headsOrig;
-		collectList = headsList;
+		optLorentzIndex 	= OptionValue[LorentzIndex];
+		optCartesianIndex	= OptionValue[CartesianIndex];
+		optTimeConstrained	= OptionValue[TimeConstrained];
+		optSplit 			= OptionValue[Split];
+		headsOrig			= Complement[FeynCalc`Package`DiracHeadsList,OptionValue[ExceptHeads]];
+		headsList 			= headsOrig;
+		collectList 		= headsList;
+
+		(*
+			LorentzIndex/CartesianIndex modes:
+			False- no indxex isolation.
+			True - selective: mostly dummy indices are isolated
+			All  - all index heads are isolated
+			{list} - joins collectList only, treated as False otherwise 
+		*)
 
 		If[	OptionValue[Polarization],
 			headsList = Join[headsList,{Polarization}];
 		];
 
-		If[	OptionValue[LorentzIndex]===All,
+		If[	optLorentzIndex===All,
 			headsList = Join[headsList,{LorentzIndex}];
 		];
 
-		If[	OptionValue[CartesianIndex]===All,
+		If[	optCartesianIndex===All,
 			headsList = Join[headsList,{CartesianIndex}];
 		];
 
 		If [ OptionValue[Polarization]=!=False,
 			collectList = Join[collectList,{Polarization}]
 		];
-		If [ OptionValue[LorentzIndex]=!=False,
+
+		If [ optLorentzIndex=!=False,
 			collectList = Join[collectList,{LorentzIndex}]
 		];
-		If [ OptionValue[CartesianIndex]=!=False,
+
+		If [ optCartesianIndex=!=False,
 			collectList = Join[collectList,{CartesianIndex}]
 		];
 
@@ -215,7 +227,7 @@ FCDiracIsolate[expr_/; !MemberQ[{List,Equal},expr], OptionsPattern[]] :=
 
 		time=AbsoluteTime[];
 		FCPrint[1, "FCDiracIsolate: Isolating heads.", FCDoControl->fcdiVerbose];
-		If[ OptionValue[LorentzIndex]===True || OptionValue[CartesianIndex]===True,
+		If[ optLorentzIndex===True || optCartesianIndex===True,
 			res = (Map[(selectionList=makeSelectionList[#,headsList]; restHead[SelectFree[#, selectionList]] head[SelectNotFree[#, selectionList]])&,
 				ex + null1 + null2] /. {null1 | null2 -> 0} /. head[1] -> 1),
 
@@ -287,20 +299,26 @@ FCDiracIsolate[expr_/; !MemberQ[{List,Equal},expr], OptionsPattern[]] :=
 		];
 		FCPrint[1, "FCDiracIsolate: Done handling nondirac pieces, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->fcdiVerbose];
 
-		tmp = headsList;
+		tmp = {};
 
-		If[ OptionValue[LorentzIndex]===True,
+		If[ optLorentzIndex===All,
 			tmp = Join[tmp,{LorentzIndex}]
 		];
 
-		If[ OptionValue[CartesianIndex]===True,
+		If[ optCartesianIndex===All,
 			tmp = Join[tmp,{CartesianIndex}]
 		];
 
-		(* If LorentzIndex/CartesianIndex is set to true, this check guarantees that all Lorentz/Cartesian tensors are inside head *)
-		If [ !FreeQ2[res/. head[__] :> 1, tmp] & || !FreeQ[res,head[]],
-			Message[FCDiracIsolate::fail, ex];
-			Abort[]
+		(* If LorentzIndex/CartesianIndex is set to All, this check guarantees that all Lorentz/Cartesian tensors are inside head *)
+		If[	TrueQ[tmp =!= {}],
+			If [!FreeQ2[res/. head[__] :> 1, tmp] || !FreeQ[res,head[]],
+				Message[FCDiracIsolate::fail, ex];
+				Abort[]
+			],
+			If [ !FreeQ[res,head[]],
+				Message[FCDiracIsolate::fail, ex];
+				Abort[]
+			]
 		];
 
 		If[	OptionValue[FCE],
