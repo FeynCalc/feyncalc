@@ -1,0 +1,48 @@
+
+
+(* :Title: SUNDeltaContract.test                                                 *)
+
+(*
+	This software is covered by the GNU General Public License 3.
+	Copyright (C) 1990-2026 Rolf Mertig
+	Copyright (C) 1997-2026 Frederik Orellana
+	Copyright (C) 2014-2026 Vladyslav Shtabovenko
+*)
+
+(* :Summary:  Framework independent unit tests for SUNDeltaContract.              *)
+
+(* ------------------------------------------------------------------------ *)
+
+Tests`SUN`fcstSUNDeltaContract = {
+{"fcstSUNDeltaContract-ID1","SUNDeltaContract[x]","x"},
+{"fcstSUNDeltaContract-ID2","SUNDeltaContract[SUNN]","SUNN"},
+{"fcstSUNDeltaContract-ID3","SUNDeltaContract[SUNDelta[i,i]]",
+"-1 + SUNN^2"},
+{"fcstSUNDeltaContract-ID4","SUNDeltaContract[SUNDelta[i,j]SUNDelta[j,k]]",
+"SUNDelta[SUNIndex[i], SUNIndex[k]]"},
+{"fcstSUNDeltaContract-ID5",
+"SUNDeltaContract[SUNDelta[a,b]SUNDelta[b,c]SUNDelta[c,d]]",
+"SUNDelta[SUNIndex[a], SUNIndex[d]]"},
+{"fcstSUNDeltaContract-ID6","SUNDeltaContract[SUNDelta[i,j]^2]",
+"-1 + SUNN^2"},
+{"fcstSUNDeltaContract-ID7","SUNDeltaContract[SUNDelta[i,j]SUNDelta[i,j]]",
+"-1 + SUNN^2"},
+{"fcstSUNDeltaContract-ID8","SUNDeltaContract[SUNDelta[i,j]/SUNDelta[i,j]]",
+"1"},
+{"fcstSUNDeltaContract-ID9","SUNDeltaContract[SUNDelta[i,j]SUNDelta[j,i]]",
+"-1 + SUNN^2"},
+{"fcstSUNDeltaContract-ID10","SUNDeltaContract[SUNDelta[1,1]]",
+"SUNDelta[ExplicitSUNIndex[1], ExplicitSUNIndex[1]]"},
+{"fcstSUNDeltaContract-ID11","SUNDeltaContract[SUNDelta[i,1]^2]",
+"SUNDelta[ExplicitSUNIndex[1], ExplicitSUNIndex[1]]"},
+{"fcstSUNDeltaContract-ID12","SUNDeltaContract[SUNDelta[i,j]SUNT[i]]",
+"SUNDelta[SUNIndex[i], SUNIndex[j]]*SUNT[i]"},
+{"fcstSUNDeltaContract-ID13",
+"SUNDeltaContract[SUNDelta[i,j]SUNT[i]SUNT[j]]",
+"SUNDelta[SUNIndex[i], SUNIndex[j]]*SUNT[i]*SUNT[j]"},
+{"fcstSUNDeltaContract-ID14","SUNDeltaContract[SUNDelta[i,j]SUNF[i,a,b]]",
+"SUNDelta[SUNIndex[i], SUNIndex[j]]*SUNF[i, a, b]"},
+{"fcstSUNDeltaContract-ID15",
+"SUNDeltaContract[SUNDelta[i,j]SUND[a,b,i]SUND[d,e,j]]",
+"SUND[a, b, i]*SUND[d, e, j]*SUNDelta[SUNIndex[i], SUNIndex[j]]"}
+};
