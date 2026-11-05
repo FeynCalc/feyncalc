@@ -70,5 +70,11 @@ Head -> col, FCE -> True]", "col[SDF[colInB, colOutS] SDF[colInS, colOutB]] Spin
 1] Spinor[-Momentum[p1, D], mb, 1].GAD[mu].GSD[p1].GSD[p1].GA[
 7].Spinor[-Momentum[p2, D], ms, 1]"},
 {"fcstFCColorIsolate-ID13", "FCColorIsolate[{SUNT[a], SUNT[b]}, Head -> col, FCE -> True]",
-"{col[SUNT[a]], col[SUNT[b]]}"}
+"{col[SUNT[a]], col[SUNT[b]]}"},
+{"fcstFCColorIsolate-ID14",
+"FCColorIsolate[SUNN[a, b] SPD[p, q]]",
+"Pair[Momentum[p, D], Momentum[q, D]]*FCGV[\"ColorObject\"][SUNN[a, b]]"},
+{"fcstFCColorIsolate-ID15",
+"FCColorIsolate[SUNT[a].SUNT[b],SUNT -> True]",
+"FCGV[\"ColorObject\"][SUNT[SUNIndex[a]] . SUNT[SUNIndex[b]]]"}
 });

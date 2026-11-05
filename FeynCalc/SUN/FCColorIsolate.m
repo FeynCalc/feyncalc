@@ -154,9 +154,9 @@ FCColorIsolate[expr_/; Head[expr]=!=List, OptionsPattern[]] :=
 		res = res /. {head[x_] /; !FreeQ2[x, OptionValue[ExceptHeads]] :> x};
 
 		FCPrint[1, "FCColorIsolate: Done isolating heads, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->fcciVerbose];
-		FCPrint[3, "FCColorIsolate: After isolating heads: ", ex, FCDoControl->fcciVerbose];
+		FCPrint[3, "FCColorIsolate: After isolating heads: ", res, FCDoControl->fcciVerbose];
 
-		If[ Together[(res /. restHead|head -> Identity)-ex] =!= 0,
+		If[ !PossibleZeroQ[(res /. restHead|head -> Identity)-ex],
 			Message[FCColorIsolate::fail, ex];
 			Abort[]
 		];
@@ -191,7 +191,7 @@ FCColorIsolate[expr_/; Head[expr]=!=List, OptionsPattern[]] :=
 			res = res /. restHead[0]->0 /. restHead -> headR;
 		];
 
-		If [ !FreeQ[res/. head[__] :> 1, relevantHeads] & ,
+		If [ !FreeQ[res/. head[__] :> 1, relevantHeads],
 			Message[FCColorIsolate::fail, ex];
 			Abort[]
 		];
