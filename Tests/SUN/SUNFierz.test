@@ -25,5 +25,26 @@ SUNFIndex[l]]*SUNTF[{SUNIndex[a]}, SUNFIndex[k], SUNFIndex[j]]"}, \
 {"fcstSUNFierz-ID4",
 "SUNFierz[SUNFDelta[i,k]SUNFDelta[k,l],{i,j,k,l},SUNIndexNames->{a}]\
 ", "SUNFDelta[SUNFIndex[i], SUNFIndex[k]]*SUNFDelta[SUNFIndex[k], \
-SUNFIndex[l]]"}};
+SUNFIndex[l]]"}, {"fcstSUNFierz-ID5", "SUNFierz[x,{i,j,k,l}]", "x"}, \
+{"fcstSUNFierz-ID6",
+"SUNFierz[SUNFDelta[k,l],{i,j,k,l},SUNIndexNames->{a}]",
+"SUNFDelta[SUNFIndex[k], SUNFIndex[l]]"}, {"fcstSUNFierz-ID7",
+"SUNFierz[SUNFDelta[i,k],{i,j,k,l},SUNIndexNames->{a}]",
+"SUNFDelta[SUNFIndex[i], SUNFIndex[k]]"}, {"fcstSUNFierz-ID8",
+"SUNFierz[SUNTF[i,j,k,l],{i,j,k,l},SUNIndexNames->{a}]",
+"SUNTF[i, j, k, l]"}, {"fcstSUNFierz-ID9",
+"SUNFierz[SUNFDelta[i,l]SUNFDelta[j,k],{i,j,k,l},SUNIndexNames->{a}]",
+"SUNFDelta[SUNFIndex[i], SUNFIndex[l]]*SUNFDelta[SUNFIndex[j], SUNFIndex[k]]"}, \
+{"fcstSUNFierz-ID10",
+"SUNFierz[SUNFDelta[i,j]SUNFDelta[k,l],{k,l,i,j},SUNIndexNames->{a}]",
+"(SUNFDelta[SUNFIndex[i], SUNFIndex[l]]*SUNFDelta[SUNFIndex[j], \
+SUNFIndex[k]])/SUNN + 2*SUNTF[{SUNIndex[a]}, SUNFIndex[i], SUNFIndex[l]]* \
+SUNTF[{SUNIndex[a]}, SUNFIndex[k], SUNFIndex[j]]"}, \
+{"fcstSUNFierz-ID11",
+"SUNFierz[SUNFDelta[i,j]SUNFDelta[k,l]+SUNFDelta[i,k]SUNFDelta[j,l],{i,j,k,l},\
+SUNIndexNames->{a}]",
+"(SUNFDelta[SUNFIndex[i], SUNFIndex[l]]*SUNFDelta[SUNFIndex[j], \
+SUNFIndex[k]])/SUNN + SUNFDelta[SUNFIndex[i], SUNFIndex[k]]*SUNFDelta[\
+SUNFIndex[j], SUNFIndex[l]] + 2*SUNTF[{SUNIndex[a]}, SUNFIndex[i], \
+SUNFIndex[l]]*SUNTF[{SUNIndex[a]}, SUNFIndex[k], SUNFIndex[j]]"}};
 

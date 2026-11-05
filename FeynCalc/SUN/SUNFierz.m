@@ -32,7 +32,6 @@ End[]
 
 Begin["`SUNFierz`Private`"]
 
-sunSiVerbose::usage="";
 dummyInd::usage="";
 optSUNTraceEvaluate::usage="";
 
@@ -44,7 +43,8 @@ Options[SUNFierz] = {
 };
 
 SUNFierz[expr_, {i1_,i2_,i3_,i4_}/;!OptionQ[{i1,i2,i3,i4}], OptionsPattern[]] :=
-	Block[{	ex, time, sunsiIso, listColoredObjects, res, listColoredObjectsEval, finalRepRule},
+	Block[{	ex, time, sunsiIso, listColoredObjects, res, 
+			listColoredObjectsEval, finalRepRule, sunSiVerbose},
 
 		If [OptionValue[FCVerbose]===False,
 			sunSiVerbose=$VeryVerbose,
