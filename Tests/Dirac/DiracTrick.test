@@ -1779,7 +1779,23 @@ InsideDiracTrace -> True] // FCE",
 {"fcstDiracTrickInsideDiracTrace-ID32",
 "FCSetDiracGammaScheme[\"NDR-Discard\"]; \n
 tmp = DiracTrick[GA[5].GS[pp1].GA[5], InsideDiracTrace -> True]; \n
-FCSetDiracGammaScheme[\"NDR\"]; \n tmp","0"}
+FCSetDiracGammaScheme[\"NDR\"]; \n tmp","0"},
+{"fcstDiracTrickInsideDiracTrace-ID33",
+"FCSetDiracGammaScheme[\"NDR\"]; \n DiracTrick[GA[6].GA[7],InsideDiracTrace -> True]//FCE", "0"},
+{"fcstDiracTrickInsideDiracTrace-ID34",
+"DiracTrick[GA[5].GA[6].GA[7],InsideDiracTrace -> True]//FCE", "0"},
+{"fcstDiracTrickInsideDiracTrace-ID35",
+"DiracTrick[GA[mu].GA[6],InsideDiracTrace -> True]//FCE", "0"},
+{"fcstDiracTrickInsideDiracTrace-ID36",
+"DiracTrick[GA[mu, 6].GA[nu, 7],InsideDiracTrace -> True]//FCE", "MT[mu, nu]/2"},
+{"fcstDiracTrickInsideDiracTrace-ID37",
+"DiracTrick[GA[mu, 5].GA[nu, 6],InsideDiracTrace -> True]//FCE", "-1/2*MT[mu, nu]"},
+{"fcstDiracTrickInsideDiracTrace-ID38",
+"DiracTrick[GA[mu, 6].GA[nu],InsideDiracTrace -> True]//FCE", "MT[mu, nu]/2"},
+{"fcstDiracTrickInsideDiracTrace-ID39",
+"DiracTrick[GA[mu, 6].GAD[q],InsideDiracTrace -> True]//FCE", "MT[mu, q]/2"},
+{"fcstDiracTrickInsideDiracTrace-ID40",
+"DiracTrick[DiracTrace[GA[6].GA[7]],InsideDiracTrace -> True]//FCE", "0"}
 });
 
 fcstDiracTrickChiralTricks =
