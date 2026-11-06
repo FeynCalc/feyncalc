@@ -330,7 +330,15 @@ GS[q].GA[i])]] // FCE", "16*FV[q, i]*FV[q, j] - 16*MT[i, j]*SP[q, q]"},
 SP[k, k] SP[p1, p2] + 4 m^2 SP[p2, p2] - 2 SP[k, p1] SP[p2, p2] -
 2 SP[p1, p2] SP[p2, p2])"},
 {"fcstTR-ID39", "TR[GA[m].(GA[n].GA[6] + GA[n].GA[7])] // FCE", "4 MT[m, n]"},
-{"fcstTR-ID40", "TR[GA[i1, i2, 5, i3, i4, i5, i6]] - TR[GA[i1, i2, i3, i4, i5, i6, 5]]", "0"}
+{"fcstTR-ID40", "TR[GA[i1, i2, 5, i3, i4, i5, i6]] - TR[GA[i1, i2, i3, i4, i5, i6, 5]]", "0"},
+{"fcstTR-ID41", "TR[GAD[a].GAD[b].SUNTrace[SUNT[c,d]], SUNSimplify -> True]",
+"2*Pair[LorentzIndex[a, D], LorentzIndex[b, D]]*SUNDelta[SUNIndex[c], SUNIndex[d]]"},
+{"fcstTR-ID42", "TR[GAD[a].GAD[b].SUNTrace[SUNT[c,d]], SUNSimplify -> False]",
+"4*Pair[LorentzIndex[a, D], LorentzIndex[b, D]]*SUNTrace[SUNT[SUNIndex[c]] . SUNT[SUNIndex[d]]]"},
+{"fcstTR-ID43", "TR[DiracMatrix[a,b].SUNT[c,d]]",
+"4*SUNT[SUNIndex[c]] . SUNT[SUNIndex[d]]*Pair[LorentzIndex[a], LorentzIndex[b]]"},
+{"fcstTR-ID44", "TR[DiracMatrix[a,b].SUNT[c,d], SUNSimplify -> False]",
+"4*SUNT[SUNIndex[c]] . SUNT[SUNIndex[d]]*Pair[LorentzIndex[a], LorentzIndex[b]]"}
 };
 
 (*--------------------------------------------------------------------------------------------------*)

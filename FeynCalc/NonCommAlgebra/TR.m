@@ -42,7 +42,7 @@ Options[TR] = {
 	Explicit			-> True,
 	FCI					-> False,
 	FCE					-> False,
-	FCVerbose			-> True,
+	FCVerbose			-> False,
 	Factoring			-> Automatic,
 	Mandelstam			-> {},
 	PairCollect			-> False,
@@ -84,11 +84,13 @@ TR[expr_, rul:OptionsPattern[]] :=
 		ex = DiracTrace[ex, FCI->True, diracTraceOpts];
 		FCPrint[1,"TR: Done computing the overall Dirac trace, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
 
-		time=AbsoluteTime[];
-		FCPrint[1,"TR: Applying SUNSimplify.", FCDoControl->optVerbose];
-		ex = SUNSimplify[ex, FCI->True, SUNNToCACF -> optSUNNToCACF];
-		FCPrint[1,"TR: Done applying SUNSimplify, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
-
+		If[	OptionValue[SUNSimplify],
+			time=AbsoluteTime[];
+			FCPrint[1,"TR: Applying SUNSimplify.", FCDoControl->optVerbose];
+			ex = SUNSimplify[ex, FCI->True, SUNNToCACF -> optSUNNToCACF];
+			FCPrint[1,"TR: Done applying SUNSimplify, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
+		];
+		
 		If[	OptionValue[FCE],
 			ex = FCE[ex]
 		];
