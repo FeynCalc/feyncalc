@@ -78,7 +78,7 @@ FCTraceFactor[expr_, OptionsPattern[]] :=
 				ruleDirac = Thread[diracTraces -> diracTracesEval],
 
 				FCPrint[1, "FCTraceFactor: Applying diracTracefactor.", FCDoControl->fctfVerbose];
-				ruleDirac = Thread[diracTraces -> diracTracefactor[diracTraces]],
+				ruleDirac = Thread[diracTraces -> diracTracefactor[diracTraces]];
 				FCPrint[1, "FCTraceFactor: Done applying diracTracefactor, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->fctfVerbose]
 			]
 		];
