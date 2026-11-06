@@ -228,19 +228,23 @@ DotSimplify[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 				If this is so, and there no commutators or anticommuators inside, expand the
 				expression and return it *)
 
-			time=AbsoluteTime[];
-			FCPrint[1, "DotSimplify: Working out user-defined non-commutative objects.", FCDoControl->dsVerbose];
-			If[ optDotSimplifyRelations === {},
+			
+			If[ optDotSimplifyRelations === {} && optExpanding,
+				time=AbsoluteTime[];
+				FCPrint[1, "DotSimplify: Working out user-defined non-commutative objects.", FCDoControl->dsVerbose];
 				vars = Union[Variables[Cases[Cases2[ex,DOT] //. DOT[a___, n_?NumberQ o1_. + o2_:0, b___] :> DOT[a, o1 nvar[n]+o2, b], _, Infinity] ]];
 				If[ Union[Map[DataType[#, NonCommutative]&, vars]] === {True},
 					If[ FreeQ2[{DownValues[FCCommutator], DownValues[FCAntiCommutator]},vars],
 						(* that means : just expansion, no acomms, comms *)
 						x = Distribute[x /. DOT -> doot] //. doot[a___, n_?NumberQ b_, c___] :> (n doot[a, b, c]);
-						Throw[x /. doot -> dootpow]
+						If[	TrueQ[OptionValue[DotPower]],
+							Throw[x /. doot -> dootpow],
+							Throw[x /. doot -> DOT]
+						]
 					]
-				]
-			];
-			FCPrint[1, "DotSimplify: Done working out user-defined non-commutative objects, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->dsVerbose];
+				];
+				FCPrint[1, "DotSimplify: Done working out user-defined non-commutative objects, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->dsVerbose]
+			];			
 
 			FCPrint[3, "DotSimplify: After checking simrel: ", x, FCDoControl->dsVerbose];
 
@@ -269,8 +273,8 @@ DotSimplify[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 				(RuleDelayed @@ {
 					holdDOT[Pattern[rest1, BlankNullSequence[]], a, b, Pattern[rest2, BlankNullSequence[]]],
 					condition[holdDOT[rest1, val, rest2] + holdDOT[rest1, b/.Pattern -> pid, a/.Pattern -> pid,rest2],
-						(!orderedQ[{a /. Pattern :> pid, b /. Pattern :> pid},commSortBy])]} /.  holdDOT -> DOT
-				) /. condition :> Condition /. orderedQ :> OrderedQ;
+						(not[orderedQ[{a /. Pattern :> pid, b /. Pattern :> pid},commSortBy]])]} /.  holdDOT -> DOT
+				) /. condition :> Condition /. orderedQ :> OrderedQ /. not:>Not;
 
 
 			ruleAntiCommutator[{acommm[a_ , b_], val_}]/; FCPatternFreeQ[{a,b}] :=
@@ -288,8 +292,8 @@ DotSimplify[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 					(* a.b = {a,b} - b.a *)
 					(RuleDelayed @@ {holdDOT[Pattern[rest1, BlankNullSequence[]], a, b, Pattern[rest2, BlankNullSequence[]]],
 					condition[holdDOT[rest1, val, rest2] - holdDOT[rest1, b/.Pattern -> pid, a/.Pattern -> pid ,  rest2],
-					(!orderedQ[{a /. Pattern :> pid, b /. Pattern :> pid},acommSortBy])]} /. holdDOT -> DOT) /.
-					condition :> Condition /. orderedQ :> OrderedQ
+					(not[orderedQ[{a /. Pattern :> pid, b /. Pattern :> pid},acommSortBy]])]} /. holdDOT -> DOT) /.
+					condition :> Condition /. orderedQ :> OrderedQ/. not:>Not
 			};
 
 			(*TODO Rewrite using FCCacheManager*)

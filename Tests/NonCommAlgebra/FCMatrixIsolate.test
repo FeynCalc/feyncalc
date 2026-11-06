@@ -138,5 +138,11 @@ DCHN[Spinor[Momentum[k2], mu, 1], i] DCHN[
 FCColorIsolate -> {col},
 FCDiracIsolate -> {di},
 FCPauliIsolate -> {pau},
-FCE -> True]", "{di[GA[mu]], pau[SI[j]], col[SUNT[a]]}"}
+FCE -> True]", "{di[GA[mu]], pau[SI[j]], col[SUNT[a]]}"},
+{"fcstFCMatrixIsolate-ID13", "FCMatrixIsolate[GAD[mu].GAD[nu] x + GAD[mu].GAD[nu] y]",
+"(x + y)*FCGV[\"DiracObject\"][DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[nu, D], D]]"},
+{"fcstFCMatrixIsolate-ID14", "FCMatrixIsolate[GAD[mu].GAD[nu] x + GAD[mu].GAD[nu] y, Collecting -> False]",
+"(x + y)*FCGV[\"DiracObject\"][DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[nu, D], D]]"},
+{"fcstFCMatrixIsolate-ID15", "FCMatrixIsolate[GAD[a].GAD[b] (x + x^2) + GAD[a].GAD[b] y, Collecting -> True]",
+"(x + x^2 + y)*FCGV[\"DiracObject\"][DiracGamma[LorentzIndex[a, D], D] . DiracGamma[LorentzIndex[b, D], D]]"}
 });

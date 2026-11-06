@@ -127,7 +127,7 @@ FCMatrixIsolate[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 		res = ex /. relevantPart-> OptionValue[Head];
 
 		If[	OptionValue[Collecting],
-			ex = Collect2[ex,{diracHead,pauliHead,sunHead},Factoring->OptionValue[Factoring],TimeConstrained->OptionValue[TimeConstrained]];
+			res = Collect2[res,{diracHead,pauliHead,sunHead},Factoring->OptionValue[Factoring],TimeConstrained->OptionValue[TimeConstrained]];
 		];
 
 		If[	OptionValue[FCE],

@@ -148,5 +148,17 @@ QuantumField[QuarkFieldChi]"},
 "DotSimplify[QuantumField[QuarkFieldChiDagger].SUNT[a].\
 QuantumField[QuarkFieldChi]]",
 "QuantumField[QuarkFieldChiDagger] . \
-QuantumField[QuarkFieldChi]*SUNT[SUNIndex[a]]"}
+QuantumField[QuarkFieldChi]*SUNT[SUNIndex[a]]"},
+{"fcstDotSimplify-ID31", "DeclareNonCommutative[f1nc, g1nc];\n tmp = DotSimplify[f1nc.f1nc.f1nc + f1nc.g1nc];\n UnDeclareNonCommutative[f1nc, g1nc];\n tmp",
+"f1nc . g1nc + f1nc . f1nc . f1nc"},
+{"fcstDotSimplify-ID32", "DeclareNonCommutative[f1nc, g1nc];\n tmp = DotSimplify[f1nc.f1nc.f1nc + f1nc.g1nc, DotPower -> True];\n UnDeclareNonCommutative[f1nc, g1nc];\n tmp",
+"f1nc^3 + f1nc . g1nc"},
+{"fcstDotSimplify-ID33", "DeclareNonCommutative[f1nc, g1nc];\n tmp = DotSimplify[(f1nc + g1nc).f1nc, Expanding -> False];\n UnDeclareNonCommutative[f1nc, g1nc];\n tmp",
+"(f1nc + g1nc) . f1nc"},
+{"fcstDotSimplify-ID34", "DeclareNonCommutative[f1nc, g1nc];\n tmp = DotSimplify[(f1nc + g1nc).f1nc];\n UnDeclareNonCommutative[f1nc, g1nc];\n tmp",
+"f1nc . f1nc + g1nc . f1nc"},
+{"fcstDotSimplify-ID35", "DeclareNonCommutative[ggnc, eenc];\n FCAntiCommutator[ggnc_, eenc_] := 0;\n tmp = DotSimplify[eenc . ggnc + ggnc . eenc];\n Unset[FCAntiCommutator[ggnc_, eenc_]];\n UnDeclareNonCommutative[ggnc, eenc];\n tmp",
+"0"},
+{"fcstDotSimplify-ID36", "DeclareNonCommutative[ggnc, eenc];\n FCCommutator[ggnc_, eenc_] := 0;\n tmp = DotSimplify[eenc . ggnc - ggnc . eenc];\n Unset[FCCommutator[ggnc_, eenc_]];\n UnDeclareNonCommutative[ggnc, eenc];\n tmp",
+"0"}
 }
