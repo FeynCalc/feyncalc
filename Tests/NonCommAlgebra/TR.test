@@ -53,7 +53,7 @@ Tests`Dirac`fcstTR = {
 	Momentum[p3]].DiracMatrix[a, Dimension -> D].DiracGamma[
 	Momentum[p1]].DiracMatrix[nu, Dimension -> D].DiracGamma[
 	Momentum[p3]].DiracGamma[Momentum[p1]].DiracGamma[Momentum[p2]],
-	PairCollect -> TRue]; \n FCSetDiracGammaScheme[\"NDR\"]; \n tmp",
+	PairCollect -> True]; \n FCSetDiracGammaScheme[\"NDR\"]; \n tmp",
 	"-4*((288 - 224*D + 56*D^2 - 4*D^3)*Pair[Momentum[p1], Momentum[p2]]*Pair[Momentum[p1],
 	Momentum[p3]]^2*Pair[Momentum[p2], Momentum[p2]] + (-256 + 128*D - 16*D^2)*Pair[Momentum[p1],
 	Momentum[p2]]^2*Pair[Momentum[p1], Momentum[p3]]*Pair[Momentum[p2], Momentum[p3]] +
@@ -73,14 +73,14 @@ Tests`Dirac`fcstTR = {
 	Momentum[p3]].DiracMatrix[a, Dimension -> D].DiracGamma[
 	Momentum[p1]].DiracMatrix[nu, Dimension -> D].DiracGamma[
 	Momentum[p3]].DiracGamma[Momentum[p1]].DiracGamma[
-	Momentum[p2]] /. D -> 4, PairCollect -> TRue]",
+	Momentum[p2]] /. D -> 4, PairCollect -> True]",
 	"32*Pair[Momentum[p2], Momentum[p2]]*(-4*Pair[Momentum[p1], Momentum[p2]]*Pair[Momentum[p1],
 	Momentum[p3]]^2 + 2*Pair[Momentum[p1], Momentum[p1]]*Pair[Momentum[p1], Momentum[p3]]*Pair[Momentum[p2],
 	Momentum[p3]] + Pair[Momentum[p1], Momentum[p1]]*Pair[Momentum[p1],
 	Momentum[p2]]*Pair[Momentum[p3], Momentum[p3]])"},
 {"fcstTR-ID8",
-	"Contract[DiracTRace[DiracMatrix[a, b, rho,
-	sigma]] MetricTensor[a,b]] /. DiracTRace -> TR",
+	"Contract[DiracTrace[DiracMatrix[a, b, rho,
+	sigma]] MetricTensor[a,b]] /. DiracTrace -> TR",
 	"16*Pair[LorentzIndex[rho], LorentzIndex[sigma]]"},
 {"fcstTR-ID9",
 	"SetMandelstam[s, t, u, k1, k2, -p1, -p2, 0, 0, m,
@@ -92,7 +92,7 @@ Tests`Dirac`fcstTR = {
 {"fcstTR-ID10",
 	"TR[DiracMatrix[sigma].(DiracSlash[k1] - DiracSlash[p1] -
 	m).DiracMatrix[rho].(DiracSlash[p1] + m).(DiracSlash[p2] - m),
-	PairCollect -> TRue]","-2*m*((t - u)*Pair[LorentzIndex[rho], LorentzIndex[sigma]] +
+	PairCollect -> True]","-2*m*((t - u)*Pair[LorentzIndex[rho], LorentzIndex[sigma]] +
 	2*Pair[LorentzIndex[rho], Momentum[p1]]*Pair[LorentzIndex[sigma], Momentum[k1]] -
 	2*Pair[LorentzIndex[rho], Momentum[p2]]*Pair[LorentzIndex[sigma], Momentum[k1]] +
 	2*Pair[LorentzIndex[rho], Momentum[k1]]*Pair[LorentzIndex[sigma], Momentum[p1]] -
@@ -181,7 +181,7 @@ Tests`Dirac`fcstTR = {
 	427299186688*d^2 - 144858475520*d^3 + 31576821760*d^4 -
 	4629805312*d^5 + 463655808*d^6 - 31521600*d^7 +
 	1415040*d^8 - 39600*d^9 + 616*d^10 - 4*d^11"},
-{"fcstTR-ID15","TR[DiracTRace[GA[i, j]]] // FCE","16 MT[i, j]"},
+{"fcstTR-ID15","TR[DiracTrace[GA[i, j]]] // FCE","4 DiracTrace[GA[i] . GA[j]]"},
 {"fcstTR-ID16","TR[GSD[pv3].GAD[n2].GSD[pv4].GAE[i1].GA[5]]","0"},
 {"fcstTR-ID17","TR[GSD[pv3, pv4, pv5].GAD[n2].GSD[pv4].GAE[i1].GA[5]]","0"},
 {"fcstTR-ID18","TR[CGA[i, j]]","-4 CartesianPair[CartesianIndex[i], CartesianIndex[j]]"},
@@ -266,7 +266,7 @@ ys2 = Ys2 L + Ys2CC R;
 SetMandelstam[s, t, u, p1, p2, -q1, -q2, mc1, mc2, ms1, ms2];  \n
 DeclareNonCommutative[ID]; \n
 tmp=(TR[yiPR.(GS[p1] - mc1 ID).ys1.(GS[p2 - q2] + mb ID).ys2.(GS[p2] +
-mc2 ID)] /. ID -> 1 /. DiracTRace -> TR) // Simplify; \n
+mc2 ID)] /. ID -> 1 /. DiracTrace -> TR) // Simplify; \n
 ClearAll[R, L, ID, yiPR, ys1, ys2]; \n
 tmp",
 "-mc1 (mc2^2 - ms2^2 + t) (YiPRCC Ys1CC Ys2 + YiPR Ys1 Ys2CC) -
@@ -326,7 +326,7 @@ k1]*SP[k1, k1 + k2] - f2*SP[k1, k2]*SP[k1, k1 + k2]))/m"},
 GS[q].GA[i])]] // FCE", "16*FV[q, i]*FV[q, j] - 16*MT[i, j]*SP[q, q]"},
 {"fcstTR-ID38", "TR[(GS[p1] + m).(GA[mu].GS[k].GA[nu] + 2 GA[mu] FV[p2, nu]).(GS[p2] +
 	m).(GA[nu].GS[k].GA[mu] +
-	2 GA[mu] FV[p2, nu]), FCE -> TRue]", "16 (4 m^2 SP[k, k] + 4 m^2 SP[k, p2] + 2 SP[k, p1] SP[k, p2] -
+	2 GA[mu] FV[p2, nu]), FCE -> True]", "16 (4 m^2 SP[k, k] + 4 m^2 SP[k, p2] + 2 SP[k, p1] SP[k, p2] -
 SP[k, k] SP[p1, p2] + 4 m^2 SP[p2, p2] - 2 SP[k, p1] SP[p2, p2] -
 2 SP[p1, p2] SP[p2, p2])"},
 {"fcstTR-ID39", "TR[GA[m].(GA[n].GA[6] + GA[n].GA[7])] // FCE", "4 MT[m, n]"},
@@ -1339,5 +1339,5 @@ Tests`Dirac`fcstTRLarin = {
 {"fcstTRLarin-ID2",
 	"TR[GSD[p2].GAD[n1].GSD[p1].GAD[mu2].GA[5]] // FCE", "4 I LCD[mu2, n1][p1, p2]"},
 {"fcstTRLarin-ID3",
-	"TR[GAD[i1, i2, i3, i4].GA[5], TRaceOfOne -> tt] // FCE", "-I tt LCD[i1, i2, i3, i4]"}
+	"TR[GAD[i1, i2, i3, i4].GA[5], TraceOfOne -> tt] // FCE", "-I tt LCD[i1, i2, i3, i4]"}
 };

@@ -30,5 +30,40 @@ ExpandPartialD[QuantumField[A1].QuantumField[A1].LeftPartialD[nu]]]",
 QuantumField[FCPartialD[LorentzIndex[nu]], A1].QuantumField[A1]"},
 {"FCAntiCommutator-ID5","FCAntiCommutator[a, b] = x1;
 FCAntiCommutator[c, d] = x2; UnDeclareAllAntiCommutators[]; \n
-Head[FCAntiCommutator[a, b]]","FCAntiCommutator"}
+Head[FCAntiCommutator[a, b]]","FCAntiCommutator"},
+{"FCAntiCommutator-ID6",
+"FCAntiCommutator[a, a]",
+"FCAntiCommutator[a, a]"},
+{"FCAntiCommutator-ID7",
+"FCAntiCommutator[a, b]",
+"FCAntiCommutator[a, b]"},
+{"FCAntiCommutator-ID8",
+"FCAntiCommutator[a, 3]",
+"FCAntiCommutator[a, 3]"},
+{"FCAntiCommutator-ID9",
+"DeclareAntiCommutator[a, b];
+ tmp = FCAntiCommutator[a, b];
+ UnDeclareAntiCommutator[a, b];
+ tmp",
+"FCAntiCommutator[a, b]"},
+{"FCAntiCommutator-ID10",
+"FCAntiCommutator[GA[mu], GA[nu]]",
+"FCAntiCommutator[GA[mu], GA[nu]]"},
+{"FCAntiCommutator-ID11",
+"CommutatorExplicit[FCAntiCommutator[a, FCAntiCommutator[b, c]]]",
+"a . (b . c + c . b) + (b . c + c . b) . a"},
+{"FCAntiCommutator-ID12",
+"FCAntiCommutator[SUNT[a], SUNT[b]]",
+"FCAntiCommutator[SUNT[a], SUNT[b]]"},
+{"FCAntiCommutator-ID13",
+"DotSimplify[FCAntiCommutator[a, b]]",
+"a . b + b . a"},
+{"FCAntiCommutator-ID14",
+"FCAntiCommutator[2 a, 3 b]",
+"FCAntiCommutator[2*a, 3*b]"},
+{"FCAntiCommutator-ID15",
+"FCAntiCommutator[a, e]",
+"FCAntiCommutator[a, e]"}
+
+
 };

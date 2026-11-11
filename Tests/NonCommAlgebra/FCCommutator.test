@@ -28,5 +28,40 @@ ExpandPartialD[QuantumField[A1].QuantumField[A1].LeftPartialD[nu]]]",
 QuantumField[FCPartialD[LorentzIndex[nu]], A1].QuantumField[A1]"},
 {"FCCommutator-ID5","FCCommutator[a, b] = x1;
 FCCommutator[c, d] = x2; UnDeclareAllCommutators[]; Head[
-FCCommutator[a, b]]","FCCommutator"}
+FCCommutator[a, b]]","FCCommutator"},
+{"FCCommutator-ID6",
+"FCCommutator[GA[mu], GA[nu]]",
+"FCCommutator[GA[mu], GA[nu]]"},
+{"FCCommutator-ID7",
+"FCCommutator[a, a]",
+"FCCommutator[a, a]"},
+{"FCCommutator-ID8",
+"FCCommutator[a, 5]",
+"FCCommutator[a, 5]"},
+{"FCCommutator-ID9",
+"DeclareCommutator[a, b];
+ tmp = FCCommutator[a, b];
+ UnDeclareCommutator[a, b];
+ tmp",
+"FCCommutator[a, b]"},
+{"FCCommutator-ID10",
+"FCCommutator[SUNT[a], SUNT[b]]",
+"FCCommutator[SUNT[a], SUNT[b]]"},
+{"FCCommutator-ID11",
+"FCCommutator[a + b, c + d]",
+"FCCommutator[a + b, c + d]"},
+{"FCCommutator-ID12",
+"CommutatorExplicit[FCCommutator[a, b . c]]",
+"a . b . c - b . c . a"},
+{"FCCommutator-ID13",
+"DotSimplify[FCCommutator[a, b]]",
+"a . b - b . a"},
+{"FCCommutator-ID14",
+"FCCommutator[3 a, b]",
+"FCCommutator[3*a, b]"},
+{"FCCommutator-ID15",
+"CommutatorExplicit[FCAntiCommutator[a + b, c]]",
+"(a + b) . c + c . (a + b)"}
+
+
 };

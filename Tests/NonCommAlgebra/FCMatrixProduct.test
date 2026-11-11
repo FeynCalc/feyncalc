@@ -36,5 +36,49 @@ FCMatrixProduct[{{0, CSI[i]}, {-CSI[i], 0}},{{0, CSI[j]}, {-CSI[j], \
 "{{0, -PauliSigma[CartesianIndex[i]] . \
 PauliSigma[CartesianIndex[j]] . PauliSigma[CartesianIndex[i]]}, \
 {PauliSigma[CartesianIndex[i]] . PauliSigma[CartesianIndex[j]] . \
-PauliSigma[CartesianIndex[i]], 0}}"}
+PauliSigma[CartesianIndex[i]], 0}}"},
+{"fcstFCMatrixProduct-ID4",
+"FCMatrixProduct[{{GAD[mu]}, {GAD[nu]}}, {{GA[a], GA[b]}}]",
+"{{GAD[mu] . GA[a], GAD[mu] . GA[b]}, {GAD[nu] . GA[a], GAD[nu] . GA[b]}}"},
+{"fcstFCMatrixProduct-ID5",
+"FCMatrixProduct[{{1, 0}, {0, 1}}, {{x, y}, {z, w}}]",
+"{{0 . z + 1 . x, 0 . w + 1 . y}, {0 . x + 1 . z, 0 . y + 1 . w}}"},
+{"fcstFCMatrixProduct-ID6",
+"FCMatrixProduct[{{x, y}}, {{z}, {w}}]",
+"{{x . z + y . w}}"},
+{"fcstFCMatrixProduct-ID7",
+"DeclareNonCommutative[opA, opB];
+ tmp = FCMatrixProduct[{{opA}}, {{opB}}];
+ UnDeclareNonCommutative[opA, opB];
+ tmp",
+"{{opA . opB}}"},
+{"fcstFCMatrixProduct-ID8",
+"DeclareNonCommutative[opA, opB, opC, opD];
+ tmp = FCMatrixProduct[{{opA, opB}}, {{opC}, {opD}}];
+ UnDeclareNonCommutative[opA, opB, opC, opD];
+ tmp",
+"{{opA . opC + opB . opD}}"},
+{"fcstFCMatrixProduct-ID9",
+"DeclareNonCommutative[a1, a2, a3, b1, b2, b3];
+ tmp = FCMatrixProduct[{{a1, a2, a3}}, {{b1, b2}, {b2, b3}, {a3, b1}}];
+ UnDeclareNonCommutative[a1, a2, a3, b1, b2, b3];
+ tmp",
+"{{a1 . b1 + a2 . b2 + a3 . a3, a1 . b2 + a2 . b3 + a3 . b1}}"},
+{"fcstFCMatrixProduct-ID10",
+"FCMatrixProduct[{{GA[mu], GA[nu]}}, {{FVD[p, mu]}, {FVD[q, nu]}}]",
+"{{GA[mu] . FVD[p, mu] + GA[nu] . FVD[q, nu]}}"},
+{"fcstFCMatrixProduct-ID11",
+"FCMatrixProduct[{}]",
+"{}"},
+{"fcstFCMatrixProduct-ID12",
+"Quiet[FCMatrixProduct[{{x, y}}, {{z}}], Inner::incom]",
+"Quiet[Inner[Dot, {{x, y}}, {{z}}], Inner::incom]"},
+{"fcstFCMatrixProduct-ID13",
+"DeclareNonCommutative[opA, opB, opC, opD];
+ tmp = DotSimplify[FCMatrixProduct[{{opA, opB}, {opC, opD}}, {{opA, opB}, {opC, opD}}]];
+ UnDeclareNonCommutative[opA, opB, opC, opD];
+ tmp",
+"{{opA . opA + opB . opC, opA . opB + opB . opD}, {opC . opA + opD . opC, opC . opB + opD . opD}}"}
+
+
 });

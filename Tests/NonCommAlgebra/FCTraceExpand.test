@@ -181,5 +181,37 @@ SUNT[SUNIndex[aa4]]])/2))]]", "-(SUNF[SUNIndex[aa1], SUNIndex[aa2], SUNIndex[aa3
 SUNF[SUNIndex[aa3], SUNIndex[aa4],
 SUNIndex[aa5]]*((I/4)*SUNDelta[SUNIndex[aa2], SUNIndex[aa4]]*
 SUNTrace[SUNT[SUNIndex[aa1]] . SUNT[SUNIndex[aa5]]] - (I/2)*
-SUNTrace[SUNT[SUNIndex[aa5]] . SUNT[SUNIndex[aa2]] .SUNT[SUNIndex[aa4]]]*SUNTrace[SUNT[SUNIndex[aa1]]]))"}
+SUNTrace[SUNT[SUNIndex[aa5]] . SUNT[SUNIndex[aa2]] .SUNT[SUNIndex[aa4]]]*SUNTrace[SUNT[SUNIndex[aa1]]]))"},
+{"fcstFCTraceExpand-ID31",
+"FCTraceExpand[DiracTrace[GAD[mu] . (GAD[mu] + GAD[nu])]]",
+"DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[mu, D], D]] + DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[nu, D], D]]"},
+{"fcstFCTraceExpand-ID32",
+"FCTraceExpand[DiracTrace[GAD[mu] . (GAD[mu] + GAD[nu] + GAD[rho])]]",
+"DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[mu, D], D]] + DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[nu, D], D]] + DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[rho, D], D]]"},
+{"fcstFCTraceExpand-ID33",
+"FCTraceExpand[2 DiracTrace[GAD[mu] . (GAD[nu] + GAD[rho])]]",
+"2*(DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[nu, D], D]] + DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[rho, D], D]])"},
+{"fcstFCTraceExpand-ID34",
+"FCTraceExpand[PauliTrace[CSI[i] . (CSI[j] + CSI[k])]]",
+"PauliTrace[PauliSigma[CartesianIndex[i]] . PauliSigma[CartesianIndex[j]]] + PauliTrace[PauliSigma[CartesianIndex[i]] . PauliSigma[CartesianIndex[k]]]"},
+{"fcstFCTraceExpand-ID35",
+"FCTraceExpand[DiracTrace[(GS[x] + GS[y]) . (GS[z] + GS[w])]]",
+"DiracTrace[DiracGamma[Momentum[x]] . DiracGamma[Momentum[w]]] + DiracTrace[DiracGamma[Momentum[x]] . DiracGamma[Momentum[z]]] + DiracTrace[DiracGamma[Momentum[y]] . DiracGamma[Momentum[w]]] + DiracTrace[DiracGamma[Momentum[y]] . DiracGamma[Momentum[z]]]"},
+{"fcstFCTraceExpand-ID36",
+"FCTraceExpand[DiracTrace[GAD[mu] . (GAD[nu] + GAD[rho])], DotSimplify -> False]",
+"DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . (DiracGamma[LorentzIndex[nu, D], D] + DiracGamma[LorentzIndex[rho, D], D])]"},
+{"fcstFCTraceExpand-ID37",
+"FCTraceExpand[SUNTrace[SUNT[a] . SUNT[b]]]",
+"SUNTrace[SUNT[SUNIndex[a]] . SUNT[SUNIndex[b]]]"},
+{"fcstFCTraceExpand-ID38",
+"FCTraceExpand[DiracTrace[GAD[mu] . (GAD[nu] + GAD[rho])] SUNTrace[SUNT[a] . (SUNT[b] + SUNT[c])]]",
+"(DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[nu, D], D]] + DiracTrace[DiracGamma[LorentzIndex[mu, D], D] . DiracGamma[LorentzIndex[rho, D], D]])*(SUNTrace[SUNT[SUNIndex[a]] . SUNT[SUNIndex[b]]] + SUNTrace[SUNT[SUNIndex[a]] . SUNT[SUNIndex[c]]])"},
+{"fcstFCTraceExpand-ID39",
+"FCTraceExpand[PauliTrace[CSI[i] . (CSI[j] + CSI[k])], PauliTrace -> False]",
+"PauliTrace[PauliSigma[CartesianIndex[i]] . (PauliSigma[CartesianIndex[j]] + PauliSigma[CartesianIndex[k]])]"},
+{"fcstFCTraceExpand-ID40",
+"FCTraceExpand[3 SUNTrace[SUNT[a] . (SUNT[b] + SUNT[c] + SUNT[d])]]",
+"3*(SUNTrace[SUNT[SUNIndex[a]] . SUNT[SUNIndex[b]]] + SUNTrace[SUNT[SUNIndex[a]] . SUNT[SUNIndex[c]]] + SUNTrace[SUNT[SUNIndex[a]] . SUNT[SUNIndex[d]]])"}
+
+
 })
