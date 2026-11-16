@@ -61,7 +61,37 @@ FCCommutator[a, b]]","FCCommutator"},
 "FCCommutator[3*a, b]"},
 {"FCCommutator-ID15",
 "CommutatorExplicit[FCAntiCommutator[a + b, c]]",
-"(a + b) . c + c . (a + b)"}
+"(a + b) . c + c . (a + b)"},
+{"FCCommutator-ID16",
+"FCCommutator[a, b] = 1;
+ FCCommutator[b, a] = -1;
+ UnDeclareCommutator[a, b];
+ tmp = FCCommutator[b, a];
+ UnDeclareAllCommutators[];
+ tmp",
+"-1"},
+{"FCCommutator-ID17",
+"FCCommutator[a, b] = 1;
+ UnDeclareAllCommutators[];
+ DownValues[FCCommutator] === FeynCalc`Package`initialCommutatorDownValues",
+"True"},
+{"FCCommutator-ID18",
+"$ParallelizeFeynCalc = True;
+ FCCommutator[a, b] = 7;
+ UnDeclareCommutator[a, b];
+ tmp = ParallelEvaluate[FCCommutator[a, b], DistributedContexts -> None];
+ UnDeclareAllCommutators[];
+ $ParallelizeFeynCalc = False;
+ tmp",
+"{FCCommutator[a, b], FCCommutator[a, b]}"},
+{"FCCommutator-ID19",
+"$ParallelizeFeynCalc = True;
+ FCCommutator[a, b] = 7;
+ UnDeclareAllCommutators[];
+ tmp = FCValuesSynchronizedQ[{FCCommutator}, DownValues];
+ $ParallelizeFeynCalc = False;
+ tmp",
+"True"}
 
 
 };

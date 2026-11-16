@@ -63,7 +63,29 @@ Head[FCAntiCommutator[a, b]]","FCAntiCommutator"},
 "FCAntiCommutator[2*a, 3*b]"},
 {"FCAntiCommutator-ID15",
 "FCAntiCommutator[a, e]",
-"FCAntiCommutator[a, e]"}
+"FCAntiCommutator[a, e]"},
+{"FCAntiCommutator-ID16",
+"FCAntiCommutator[a, b] = 3;
+ FCAntiCommutator[b, a] = 4;
+ UnDeclareAntiCommutator[a, b];
+ tmp = FCAntiCommutator[b, a];
+ UnDeclareAllAntiCommutators[];
+ tmp",
+"4"},
+{"FCAntiCommutator-ID17",
+"FCAntiCommutator[a, b] = 3;
+ UnDeclareAllAntiCommutators[];
+ DownValues[FCAntiCommutator] === FeynCalc`Package`initialAntiCommutatorDownValues",
+"True"},
+{"FCAntiCommutator-ID18",
+"$ParallelizeFeynCalc = True;
+ FCAntiCommutator[a, b] = 5;
+ UnDeclareAntiCommutator[a, b];
+ tmp = ParallelEvaluate[FCAntiCommutator[a, b], DistributedContexts -> None];
+ UnDeclareAllAntiCommutators[];
+ $ParallelizeFeynCalc = False;
+ tmp",
+"{FCAntiCommutator[a, b], FCAntiCommutator[a, b]}"}
 
 
 };

@@ -138,10 +138,6 @@ setCommAcomm[a_,b_,c_,(type:FCCommutator|FCAntiCommutator)]:=
 				Message[FCCommutator::notsync]
 			]
 		];
-
-
-
-
 		c
 	];
 
@@ -173,19 +169,7 @@ UnDeclareNonCommutative[] :=
 UnDeclareNonCommutative[b__] :=
 	(Map[Set[DataType[#, NonCommutative], False]&, Flatten[{b}]]; Null);
 
-UnDeclareCommutator[a_, b_] :=
-	Block[{exp, comm, dw},
-		exp = HoldPattern[comm[a, b]] /. comm -> FCCommutator;
-		dw = SelectFree[DownValues[FCCommutator], exp];
-		DownValues[FCCommutator] = dw;
-	];
 
-UnDeclareAntiCommutator[a_, b_] :=
-	Block[{exp, acomm, dw},
-		exp = HoldPattern[acomm[a, b]] /. acomm -> FCAntiCommutator;
-		dw = SelectFree[DownValues[FCAntiCommutator], exp];
-		DownValues[FCAntiCommutator] = dw;
-	];
 
 excludeTraces = {_DiracTrace :> Unique["DiracTrace"],
 		_PauliTrace :> Unique["PauliTrace"], _SUNTrace :> Unique["SUNTrace"]};
@@ -215,20 +199,55 @@ NonCommQ[x_] :=
 NonCommHeadQ[x_] :=
 	MemberQ[Join[$NonComm,{DOT,Dot}],Head[x]];
 
-UnDeclareAllAntiCommutators[OptionsPattern[]] :=
-	(
-		DownValues[FCAntiCommutator] = FeynCalc`Package`initialAntiCommutatorDownValues;
-	);
+UnDeclareCommutator[a_, b_] :=
+        unDeclareCommAcomm[a, b, FCCommutator];
+
+UnDeclareAntiCommutator[a_, b_] :=
+        unDeclareCommAcomm[a, b, FCAntiCommutator];
 
 UnDeclareAllCommutators[OptionsPattern[]] :=
-	(
-		DownValues[FCCommutator] = FeynCalc`Package`initialCommutatorDownValues;
-	);
+        resetCommAcomm[FCCommutator];
+
+UnDeclareAllAntiCommutators[OptionsPattern[]] :=
+        resetCommAcomm[FCAntiCommutator];
+
+unDeclareCommAcomm[a_, b_, type:(FCCommutator|FCAntiCommutator)] :=
+        (
+        If[     $ParallelizeFeynCalc,
+                With[{xxx=a, yyy=b},
+                        ParallelEvaluate[unsetCommAcomm[xxx, yyy, type];, DistributedContexts -> None]
+                ]
+        ];
+        unsetCommAcomm[a, b, type]
+        );
+
+unsetCommAcomm[a_, b_, type:(FCCommutator|FCAntiCommutator)] :=
+        Block[{exp, hold},
+                exp = HoldPattern[hold[a, b]] /. hold -> type;
+                DownValues[type] = SelectFree[DownValues[type], exp];
+        ];
+
+resetCommAcomm[type:(FCCommutator|FCAntiCommutator)] :=
+        (
+        If[     $ParallelizeFeynCalc,
+                ParallelEvaluate[resetCommAcommLocal[type];, DistributedContexts -> None]
+        ];
+        resetCommAcommLocal[type]
+        );
+
+resetCommAcommLocal[FCCommutator] :=
+        (DownValues[FCCommutator] = FeynCalc`Package`initialCommutatorDownValues;);
+
+resetCommAcommLocal[FCAntiCommutator] :=
+        (DownValues[FCAntiCommutator] = FeynCalc`Package`initialAntiCommutatorDownValues;);
+
 
 FCMatrixProduct[x_] :=
 	x;
+
 FCMatrixProduct[x_, y_] :=
 	Inner[Dot, x, y];
+
 FCMatrixProduct[x_, y_, z__] :=
 	FCMatrixProduct[x, FCMatrixProduct[y, z]];
 
