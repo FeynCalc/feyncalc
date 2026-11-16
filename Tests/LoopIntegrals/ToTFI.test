@@ -57,7 +57,7 @@ p], {{1, M1}, {1, M3}, {0, 0}, {1, MS}, {2, 0}}]/((M2 - M3) (M2 +
 TFI[D, SPD[p,
 p], {{1, M1}, {1, M4}, {0, 0}, {1, MS}, {2, 0}}]/((M2 - M4) (M2 +
 M4) (-M3 + M4) (M3 + M4)) + ToTFI[FAD[{q1, m}, {q1, p}], q1, p]"},
-{"fcstToTFI-ID12","ToTFI[FAD[
+{"fcstToTFI-ID13","ToTFI[FAD[
 q1, {q1, M1}, {q2, M2}, {q2, M3}, {p + q2, M4}, {-q1 + q2,
 	M3}, {-q1 + q2, M3}]*SPD[p, p]*SPD[p, q1]^2, q1, q2, p]",
 "-((SPD[p, p] TFI[D,

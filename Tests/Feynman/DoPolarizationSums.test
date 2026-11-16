@@ -146,7 +146,7 @@ FV[k1, a_] FV[k2, b_] SP[k1,k2] (-MT[a_, b_] - (FV[p, a_] FV[p, b_] SP[n, n])/SP
 	Momentum[p, D]] + (Pair[LorentzIndex[a_, D], Momentum[n, D]]*
 	Pair[LorentzIndex[b_, D], Momentum[p, D]])/
 	Pair[Momentum[n, D], Momentum[p, D]])]","True"},
-{"fcstDoPolarizationSums-ID14","MatchQ[Contract[
+{"fcstDoPolarizationSums-ID15","MatchQ[Contract[
 SPD[k1, k2] Pair[LorentzIndex[mu, D],
 	Momentum[Polarization[p, I], D]] FVD[k1, mu] FVD[k2, nu] Pair[
 	LorentzIndex[nu, D], Momentum[Polarization[p, -I], D]]] //
@@ -399,7 +399,7 @@ CartesianMomentum[Polarization[k, -I], D - 1]] CartesianPair[
 CartesianMomentum[q, D - 1],
 CartesianMomentum[Polarization[k, I], D - 1]] //
 DoPolarizationSums[#, k, FCE -> True] &// Contract", "CSPD[p, q] + (CSPD[k, p] CSPD[k, q])/SPD[k, k]"},
-{"fcstDoPolarizationSums-ID44",
+{"fcstDoPolarizationSums-ID46",
 	"DoPolarizationSums[((2*cV3*gV*CV[Polarization[q, -I], ciMinus2]*
 	QMCHN[FMBra[p] . delr[CartesianIndex[hold[ciMinus2]]] .
 		FMKet[n]])/M -

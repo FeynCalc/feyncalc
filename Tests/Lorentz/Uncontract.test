@@ -188,36 +188,36 @@ CVD[l, $AL[a_]] CVD[l, $AL[b_]] KDD[$AL[a_], $AL[b_]]]", "True"},
 {"fcstUncontract-ID56",
 "MatchQ[Uncontract[SP[q, p]^2 GS[r1].GA[mu].GS[r2], All, Pair -> All, FCE -> True],
 GA[b_].GA[mu].GA[a_] FV[p, c_] FV[p, d_] FV[q, c_] FV[q, d_] FV[r1, b_] FV[r2, a_]]", "True"},
-{"fcstUncontract-ID55",
+{"fcstUncontract-ID57",
 "Uncontract[aaa, All]", "aaa"},
-{"fcstUncontract-ID56",
+{"fcstUncontract-ID58",
 "FCCanonicalizeDummyIndices[
 Uncontract[DCHN[GA[mu].(GS[p]).GA[nu], i, j], p],
 LorentzIndexNames -> {al}, FCE -> True]", "DCHN[GA[mu].GA[al].GA[nu], i, j] FV[p, al]"},
-{"fcstUncontract-ID57",
+{"fcstUncontract-ID59",
 "FCCanonicalizeDummyIndices[
 Uncontract[DCHN[GA[mu].(GS[p] + m).GA[nu], i, j], p],
 LorentzIndexNames -> {al}, FCE -> True]", "m DCHN[ GA[mu].GA[nu], i, j] +
 DCHN[GA[mu].GA[al].GA[nu], i, j] FV[p, al]"},
-{"fcstUncontract-ID58", "FCCanonicalizeDummyIndices[
+{"fcstUncontract-ID60", "FCCanonicalizeDummyIndices[
 Uncontract[DCHN[-GSD[k] + me, Dir3, Dir4], k],
 LorentzIndexNames -> {mu}, FCE -> True]", "me DCHN[1, Dir3, Dir4] - DCHN[GAD[mu], Dir3, Dir4] FVD[k, mu]"},
-{"fcstUncontract-ID59", "FCCanonicalizeDummyIndices[
+{"fcstUncontract-ID61", "FCCanonicalizeDummyIndices[
 Uncontract[DCHN[GA[mu].(-GSD[k] + me).GA[nu], Dir3, Dir4], k],
 LorentzIndexNames -> {la}, FCE -> True]", "me DCHN[GA[mu].GA[nu], Dir3, Dir4] -
 DCHN[GA[mu].GAD[la].GA[nu], Dir3, Dir4] FVD[k, la]"},
-{"fcstUncontract-ID60", "FCCanonicalizeDummyIndices[
+{"fcstUncontract-ID62", "FCCanonicalizeDummyIndices[
 Uncontract[LC[i1, i2][q1 + q2 + q3, p1 + p2 + p3], q1],
 LorentzIndexNames -> {mu}, FCE -> True]", "-LC[i1, i2][p1 + p2 + p3, q2 + q3] +
 FV[q1, mu] LC[i1, i2, mu][p1 + p2 + p3]"},
-{"fcstUncontract-ID61", "FCCanonicalizeDummyIndices[Uncontract[SPLR[q, p], q, p, Pair -> All],
+{"fcstUncontract-ID63", "FCCanonicalizeDummyIndices[Uncontract[SPLR[q, p], q, p, Pair -> All],
 LorentzIndexNames -> {mu}, FCE -> True]", "FVLR[p, mu,
 FCGV[\"n\"], FCGV[\"nb\"]]*FVLR[q, mu, FCGV[\"n\"], FCGV[\"nb\"]]"},
-{"fcstUncontract-ID62", "FCCanonicalizeDummyIndices[Uncontract[SPLRD[q, p], q, p, Pair -> All],
+{"fcstUncontract-ID64", "FCCanonicalizeDummyIndices[Uncontract[SPLRD[q, p], q, p, Pair -> All],
 LorentzIndexNames -> {mu}, FCE -> True]", "FVLRD[p, mu,
 FCGV[\"n\"], FCGV[\"nb\"]]*FVLRD[q, mu, FCGV[\"n\"], FCGV[\"nb\"]]"},
-{"fcstUncontract-ID63", "FCCanonicalizeDummyIndices[Uncontract[GSLR[p1], p1, Pair -> All],
+{"fcstUncontract-ID65", "FCCanonicalizeDummyIndices[Uncontract[GSLR[p1], p1, Pair -> All],
 LorentzIndexNames -> {mu}, FCE -> True]", "FVLR[p1, mu, FCGV[\"n\"], FCGV[\"nb\"]]*GALR[mu, FCGV[\"n\"], FCGV[\"nb\"]]"},
-{"fcstUncontract-ID64", "FCCanonicalizeDummyIndices[Uncontract[GSLRD[p1], p1, Pair -> All],
+{"fcstUncontract-ID66", "FCCanonicalizeDummyIndices[Uncontract[GSLRD[p1], p1, Pair -> All],
 LorentzIndexNames -> {mu}, FCE -> True]", "FVLRD[p1, mu, FCGV[\"n\"], FCGV[\"nb\"]]*GALRD[mu, FCGV[\"n\"], FCGV[\"nb\"]]"}
 });

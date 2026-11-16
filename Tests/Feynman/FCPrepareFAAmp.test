@@ -24,7 +24,7 @@ PropagatorDenominator[Momentum[P], MW Sqrt[GaugeXi[W]]],
 PropagatorDenominator[Momentum[k], m]]"},
 {"fcstFCPrepareFAAmp-ID2","FCPrepareFAAmp[FeynArts`IndexDelta[FeynArts`Index[Global`Gluon, 1],
 FeynArts`Index[Global`Gluon, 2]]]","SUNDelta[SUNIndex[Glu1], SUNIndex[Glu2]]"},
-{"fcstFCPrepareFAAmp-ID2","FCPrepareFAAmp[Spinor[-Momentum[InMom2], m, 1] .
+{"fcstFCPrepareFAAmp-ID3","FCPrepareFAAmp[Spinor[-Momentum[InMom2], m, 1] .
 	(I*(-1 + Zpsi)*(-DiracGamma[Momentum[InMom2]]) .
 	DiracGamma[6] +
 		I*(-1 + Zpsi)*(-DiracGamma[Momentum[InMom2]]) .
@@ -39,17 +39,17 @@ FeynArts`Index[Global`Gluon, 2]]]","SUNDelta[SUNIndex[Glu1], SUNIndex[Glu2]]"},
 	"Spinor[-Momentum[InMom2], m, 1] . ((-I)*m*(-1 + Zm*Zpsi) - I*(-1 + Zpsi)*DiracGamma[Momentum[InMom2]]) . (m - DiracGamma[Momentum[InMom2]]) .
 ((-I)*gs*DiracGamma[LorentzIndex[Lor2]]*SUNTF[{SUNIndex[Glu4]}, cqbar, SUNFIndex[Col5]]) . (m + DiracGamma[Momentum[-InMom2 + OutMom2]]) .
 ((-I)*gs*DiracGamma[LorentzIndex[Lor1]]*SUNTF[{SUNIndex[Glu3]}, SUNFIndex[Col5], cq]) . Spinor[Momentum[InMom1], m, 1]"},
-{"fcstFCPrepareFAAmp-ID2","FCPrepareFAAmp[
+{"fcstFCPrepareFAAmp-ID4","FCPrepareFAAmp[
 FeynArts`FAPropagatorDenominator[
 FeynArts`FourMomentum[FeynArts`Incoming, 2] -
 FeynArts`FourMomentum[FeynArts`Outgoing, 1], MU, 2]]","FeynAmpDenominator[PropagatorDenominator[Momentum[InMom2 - OutMom1], MU], PropagatorDenominator[Momentum[InMom2 - OutMom1], MU]]"},
-{"fcstFCPrepareFAAmp-ID3","FCPrepareFAAmp[
+{"fcstFCPrepareFAAmp-ID5","FCPrepareFAAmp[
 FeynArts`FAPropagatorDenominator[
 FeynArts`FourMomentum[FeynArts`Incoming, 2] -
 FeynArts`FourMomentum[FeynArts`Outgoing, 1], MU, 2],
 FeynAmpDenominatorCombine -> False]","FeynAmpDenominator[
 PropagatorDenominator[Momentum[InMom2 - OutMom1], MU]]^2"},
-{"fcstFCPrepareFAAmp-ID3","FCPrepareFAAmp[((-I/16)*
+{"fcstFCPrepareFAAmp-ID6","FCPrepareFAAmp[((-I/16)*
 	FeynArts`FAFeynAmpDenominator[
 	FeynArts`FAPropagatorDenominator[FeynArts`FourMomentum[FeynArts`Internal, 1], ME],
 	FeynArts`FAPropagatorDenominator[
@@ -79,11 +79,11 @@ I*EL*DiracChain[DiracGamma[LorentzIndex[Lor1]] . DiracGamma[7], DiracIndex[Dir4]
 (I*EL*DiracChain[DiracGamma[LorentzIndex[Lor2]] . DiracGamma[6], DiracIndex[Dir2], DiracIndex[Dir3]] +
 I*EL*DiracChain[DiracGamma[LorentzIndex[Lor2]] . DiracGamma[7], DiracIndex[Dir2], DiracIndex[Dir3]])*FeynAmpDenominator[PropagatorDenominator[Momentum[LoopMom1], ME],
 PropagatorDenominator[Momentum[LoopMom1 - OutMom1], 0]]*Pair[LorentzIndex[Lor1], LorentzIndex[Lor2]])/Pi^4"},
-{"fcstFCPrepareFAAmp-ID4","FCPrepareFAAmp[FeynArts`IndexDelta[SUNIndex[a],SUNIndex[b]]]","SUNDelta[SUNIndex[a], SUNIndex[b]]"},
-{"fcstFCPrepareFAAmp-ID5","FCPrepareFAAmp[FeynArts`IndexDelta[ExplicitSUNIndex[a],ExplicitSUNIndex[b]]]","SUNDelta[ExplicitSUNIndex[a], ExplicitSUNIndex[b]]"},
-{"fcstFCPrepareFAAmp-ID6","FCPrepareFAAmp[FeynArts`IndexDelta[SUNFIndex[a],SUNFIndex[b]]]","SUNFDelta[SUNFIndex[a], SUNFIndex[b]]"},
-{"fcstFCPrepareFAAmp-ID7","FCPrepareFAAmp[FeynArts`IndexDelta[ExplicitSUNFIndex[a],ExplicitSUNFIndex[b]]]","SUNFDelta[ExplicitSUNFIndex[a], ExplicitSUNFIndex[b]]"},
-{"fcstFCPrepareFAAmp-ID8","MatchQ[FCPrepareFAAmp[
+{"fcstFCPrepareFAAmp-ID7","FCPrepareFAAmp[FeynArts`IndexDelta[SUNIndex[a],SUNIndex[b]]]","SUNDelta[SUNIndex[a], SUNIndex[b]]"},
+{"fcstFCPrepareFAAmp-ID8","FCPrepareFAAmp[FeynArts`IndexDelta[ExplicitSUNIndex[a],ExplicitSUNIndex[b]]]","SUNDelta[ExplicitSUNIndex[a], ExplicitSUNIndex[b]]"},
+{"fcstFCPrepareFAAmp-ID9","FCPrepareFAAmp[FeynArts`IndexDelta[SUNFIndex[a],SUNFIndex[b]]]","SUNFDelta[SUNFIndex[a], SUNFIndex[b]]"},
+{"fcstFCPrepareFAAmp-ID10","FCPrepareFAAmp[FeynArts`IndexDelta[ExplicitSUNFIndex[a],ExplicitSUNFIndex[b]]]","SUNFDelta[ExplicitSUNFIndex[a], ExplicitSUNFIndex[b]]"},
+{"fcstFCPrepareFAAmp-ID11","MatchQ[FCPrepareFAAmp[
 Times[FeynArts`IndexSum[
 	Times[FeynArts`DiracObject[Global`FADiracMatrix[a],
 	Global`FAChiralityProjector[-1]][
@@ -97,7 +97,7 @@ DiracChain[DiracGamma[z_LorentzIndex].DiracGamma[7],
 DiracIndex[Dir1], DiracIndex[Dir3]] DiracChain[
 DiracGamma[z_LorentzIndex].DiracGamma[7], DiracIndex[Dir4],
 DiracIndex[Dir2]]]","True"},
-{"fcstFCPrepareFAAmp-ID9","MatchQ[tmp =
+{"fcstFCPrepareFAAmp-ID12","MatchQ[tmp =
 FCPrepareFAAmp[
 FeynArts`IndexSum[
 	DiracChain[

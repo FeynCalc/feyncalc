@@ -27,25 +27,25 @@ Spinor[Momentum[p2], m, 1] . DiracGamma[LorentzIndex[a]] . Spinor[Momentum[p1], 
 	"FV[k1, a]*FV[k1, b]*(FV[k1, c] + FV[k2, c])"},
 {"fcstFourDivergence-ID7","FourDivergence[ScalarProduct[p - k, q + b], FV[k, mu]]",
 	"-Pair[LorentzIndex[mu], Momentum[b]] - Pair[LorentzIndex[mu], Momentum[q]]"},
-{"fcstFourDivergence-ID9","FourDivergence[FAD[p - k], FVD[k, mu], FCE->True]",
+{"fcstFourDivergence-ID8","FourDivergence[FAD[p - k], FVD[k, mu], FCE->True]",
 	"FAD[-k + p, -k + p]*(-2*FVD[k, mu] + 2*FVD[p, mu])"},
-{"fcstFourDivergence-ID10","FourDivergence[FAD[{p + q, m}], FVD[p, mu], FCE->True]",
+{"fcstFourDivergence-ID9","FourDivergence[FAD[{p + q, m}], FVD[p, mu], FCE->True]",
 	"FAD[{p + q, m}, {p + q, m}]*(-2*FVD[p, mu] - 2*FVD[q, mu])"},
-{"fcstFourDivergence-ID11","FourDivergence[FAD[{p + k, m}, {k - l, m}], FVD[k, mu], FCE->True]",
+{"fcstFourDivergence-ID10","FourDivergence[FAD[{p + k, m}, {k - l, m}], FVD[k, mu], FCE->True]",
 	"FAD[{k - l, m}, {k - l, m}, {k + p, m}]*(-2*FVD[k, mu] + 2*FVD[l, mu]) + FAD[{k - l, m}, {k + p, m}, {k + p, m}]*(-2*FVD[k, mu] - 2*FVD[p, mu])"},
-{"fcstFourDivergence-ID12","FourDivergence[GSD[p], FVD[p, mu], FCE->True]",
+{"fcstFourDivergence-ID11","FourDivergence[GSD[p], FVD[p, mu], FCE->True]",
 	"GAD[mu]"},
-{"fcstFourDivergence-ID13","FourDivergence[GS[p], FV[p, mu], FCE->True]",
+{"fcstFourDivergence-ID12","FourDivergence[GS[p], FV[p, mu], FCE->True]",
 	"GA[mu]"},
-{"fcstFourDivergence-ID14","FourDivergence[GSD[p+q], FVD[p, mu], FCE->True]",
+{"fcstFourDivergence-ID13","FourDivergence[GSD[p+q], FVD[p, mu], FCE->True]",
 	"GAD[mu]"},
-{"fcstFourDivergence-ID15","FourDivergence[GS[p+q], FV[p, mu], FCE->True]",
+{"fcstFourDivergence-ID14","FourDivergence[GS[p+q], FV[p, mu], FCE->True]",
 	"GA[mu]"},
-{"fcstFourDivergence-ID16","FourDivergence[FVD[l, mu] FAD[{l, 0}, {l - p, 0}], FVD[l, mu], FCE->True]",
+{"fcstFourDivergence-ID15","FourDivergence[FVD[l, mu] FAD[{l, 0}, {l - p, 0}], FVD[l, mu], FCE->True]",
 	"D FAD[l, l - p] - 2 FAD[l, l, l - p] SPD[l, l] +FAD[l, l - p, l - p] (-2 SPD[l, l] + 2 SPD[l, p])"},
-{"fcstFourDivergence-ID17","FourDivergence[FVD[l, mu] FAD[{l, 0}, {l - p, 0}], FVD[l, mu], FCE->True, ApartFF->True]",
+{"fcstFourDivergence-ID16","FourDivergence[FVD[l, mu] FAD[{l, 0}, {l - p, 0}], FVD[l, mu], FCE->True, ApartFF->True]",
 	"(-3 + D) FAD[l, l - p] - FAD[l - p, l - p] + FAD[l, l - p, l - p] SPD[p, p]"},
-{"fcstFourDivergence-ID18","FourDivergence[
+{"fcstFourDivergence-ID17","FourDivergence[
 FeynAmpDenominator[
 PropagatorDenominator[
 Momentum[q, D] - Sqrt[m^2 - SPD[q, q]] Momentum[k1hat, D] +
@@ -57,12 +57,12 @@ FCE -> True]//Simplify",
 	(-1 + SPD[k1hat, k1hat] - 4*SPD[k1hat, Phat] + 4*SPD[Phat, Phat])*
 	Sqrt[m^2 - SPD[q, q]]) + FVD[k1hat, nu]*(m^2 - SPD[q, q]) -
 	2*FVD[Phat, nu]*(m^2 - SPD[q, q])))/Sqrt[m^2 - SPD[q, q]]"},
-{"fcstFourDivergence-ID19","FourDivergence[ScalarProduct[p, w]*SpinorUBar[p2, m].GS[w].SpinorU[p1, m], FV[w, a],FCE -> True]",
+{"fcstFourDivergence-ID18","FourDivergence[ScalarProduct[p, w]*SpinorUBar[p2, m].GS[w].SpinorU[p1, m], FV[w, a],FCE -> True]",
 	"Spinor[Momentum[p2], m, 1].GS[w].Spinor[Momentum[p1], m, 1] FV[p, a] +
 Spinor[Momentum[p2], m, 1].GA[a].Spinor[Momentum[p1], m, 1] SP[p, w]"},
-{"fcstFourDivergence-ID20","Off[FourDivergence::warnCartesian]; tmp =
+{"fcstFourDivergence-ID19","Off[FourDivergence::warnCartesian]; tmp =
 FourDivergence[CSP[p, q], FV[p, mu]]; On[FourDivergence::warnCartesian]; tmp","0"},
-{"fcstFourDivergence-ID21","FourDivergence[SFAD[{{p + q, p.l}}], FVD[p, mu], FCE -> True]",
+{"fcstFourDivergence-ID20","FourDivergence[SFAD[{{p + q, p.l}}], FVD[p, mu], FCE -> True]",
 "(-FVD[l, mu] - 2 FVD[p, mu] -2 FVD[q, mu]) SFAD[{{p + q, l.p}, {0, 1},
 1}, {{p + q, l.p}, {0, 1}, 1}]"},
 {"fcstFourDivergence-ID21","FourDivergence[LC[i1, i2][q1 + q2, p1 + p2 + p3], FV[q1, mu],

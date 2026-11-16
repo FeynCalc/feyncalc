@@ -82,28 +82,28 @@ Collect2[Isolate[
 FAD[{p, m}]*FVD[p, mu]*FVD[p, nu]*HoldForm[KK[a_]] +
 FAD[p, {p, m}]*FVD[p, mu]*FVD[p, nu]*HoldForm[KK[b_]]]",
 	"True"},
-{"fcstCollect2-ID19","Collect2[a^2 + 2 a b + b^2, c]",
+{"fcstCollect2-ID20","Collect2[a^2 + 2 a b + b^2, c]",
 	"(a + b)^2"},
-{"fcstCollect2-ID20","Collect2[(x1 a^2 + y 1 a^2 + 2 a b + x2 b^2 + y2 b^2)/(a + b + c^2 +
+{"fcstCollect2-ID21","Collect2[(x1 a^2 + y 1 a^2 + 2 a b + x2 b^2 + y2 b^2)/(a + b + c^2 +
 2 c d + d^2), a, b, Numerator -> True]",
 "(2 a b + a^2 (x1 + y) + b^2 (x2 + y2))/(a + b + c^2 + 2 c d + d^2)"},
-{"fcstCollect2-ID21","Collect2[(x1 a^2 + y 1 a^2 + 2 a b + x2 b^2 + y2 b^2)/(a + b + c^2 +
+{"fcstCollect2-ID22","Collect2[(x1 a^2 + y 1 a^2 + 2 a b + x2 b^2 + y2 b^2)/(a + b + c^2 +
 	2 c d + d^2), a, b, Numerator->True, FactoringDenominator -> Simplify]",
 "(2 a b + a^2 (x1 + y) + b^2 (x2 + y2))/(a + b + (c + d)^2)"},
-{"fcstCollect2-ID22","Collect2[{x1 -> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2}, a, b, c, d]",
+{"fcstCollect2-ID23","Collect2[{x1 -> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2}, a, b, c, d]",
 "{x1 -> (3 a^2)/2 + (23 b^2)/4}"},
-{"fcstCollect2-ID23","Collect2[{x1 -> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2,
+{"fcstCollect2-ID24","Collect2[{x1 -> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2,
 x2 -> c^2 + (c^2 + 4 d^2)/7 + 6 d^2}, a, b, c, d]",
 "{x1 -> (3 a^2)/2 + (23 b^2)/4, x2 -> (8 c^2)/7 + (46 d^2)/7}"},
-{"fcstCollect2-ID24","Collect2[{x1 :> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2,
+{"fcstCollect2-ID25","Collect2[{x1 :> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2,
 x2 -> c^2 + (c^2 + 4 d^2)/7 + 6 d^2}, a, b, c, d]/.RuleDelayed->rd",
 "{rd[x1 , (3*a^2)/2 + (23*b^2)/4], x2 -> (8*c^2)/7 + (46*d^2)/7}"},
-{"fcstCollect2-ID25","Collect2[{{x1 -> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2,
+{"fcstCollect2-ID26","Collect2[{{x1 -> a^2 + (2 a^2 + 3 b^2)/4 + 5 b^2,
 x2 -> c^2 + (c^2 + 4 d^2)/7 + 6 d^2}}, a, b, c, d]",
 "{{x1 -> (3 a^2)/2 + (23 b^2)/4, x2 -> (8 c^2)/7 + (46 d^2)/7}}"},
 
 
-{"fcstCollect2-ID26","Collect2[Sum[a b[i, c1 + c2, c3 + c4], {i, 1, 50}],  d,
+{"fcstCollect2-ID27","Collect2[Sum[a b[i, c1 + c2, c3 + c4], {i, 1, 50}],  d,
 Factoring -> {Factor2, 400}]",
 "a b[1, c1 + c2, c3 + c4] + a b[2, c1 + c2, c3 + c4] +
 a b[3, c1 + c2, c3 + c4] + a b[4, c1 + c2, c3 + c4] +
@@ -130,7 +130,7 @@ a b[43, c1 + c2, c3 + c4] + a b[44, c1 + c2, c3 + c4] +
 a b[45, c1 + c2, c3 + c4] + a b[46, c1 + c2, c3 + c4] +
 a b[47, c1 + c2, c3 + c4] + a b[48, c1 + c2, c3 + c4] +
 a b[49, c1 + c2, c3 + c4] + a b[50, c1 + c2, c3 + c4]"},
-{"fcstCollect2-ID27","Collect2[Sum[a b[i, c1 + c2, c3 + c4], {i, 1, 50}],  d,
+{"fcstCollect2-ID28","Collect2[Sum[a b[i, c1 + c2, c3 + c4], {i, 1, 50}],  d,
 Factoring -> {Factor2, 600}]","a (b[1, c1 + c2, c3 + c4] + b[2, c1 + c2, c3 + c4] +
 b[3, c1 + c2, c3 + c4] + b[4, c1 + c2, c3 + c4] +
 b[5, c1 + c2, c3 + c4] + b[6, c1 + c2, c3 + c4] +
@@ -156,12 +156,12 @@ b[43, c1 + c2, c3 + c4] + b[44, c1 + c2, c3 + c4] +
 b[45, c1 + c2, c3 + c4] + b[46, c1 + c2, c3 + c4] +
 b[47, c1 + c2, c3 + c4] + b[48, c1 + c2, c3 + c4] +
 b[49, c1 + c2, c3 + c4] + b[50, c1 + c2, c3 + c4])"},
-{"fcstCollect2-ID28","Collect2[Expand[(a - b - c - d)^5], a, Head -> {Identity, h2}]",
+{"fcstCollect2-ID29","Collect2[Expand[(a - b - c - d)^5], a, Head -> {Identity, h2}]",
 "h2[1, a^5] + h2[-5*(b + c + d), a^4] + h2[10*(b + c + d)^2, a^3] +
 h2[-10*(b + c + d)^3, a^2] + h2[5*(b + c + d)^4, a] + h2[-(b + c + d)^5, 1]"},
-{"fcstCollect2-ID29","Head[Collect2[a + b + c, d, IsolateNames -> KK]] === HoldForm",
+{"fcstCollect2-ID30","Head[Collect2[a + b + c, d, IsolateNames -> KK]] === HoldForm",
 "True"},
-{"fcstCollect2-ID30","Collect2[
+{"fcstCollect2-ID31","Collect2[
 4 I Eps[Momentum[p1], Momentum[p4], Momentum[p5], Momentum[p6]] Pair[
 	Momentum[p2], Momentum[p3]] -
 4 I Eps[Momentum[p1], Momentum[p2], Momentum[p5],

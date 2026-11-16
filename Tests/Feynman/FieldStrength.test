@@ -14,12 +14,12 @@
 (* ------------------------------------------------------------------------ *)
 
 Tests`Feynman`fcstFieldStrength = ({
-{"fcstFieldDerivative-ID1",
+{"fcstFieldStrength-ID1",
 "FieldStrength[mu,nu,Explicit\[Rule]True]",
 "QuantumField[FCPartialD[LorentzIndex[mu]], GaugeField, \
 LorentzIndex[nu]] - QuantumField[FCPartialD[LorentzIndex[nu]], \
 GaugeField, LorentzIndex[mu]]"},
-{"fcstFieldDerivative-ID2",
+{"fcstFieldStrength-ID2",
 "MatchQ[FieldStrength[mu,nu,a,Explicit\[Rule]True],QuantumField[\
 FCPartialD[LorentzIndex[mu]],GaugeField,LorentzIndex[nu],SUNIndex[a]]-\
 QuantumField[FCPartialD[LorentzIndex[nu]],GaugeField,LorentzIndex[mu],\

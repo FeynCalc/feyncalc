@@ -81,28 +81,28 @@ CartesianPair[CartesianMomentum[p1], CartesianMomentum[q2]] + CartesianPair[Cart
 SP[p1 + p2 + p3, q1 + q2 + q3 + q4]"}, {"fcstExpandScalarProduct-ID22",
 "ExpandScalarProduct[SP[l+p1+p2+p3,q1+q2+q3+q4],Momentum->l,Full->False,FCE->True]",
 "SP[l, q1 + q2 + q3 + q4] + SP[p1 + p2 + p3, q1 + q2 + q3 + q4]"},
-{"fcstExpandScalarProduct-ID22",
+{"fcstExpandScalarProduct-ID23",
 "ExpandScalarProduct[Pair[Momentum[k + P], Momentum[Polarization[k + P, I]]]]",
 "Pair[Momentum[k], Momentum[Polarization[k + P, I]]] +
 Pair[Momentum[P], Momentum[Polarization[k + P, I]]]"},
-{"fcstExpandScalarProduct-ID23",
+{"fcstExpandScalarProduct-ID24",
 "DeclareFCTensor[r]; tmp = r[-CartesianMomentum[k, -1 + D]] // ExpandScalarProduct; \n
 UnDeclareFCTensor[r]; tmp
 ","-r[CartesianMomentum[k, -1 + D]]"},
-{"fcstExpandScalarProduct-ID24","ExpandScalarProduct[LC[i1, i2, i3][p1 + p2 + p3], EpsEvaluate -> True,
+{"fcstExpandScalarProduct-ID25","ExpandScalarProduct[LC[i1, i2, i3][p1 + p2 + p3], EpsEvaluate -> True,
 EpsExpand -> False]",
 "Eps[LorentzIndex[i1], LorentzIndex[i2], LorentzIndex[i3],
 Momentum[p1 + p2 + p3]]"},
-{"fcstExpandScalarProduct-ID25","ExpandScalarProduct[LC[i1, i2, i3][p1 + p2 + p3], EpsEvaluate -> True,
+{"fcstExpandScalarProduct-ID26","ExpandScalarProduct[LC[i1, i2, i3][p1 + p2 + p3], EpsEvaluate -> True,
 Momentum -> {p1}]",
 "Eps[LorentzIndex[i1], LorentzIndex[i2], LorentzIndex[i3],
 Momentum[p1]] + Eps[LorentzIndex[i1], LorentzIndex[i2], LorentzIndex[i3],
 Momentum[p2 + p3]]"},
-{"fcstExpandScalarProduct-ID26",
+{"fcstExpandScalarProduct-ID27",
 "ExpandScalarProduct[FVLR[p + q, mu], FCE -> True]",
 "FVLR[p, mu, FCGV[\"n\"], FCGV[\"nb\"]] +
 FVLR[q, mu, FCGV[\"n\"], FCGV[\"nb\"]]"},
-{"fcstExpandScalarProduct-ID27",
+{"fcstExpandScalarProduct-ID28",
 "ExpandScalarProduct[SPLRD[p + q, q1 + q2], FCE -> True]",
 "SPLRD[p, q1, FCGV[\"n\"], FCGV[\"nb\"]] +
 SPLRD[p, q2, FCGV[\"n\"], FCGV[\"nb\"]] +

@@ -962,21 +962,21 @@ PaVe[2, {p10, p12, p20}, {m1^2, m2^2,
 	PaVe[1, {p12, p10, p20}, {m3^2, m2^2, m1^2}] -
 	PaVe[2, {p12, p10, p20}, {m3^2, m2^2, m1^2}])]",
 "0"},
-{"fcstPaVeReduce-ID9", "PaVe[0, 0, {0}, {0, m^2}, PaVeAutoOrder -> True] // PaVeReduce",
+{"fcstPaVeReduce-ID10", "PaVe[0, 0, {0}, {0, m^2}, PaVeAutoOrder -> True] // PaVeReduce",
 "-(PaVe[0, {}, {m^2}]/(2 (1 - D))) + (m^2 PaVe[1, {0}, {0, m^2}])/(
 2 (1 - D))"},
-{"fcstPaVeReduce-ID10", "PaVeReduce[PaVe[0, 0, 1, {pp}, {mm1, mm2}], MaxIterations -> 1]",
+{"fcstPaVeReduce-ID11", "PaVeReduce[PaVe[0, 0, 1, {pp}, {mm1, mm2}], MaxIterations -> 1]",
 "(mm1 PaVe[0, {}, {mm1}])/(
 2 D pp) - ((mm1 + mm2 + pp) PaVe[0, {}, {mm2}])/(4 D pp) - (
 mm1 (mm1 - mm2 + pp) PaVe[0, {pp}, {mm1, mm2}])/(
 2 D pp) - ((mm1 - mm2 + pp)^2 PaVe[1, {pp}, {mm1, mm2}])/(
 4 D pp) - ((mm1 - mm2 + pp) PaVe[0, 0, {pp}, {mm1, mm2}])/(2 D pp)"},
-{"fcstPaVeReduce-ID11", "MatchQ[PaVeReduce[
+{"fcstPaVeReduce-ID12", "MatchQ[PaVeReduce[
 Collect2[Expand[Sum[a[i], {i, 1, 5}] B0[0, mm, mm]], B0,
 IsolateNames -> KK],
 BReduce -> True], -(((2 - D) HoldForm[_] PaVe[0, {}, {mm}])/(2 mm))]",
 "True"},
-{"fcstPaVeReduce-ID12", "(PaVeReduce[
+{"fcstPaVeReduce-ID13", "(PaVeReduce[
 	TID[FVD[k, mu] FAD[{k, 0}, {p - k, m}, {l - k, m2}, {j - k, m3}],
 	k, UsePaVeBasis -> True]] -
 	ToPaVe2[TID[

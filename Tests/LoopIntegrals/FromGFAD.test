@@ -153,16 +153,16 @@ CartesianMomentum[p2, -1 + D]], m^2, {1, 1}]]"},
 "FeynAmpDenominator[CartesianPropagatorDenominator[0, \
 la^2*CartesianPair[CartesianMomentum[p1, -1 + D], \
 CartesianMomentum[p2, -1 + D]], -m^2, {1, 1}]]"},
-{"fcstFromGFAD-ID35",
+{"fcstFromGFAD-ID36",
 "FromGFAD[FeynAmpDenominator[
 GenericPropagatorDenominator[-mb^2, {1, -1}]]]",
 "-mb^(-2)"},
-{"fcstFromGFAD-ID36",
+{"fcstFromGFAD-ID37",
 "FromGFAD[FeynAmpDenominator[
 GenericPropagatorDenominator[-mb^2, {1, -1}]],
 FeynAmpDenominatorExplicit -> False, FCVerbose -> -1]",
 "FeynAmpDenominator[GenericPropagatorDenominator[-mb^2, {1, -1}]]"},
-{"fcstFromGFAD-ID37",
+{"fcstFromGFAD-ID38",
 "FromGFAD[
 FeynAmpDenominator[
 GenericPropagatorDenominator[
@@ -171,17 +171,17 @@ mb^2 - la^2 Pair[Momentum[p1, D], Momentum[p1, D]] +
 	Pair[Momentum[p3, D], Momentum[p3, D]], {1, 1}]],
 PowerExpand -> {la}, FCE -> True]",
 "SFAD[{{I*la*p1 - I*p3, 0}, {-mb^2, 1}, 1}]"},
-{"fcstFromGFAD-ID38",
+{"fcstFromGFAD-ID39",
 "DataType[gkin, FCVariable] = True; DataType[meta, FCVariable] = True; DataType[u0b, FCVariable] = True; \n
 FromGFAD[GFAD[SPD[k1, k1]]*GFAD[SPD[k1, k1] + 2*gkin*meta*SPD[k1, n] - 2*gkin*meta*u0b*SPD[k1, n]]*GFAD[-2*gkin*meta^2*u0b +
 SPD[k1, k1] + 2*gkin*meta*SPD[k1, n] - meta*u0b*SPD[k1, nb]],FCE->True]",
 "SFAD[{{k1, 0}, {0, 1}, 1}]*SFAD[{{k1, 2*gkin*meta*(k1 . n - u0b*k1 . n)}, {0, 1}, 1}]*SFAD[{{k1, meta*(2*gkin*k1 . n - u0b*k1 . nb)}, {2*gkin*meta^2*u0b, 1}, 1}]"},
-{"fcstFromGFAD-ID39",
+{"fcstFromGFAD-ID40",
 "DataType[gkin, FCVariable] = True; DataType[meta, FCVariable] = True; DataType[u0b, FCVariable] = True; \n
 FromGFAD[GFAD[{{SPD[k1, k1] - 2*gkin*meta*u0b*SPD[k1, n], 1}, 1}],FCE->True,InitialSubstitutions->{ExpandScalarProduct[SPD[k1-gkin meta u0b n]]->SPD[k1-gkin meta u0b n]},
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->2}]",
 "SFAD[{{k1 - gkin*meta*n*u0b, 0}, {0, 1}, 1}]"},
-{"fcstFromGFAD-ID39",
+{"fcstFromGFAD-ID41",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*gkin*meta*Pair[Momentum[k1, D], \
 Momentum[n, D]], {1, \
@@ -190,7 +190,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 - gkin*meta*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID40",
+{"fcstFromGFAD-ID42",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*gkin*meta*Pair[Momentum[k1, D], \
 Momentum[n, D]], {1, \
@@ -199,7 +199,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 + gkin*meta*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID41",
+{"fcstFromGFAD-ID43",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*gkin*meta*u0b*Pair[Momentum[k1, \
 D], Momentum[n, D]], {1, \
@@ -208,7 +208,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 - gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID42",
+{"fcstFromGFAD-ID44",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*gkin*meta*u0b*Pair[Momentum[k1, \
 D], Momentum[n, D]], {1, \
@@ -217,7 +217,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 + gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID43",
+{"fcstFromGFAD-ID45",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*gkin*meta*Pair[Momentum[k1, D], \
 Momentum[n, D]] - 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, \
@@ -227,7 +227,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 + gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID44",
+{"fcstFromGFAD-ID46",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*gkin*meta*Pair[Momentum[k1, D], \
 Momentum[n, D]] + 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, \
@@ -237,7 +237,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 - gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID45",
+{"fcstFromGFAD-ID47",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - meta*u0b*Pair[Momentum[k1, D], \
 Momentum[nb, D]], {1, \
@@ -246,7 +246,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 - (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID46",
+{"fcstFromGFAD-ID48",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + meta*u0b*Pair[Momentum[k1, D], \
 Momentum[nb, D]], {1, \
@@ -255,7 +255,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 + (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID47",
+{"fcstFromGFAD-ID49",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k1, D], Momentum[k1, D]] + \
 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] - \
@@ -266,7 +266,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 + (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, -2*gkin*meta^2*u0b, {1, \
 1}]]"},
-{"fcstFromGFAD-ID48",
+{"fcstFromGFAD-ID50",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + 2*gkin*meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, \
 D]] + 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] - \
@@ -278,7 +278,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 + (meta*Momentum[2*gkin*n - 2*gkin*n*u0b - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b + 2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID49",
+{"fcstFromGFAD-ID51",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, D]] + \
 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, D]] - \
@@ -289,7 +289,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 + (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, -2*gkin*meta^2*u0b^2, \
 {1, 1}]]"},
-{"fcstFromGFAD-ID50",
+{"fcstFromGFAD-ID52",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k1, D], Momentum[k1, D]] - \
 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] + \
@@ -300,7 +300,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 - (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, -2*gkin*meta^2*u0b, {1, \
 1}]]"},
-{"fcstFromGFAD-ID51",
+{"fcstFromGFAD-ID53",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, D]] - \
 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, D]] + \
@@ -311,7 +311,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 - (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, -2*gkin*meta^2*u0b^2, \
 {1, 1}]]"},
-{"fcstFromGFAD-ID52",
+{"fcstFromGFAD-ID54",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + 2*gkin*meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, \
 D]] - 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] + \
@@ -323,7 +323,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1, D] \
 - (meta*Momentum[2*gkin*n - 2*gkin*n*u0b - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b + 2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID53",
+{"fcstFromGFAD-ID55",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + meta*u0b*Pair[Momentum[k1, D], Momentum[nb, D]] + \
@@ -334,7 +334,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] + (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID54",
+{"fcstFromGFAD-ID56",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -345,7 +345,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] + gkin*meta*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID55",
+{"fcstFromGFAD-ID57",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -356,7 +356,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] - gkin*meta*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID56",
+{"fcstFromGFAD-ID58",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k1, D], Momentum[k1, D]] - \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] - \
@@ -370,7 +370,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] - (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b, {1, 1}]]"},
-{"fcstFromGFAD-ID57",
+{"fcstFromGFAD-ID59",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, \
@@ -381,7 +381,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] + gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID58",
+{"fcstFromGFAD-ID60",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -394,7 +394,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] - gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID59",
+{"fcstFromGFAD-ID61",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, \
@@ -405,7 +405,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] - gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID60",
+{"fcstFromGFAD-ID62",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, D]] - \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] - \
@@ -420,7 +420,7 @@ SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] - (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, \
 -2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID61",
+{"fcstFromGFAD-ID63",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -433,7 +433,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] + gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID62",
+{"fcstFromGFAD-ID64",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] - 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - meta*u0b*Pair[Momentum[k1, D], Momentum[nb, D]] + \
@@ -444,7 +444,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] - (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID63",
+{"fcstFromGFAD-ID65",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k1, D], Momentum[k1, D]] - \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] + \
@@ -458,7 +458,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] + (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b, {1, 1}]]"},
-{"fcstFromGFAD-ID64",
+{"fcstFromGFAD-ID66",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, D]] - \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] + \
@@ -473,7 +473,7 @@ SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] + (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, \
 -2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID65",
+{"fcstFromGFAD-ID67",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + 2*gkin*meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, \
 D]] - 2*Pair[Momentum[k1, D], Momentum[k2, D]] + \
@@ -489,7 +489,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 - \
 k2, D] + (meta*Momentum[2*gkin*n - 2*gkin*n*u0b - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b + 2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID66",
+{"fcstFromGFAD-ID68",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k2, D], Momentum[k2, D]] - 2*gkin*meta*u0b*Pair[Momentum[k2, \
 D], Momentum[n, D]], {1, \
@@ -498,7 +498,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 - gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID67",
+{"fcstFromGFAD-ID69",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k2, D], Momentum[k2, D]] + 2*gkin*meta*u0b*Pair[Momentum[k2, \
 D], Momentum[n, D]], {1, \
@@ -507,7 +507,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 + gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID68",
+{"fcstFromGFAD-ID70",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k2, D], Momentum[k2, D]] + 2*gkin*meta*Pair[Momentum[k2, D], \
 Momentum[n, D]] - 2*gkin*meta*u0b*Pair[Momentum[k2, D], Momentum[n, \
@@ -517,7 +517,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 + gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID69",
+{"fcstFromGFAD-ID71",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k2, D], Momentum[k2, D]] - 2*gkin*meta*Pair[Momentum[k2, D], \
 Momentum[n, D]] + 2*gkin*meta*u0b*Pair[Momentum[k2, D], Momentum[n, \
@@ -527,7 +527,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 - gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID70",
+{"fcstFromGFAD-ID72",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k2, D], Momentum[k2, D]] - meta*u0b*Pair[Momentum[k2, D], \
 Momentum[nb, D]], {1, \
@@ -536,7 +536,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 - (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID71",
+{"fcstFromGFAD-ID73",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k2, D], Momentum[k2, D]] + meta*u0b*Pair[Momentum[k2, D], \
 Momentum[nb, D]], {1, \
@@ -545,7 +545,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 + (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID72",
+{"fcstFromGFAD-ID74",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k2, D], Momentum[k2, D]] + \
 2*gkin*meta*Pair[Momentum[k2, D], Momentum[n, D]] - \
@@ -556,7 +556,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 + (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, -2*gkin*meta^2*u0b, {1, \
 1}]]"},
-{"fcstFromGFAD-ID73",
+{"fcstFromGFAD-ID75",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k2, D], Momentum[k2, D]] + \
 2*gkin*meta*u0b*Pair[Momentum[k2, D], Momentum[n, D]] - \
@@ -567,7 +567,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 + (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, -2*gkin*meta^2*u0b^2, \
 {1, 1}]]"},
-{"fcstFromGFAD-ID74",
+{"fcstFromGFAD-ID76",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k2, D], Momentum[k2, D]] - \
 2*gkin*meta*Pair[Momentum[k2, D], Momentum[n, D]] + \
@@ -578,7 +578,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 - (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, -2*gkin*meta^2*u0b, {1, \
 1}]]"},
-{"fcstFromGFAD-ID75",
+{"fcstFromGFAD-ID77",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k2, D], Momentum[k2, D]] - \
 2*gkin*meta*u0b*Pair[Momentum[k2, D], Momentum[n, D]] + \
@@ -589,7 +589,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k2, D] \
 - (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, -2*gkin*meta^2*u0b^2, \
 {1, 1}]]"},
-{"fcstFromGFAD-ID76",
+{"fcstFromGFAD-ID78",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -600,7 +600,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] - gkin*meta*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID77",
+{"fcstFromGFAD-ID79",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -611,7 +611,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] + gkin*meta*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID78",
+{"fcstFromGFAD-ID80",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, \
@@ -622,7 +622,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] - gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID79",
+{"fcstFromGFAD-ID81",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + 2*gkin*meta*u0b*Pair[Momentum[k1, D], Momentum[n, \
@@ -633,7 +633,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] + gkin*meta*u0b*Momentum[n, D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID80",
+{"fcstFromGFAD-ID82",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -646,7 +646,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] + gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID81",
+{"fcstFromGFAD-ID83",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - 2*gkin*meta*Pair[Momentum[k1, D], Momentum[n, D]] \
@@ -659,7 +659,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] - gkin*meta*Momentum[n*(1 - u0b), D], 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID82",
+{"fcstFromGFAD-ID84",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] - meta*u0b*Pair[Momentum[k1, D], Momentum[nb, D]] + \
@@ -670,7 +670,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] - (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID83",
+{"fcstFromGFAD-ID85",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[Pair[\
 Momentum[k1, D], Momentum[k1, D]] + 2*Pair[Momentum[k1, D], \
 Momentum[k2, D]] + meta*u0b*Pair[Momentum[k1, D], Momentum[nb, D]] + \
@@ -681,7 +681,7 @@ SPD[k1-k2]]->SPD[k1-k2],ExpandScalarProduct[SPD[k1+k2]]->SPD[k1+k2]},\
 IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] + (meta*u0b*Momentum[nb, D])/2, 0, 0, {1, 1}]]"},
-{"fcstFromGFAD-ID84",
+{"fcstFromGFAD-ID86",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k1, D], Momentum[k1, D]] + \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] + \
@@ -695,7 +695,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] + (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b, {1, 1}]]"},
-{"fcstFromGFAD-ID85",
+{"fcstFromGFAD-ID87",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + 2*gkin*meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, \
 D]] + 2*Pair[Momentum[k1, D], Momentum[k2, D]] + \
@@ -711,7 +711,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] + (meta*Momentum[2*gkin*n - 2*gkin*n*u0b - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b + 2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID86",
+{"fcstFromGFAD-ID88",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, D]] + \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] + \
@@ -726,7 +726,7 @@ SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] + (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, \
 -2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID87",
+{"fcstFromGFAD-ID89",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + Pair[Momentum[k1, D], Momentum[k1, D]] + \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] - \
@@ -740,7 +740,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] - (meta*Momentum[2*gkin*n - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b, {1, 1}]]"},
-{"fcstFromGFAD-ID88",
+{"fcstFromGFAD-ID90",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, D]] + \
 2*Pair[Momentum[k1, D], Momentum[k2, D]] - \
@@ -755,7 +755,7 @@ SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] - (meta*u0b*Momentum[2*gkin*n - nb, D])/2, 0, \
 -2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID89",
+{"fcstFromGFAD-ID91",
 "FromGFAD[FeynAmpDenominator[GenericPropagatorDenominator[-2*gkin*\
 meta^2*u0b + 2*gkin*meta^2*u0b^2 + Pair[Momentum[k1, D], Momentum[k1, \
 D]] + 2*Pair[Momentum[k1, D], Momentum[k2, D]] - \
@@ -771,7 +771,7 @@ IntermediateSubstitutions->{SPD[n]->0,SPD[nb]->0,SPD[n,nb]->0}]",
 "FeynAmpDenominator[StandardPropagatorDenominator[Momentum[k1 + \
 k2, D] - (meta*Momentum[2*gkin*n - 2*gkin*n*u0b - nb*u0b, D])/2, 0, \
 -2*gkin*meta^2*u0b + 2*gkin*meta^2*u0b^2, {1, 1}]]"},
-{"fcstFromGFAD-ID90",
+{"fcstFromGFAD-ID92",
 "FromGFAD[
 FeynAmpDenominator[
 GenericPropagatorDenominator[-(la*

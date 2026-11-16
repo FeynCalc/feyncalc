@@ -103,7 +103,7 @@ FVD[p, mu]*MTD[nu, rho]*SPD[l1, p]^2*SPD[l2, p]*SPD[p, p] +
 FVD[p, nu]*MTD[mu, rho]*SPD[l1, l2]*SPD[l1, p]*SPD[p, p]^2 +
 FVD[p, mu]*MTD[nu, rho]*SPD[l1, l2]*SPD[l1, p]*SPD[p, p]^2 +
 FVD[p, rho]*MTD[mu, nu]*SPD[l1, l1]*SPD[l2, p]*SPD[p, p]^2))/((1 - D)*SPD[p, p]^3)), GLI[topo1, {1, 3, 1, 1}]]"},
-{"fcstFCLoopTensorReduce-ID7",
+{"fcstFCLoopTensorReduce-ID8",
 "FCLoopTensorReduce[{gliProduct[
 	aa*FVD[l1, mu]*FVD[l1, nu]*FVD[l2, rho]*SPD[l1, p],
 	GLI[topo2, {1, 4, 1}]] +
@@ -129,7 +129,7 @@ FVD[p, mu]*MTD[nu, rho]*SPD[l1, p]^2*SPD[l2, p]*SPD[p, p] +
 FVD[p, nu]*MTD[mu, rho]*SPD[l1, l2]*SPD[l1, p]*SPD[p, p]^2 +
 FVD[p, mu]*MTD[nu, rho]*SPD[l1, l2]*SPD[l1, p]*SPD[p, p]^2 +
 FVD[p, rho]*MTD[mu, nu]*SPD[l1, l1]*SPD[l2, p]*SPD[p, p]^2))/((1 - D)*SPD[p, p]^3)), GLI[topo1, {1, 3, 1, 1}]]"},
-{"fcstFCLoopTensorReduce-ID8",
+{"fcstFCLoopTensorReduce-ID9",
 "FCLoopTensorReduce[gliProduct[GSLRD[q,FCGV[\"n\"],FCGV[\"nb\"]], GLI[fctopology4, {1, 1, 1}]],
 {FCTopology[fctopology4, {SFAD[{{q, 0}, {0, 1}, 1}], SFAD[{{k1 + q, 0},
 {0,1}, 1}], SFAD[{{k2 - q, 0}, {0, 1}, 1}]}, {q}, {k1, k2},
