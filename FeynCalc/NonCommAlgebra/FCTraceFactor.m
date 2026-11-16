@@ -39,7 +39,7 @@ Options[FCTraceFactor] = {
 };
 
 FCTraceFactor[expr_, OptionsPattern[]] :=
-	Block[ {ex, moms,res, diracTraces, pauliTraces, colorTraces,
+	Block[ {ex, res, diracTraces, pauliTraces, colorTraces,
 			ruleDirac, rulePauli, ruleColor, diracTracesEval,
 			pauliTracesEval, colorTracesEval, fctfVerbose, time,
 			optFCParallelize},
@@ -101,13 +101,13 @@ FCTraceFactor[expr_, OptionsPattern[]] :=
 		time = AbsoluteTime[];
 		If[ colorTraces =!= {},
 			If[	$ParallelizeFeynCalc && optFCParallelize,
-				FCPrint[1, "FCTraceFactor: Applying colorTracefactor.", FCDoControl->fctfVerbose];
+				FCPrint[1, "FCTraceFactor: Applying colorTracefactor in parallel.", FCDoControl->fctfVerbose];
 				colorTracesEval = ParallelMap[colorTracefactor[#]&,colorTraces,
 					DistributedContexts -> None, Method->"ItemsPerEvaluation" -> Ceiling[N[Length[expr]/$KernelCount]/10]];
 				FCPrint[1, "FCTraceFactor: Done applying colorTracefactor in parallel, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->fctfVerbose];
 				ruleColor = Thread[colorTraces -> colorTracesEval],
 
-				FCPrint[1, "FCTraceFactor: Applying colorTracefactor in parallel.", FCDoControl->fctfVerbose];
+				FCPrint[1, "FCTraceFactor: Applying colorTracefactor.", FCDoControl->fctfVerbose];
 				ruleColor = Thread[colorTraces -> colorTracefactor[colorTraces]];
 				FCPrint[1, "FCTraceFactor: Done applying colorTracefactor, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->fctfVerbose]
 			]

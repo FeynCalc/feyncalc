@@ -12,7 +12,7 @@
 *)
 
 (*
-	:Summary: 	Simplifies non-commututative products
+	:Summary: 	Simplifies non-commutative products
 
 				Supports parallel evaluation [X]
 
@@ -105,7 +105,7 @@ DotSimplify[expr_List, opts:OptionsPattern[]] :=
 			DistributedContexts -> None, Method->"ItemsPerEvaluation" -> Ceiling[N[Length[expr]/$KernelCount]/10]];
 			FCPrint[1, "DotSimplify: Done applying DotSimplify in parallel, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose],
 
-			FCPrint[1,"DotSimplify: Applying Contract.", FCDoControl->optVerbose];
+			FCPrint[1,"DotSimplify: Applying DotSimplify.", FCDoControl->optVerbose];
 			res = Map[DotSimplify[#,FilterRules[{opts}, Except[FCParallelize | FCVerbose]]]&,expr];
 			FCPrint[1, "DotSimplify: Done applying DotSimplify, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
 		];
@@ -219,13 +219,13 @@ DotSimplify[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 				x = x /. {(a_/;NonCommQ[a])^n_Integer?Positive :> DOT @@ Table[a, {n}]};
 			];
 			FCPrint[1, "DotSimplify: Done writing out non-commutative objects explicitly, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->dsVerbose];
-			FCPrint[3, "DotSimplify: After writing out non-commutuative objects: ",x, FCDoControl->dsVerbose];
+			FCPrint[3, "DotSimplify: After writing out non-commutative objects: ",x, FCDoControl->dsVerbose];
 
 			(* check special case *)
 
 			(*  If there are no supplied relations from DotSimplifyRelations,
-				check if the expression consists only of user defined noncommutative objects.
-				If this is so, and there no commutators or anticommuators inside, expand the
+				check if the expression consists only of user defined non-commutative objects.
+				If this is so, and there are no commutators or anticommutators inside, expand the
 				expression and return it *)
 
 			
@@ -277,10 +277,20 @@ DotSimplify[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 				) /. condition :> Condition /. orderedQ :> OrderedQ /. not:>Not;
 
 
-			ruleAntiCommutator[{acommm[a_ , b_], val_}]/; FCPatternFreeQ[{a,b}] :=
+			ruleAntiCommutator[{acommm[a_ , b_], val_}]/; FCPatternFreeQ[{a,b}] := {
+
+				(* a.a = 1/2 {a,a}  *)
 				(RuleDelayed @@ {
 					holdDOT[Pattern[rest1, BlankNullSequence[]], a, b, Pattern[rest2, BlankNullSequence[]]],
-					holdDOT[rest1, val, rest2] - holdDOT[rest1, b, a,  rest2]} /. holdDOT -> DOT);
+				condition[ 1/2 holdDOT[rest1, val, rest2], sameQ[a, b]]} /.
+						holdDOT -> DOT) /. {sameQ :> SameQ, condition :> Condition},
+
+				(* a.b = {a,b} - b.a *)
+				(RuleDelayed @@ {
+					holdDOT[Pattern[rest1, BlankNullSequence[]], a, b, Pattern[rest2, BlankNullSequence[]]],
+					holdDOT[rest1, val, rest2] - holdDOT[rest1, b, a,  rest2]} /. holdDOT -> DOT)
+					
+				};
 
 			ruleAntiCommutator[{acommm[a_, b_], val_ }]/; !FCPatternFreeQ[{a,b}] := {
 
@@ -295,6 +305,12 @@ DotSimplify[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 					(not[orderedQ[{a /. Pattern :> pid, b /. Pattern :> pid},acommSortBy]])]} /. holdDOT -> DOT) /.
 					condition :> Condition /. orderedQ :> OrderedQ/. not:>Not
 			};
+
+
+
+
+
+
 
 			(*TODO Rewrite using FCCacheManager*)
 			cotorules[{}] = {};
@@ -444,7 +460,7 @@ DotSimplify[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 				holdDOT[a___, (b: QuantumField[___FCPartialD,fName_,___]), c__SUNT,d___]/; !DataType[fName,ImplicitSUNFIndex] :> holdDOT[a,c,b,d]
 
 			};
-			x = x /. holdDOT[a__SUNT, (b: QuantumField[___FCPartialD,fName_,___]), rest___]/; !DataType[fName,ImplicitSUNFIndex] :> (holdDOT[a]*holdDOT[b,rest]);
+			x = x //. holdDOT[a__SUNT, (b: QuantumField[___FCPartialD,fName_,___]), rest___]/; !DataType[fName,ImplicitSUNFIndex] :> (holdDOT[a]*holdDOT[b,rest]);
 			x = x /. holdDOT->DOT;
 			FCPrint[1, "DotSimplify: Done factoring out QuantumField's, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->dsVerbose];
 			FCPrint[3, "DotSimplify: After factoring out QuantumFields", x, FCDoControl->dsVerbose]

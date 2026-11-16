@@ -28,7 +28,6 @@ Begin["`FCTraceExpand`Private`"]
 
 dotSimp::usage="";
 propPres::usage="";
-fctreVerbose::usage="";
 
 Options[FCTraceExpand] = {
 	DiracGammaExpand				-> True,
@@ -47,16 +46,16 @@ Options[FCTraceExpand] = {
 
 FCTraceExpand[expr_, OptionsPattern[]] :=
 	Block[{	ex, moms,res, diracTraces,diracTraces2, sunTraces,sunTraces2,
-			pauliTraces, pauliTraces2},
+			pauliTraces, pauliTraces2, time, optVerbose},
 
 		moms 		= OptionValue[Momentum];
 		dotSimp 	= OptionValue[DotSimplify];
 		propPres	= OptionValue[PreservePropagatorStructures];
 
 		If [OptionValue[FCVerbose]===False,
-			fctreVerbose=$VeryVerbose,
+			optVerbose=$VeryVerbose,
 			If[MatchQ[OptionValue[FCVerbose], _Integer],
-				fctreVerbose=OptionValue[FCVerbose]
+				optVerbose=OptionValue[FCVerbose]
 			];
 		];
 
@@ -65,19 +64,20 @@ FCTraceExpand[expr_, OptionsPattern[]] :=
 			ex = FCI[expr]
 		];
 		(*TODO: Add fast mode*)
-		FCPrint[1, "FCTraceExpand: Entering.", FCDoControl->fctreVerbose];
-		FCPrint[3, "FCTraceExpand: Entering with", ex, FCDoControl->fctreVerbose];
+		FCPrint[1, "FCTraceExpand: Entering.", FCDoControl->optVerbose];
+		FCPrint[3, "FCTraceExpand: Entering with", ex, FCDoControl->optVerbose];
 
 		If[ FreeQ2[ex,{DiracTrace, PauliTrace, SUNTrace}],
 			Return[ex]
 		];
 
 		If[	OptionValue[SUNTrace],
-			FCPrint[1, "FCTraceExpand: Expanding SU(N) traces.", FCDoControl->fctreVerbose];
+			time = AbsoluteTime[];
+			FCPrint[1, "FCTraceExpand: Expanding SU(N) traces.", FCDoControl->optVerbose];
 			sunTraces = Cases2[ex, SUNTrace];
 			sunTraces2 = sunTraces;
 
-			FCPrint[3, "FCTraceExpand: Unique SU(N) traces:", sunTraces, FCDoControl->fctreVerbose];
+			FCPrint[3, "FCTraceExpand: Unique SU(N) traces:", sunTraces, FCDoControl->optVerbose];
 
 			If[	OptionValue[FCTraceFactor],
 				sunTraces2 = FCTraceFactor/@sunTraces2
@@ -86,74 +86,80 @@ FCTraceExpand[expr_, OptionsPattern[]] :=
 			If[ sunTraces =!= {},
 				ex = ex /. Dispatch[Thread[sunTraces -> traceexpand[sunTraces2]]]
 			];
-			FCPrint[3, "FCTraceExpand: Done expanding SU(N) traces: ", ex, FCDoControl->fctreVerbose];
+			FCPrint[1, "FCTraceExpand: Done expanding SU(N) traces, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
 		];
 
 		If[	OptionValue[DiracTrace],
-			FCPrint[1, "FCTraceExpand: Expanding Dirac traces.", FCDoControl->fctreVerbose];
+			time = AbsoluteTime[];
+			FCPrint[1, "FCTraceExpand: Expanding Dirac traces.", FCDoControl->optVerbose];
 			If [moms===All,
 				diracTraces = Cases2[ex, DiracTrace],
 				diracTraces = Select[Cases2[ex, DiracTrace], !FreeQ2[#, moms]&]
 			];
 
 			diracTraces2 = diracTraces;
-			FCPrint[1, "FCTraceExpand: Done expanding Dirac traces: ", diracTraces2, FCDoControl->fctreVerbose];
+			FCPrint[1, "FCTraceExpand: Unique Dirac traces: ", diracTraces2, FCDoControl->optVerbose];
 
 			If [OptionValue[DiracGammaExpand],
-				FCPrint[1, "FCTraceExpand: Applying DiracGammaExpand to the Dirac traces", FCDoControl->fctreVerbose];
+				FCPrint[1, "FCTraceExpand: Applying DiracGammaExpand to the Dirac traces", FCDoControl->optVerbose];
 				diracTraces2 = DiracGammaExpand[#,FCI->True]&/@diracTraces2;
-				FCPrint[3, "FCTraceExpand: After applying DiracGammaExpand ", diracTraces2,  FCDoControl->fctreVerbose]
+				FCPrint[3, "FCTraceExpand: After applying DiracGammaExpand: ", diracTraces2,  FCDoControl->optVerbose]
 			];
 
 			If[	OptionValue[FCTraceFactor],
-				FCPrint[1, "FCTraceExpand: Applying FCTraceFactor to the Dirac traces", FCDoControl->fctreVerbose];
+				FCPrint[1, "FCTraceExpand: Applying FCTraceFactor to the Dirac traces", FCDoControl->optVerbose];
 				diracTraces2 = FCTraceFactor/@diracTraces2;
-				FCPrint[3, "FCTraceExpand: After applying FCTraceFactor ", diracTraces2,  FCDoControl->fctreVerbose]
+				FCPrint[3, "FCTraceExpand: After applying FCTraceFactor: ", diracTraces2,  FCDoControl->optVerbose]
 			];
 
 			If[ diracTraces =!= {},
-				FCPrint[1, "FCTraceExpand: Expanding Dirac traces.", FCDoControl->fctreVerbose];
+				FCPrint[1, "FCTraceExpand: Applying traceexpand.", FCDoControl->optVerbose];
 				ex = ex /. Dispatch[Thread[diracTraces -> traceexpand[diracTraces2]]];
-				FCPrint[3, "FCTraceExpand: After the expansion of Dirac traces: ", ex,  FCDoControl->fctreVerbose]
+				FCPrint[3, "FCTraceExpand: After applying traceexpand: ", ex,  FCDoControl->optVerbose]
 			];
+
+			FCPrint[1, "FCTraceExpand: Done expanding Dirac traces, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
 		];
 
 
 		If[	OptionValue[PauliTrace],
-			FCPrint[1, "FCTraceExpand: Expanding Pauli traces.", FCDoControl->fctreVerbose];
+			time = AbsoluteTime[];
+			FCPrint[1, "FCTraceExpand: Expanding Pauli traces.", FCDoControl->optVerbose];
 			If [moms===All,
 				pauliTraces = Cases2[ex, PauliTrace],
 				pauliTraces = Select[Cases2[ex, PauliTrace], !FreeQ2[#, moms]&]
 			];
 
 			pauliTraces2 = pauliTraces;
-			FCPrint[1, "FCTraceExpand: Done expanding Pauli traces: ", pauliTraces2, FCDoControl->fctreVerbose];
+			FCPrint[1, "FCTraceExpand: Done expanding Pauli traces: ", pauliTraces2, FCDoControl->optVerbose];
 
 			If [OptionValue[PauliSigmaExpand],
-				FCPrint[1, "FCTraceExpand: Applying PauliSigmaExpand to the Pauli traces", FCDoControl->fctreVerbose];
+				FCPrint[1, "FCTraceExpand: Applying PauliSigmaExpand to the Pauli traces", FCDoControl->optVerbose];
 				pauliTraces2 = PauliSigmaExpand[#,FCI->True]&/@pauliTraces2;
-				FCPrint[3, "FCTraceExpand: After applying PauliSigmaExpand ", pauliTraces2,  FCDoControl->fctreVerbose]
+				FCPrint[3, "FCTraceExpand: After applying PauliSigmaExpand ", pauliTraces2,  FCDoControl->optVerbose]
 			];
 
 			If[	OptionValue[FCTraceFactor],
-				FCPrint[1, "FCTraceExpand: Applying FCTraceFactor to the Pauli traces", FCDoControl->fctreVerbose];
+				FCPrint[1, "FCTraceExpand: Applying FCTraceFactor to the Pauli traces", FCDoControl->optVerbose];
 				pauliTraces2 = FCTraceFactor/@pauliTraces2;
-				FCPrint[3, "FCTraceExpand: After applying FCTraceFactor ", pauliTraces2,  FCDoControl->fctreVerbose]
+				FCPrint[3, "FCTraceExpand: After applying FCTraceFactor: ", pauliTraces2,  FCDoControl->optVerbose]
 			];
 
 			If[ pauliTraces =!= {},
-				FCPrint[1, "FCTraceExpand: Expanding Pauli traces.", FCDoControl->fctreVerbose];
+				FCPrint[1, "FCTraceExpand: Applying traceexpand.", FCDoControl->optVerbose];
 				ex = ex /. Dispatch[Thread[pauliTraces -> traceexpand[pauliTraces2]]];
-				FCPrint[3, "FCTraceExpand: After the expansion of Pauli traces: ", ex,  FCDoControl->fctreVerbose]
+				FCPrint[3, "FCTraceExpand: After applying traceexpand: ", ex,  FCDoControl->optVerbose]
 			];
+
+			FCPrint[1, "FCTraceExpand: Done expanding Pauli traces, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose]
 		];
 
-		FCPrint[3, "FCTraceExpand: Intermediate result ", ex,  FCDoControl->fctreVerbose];
+		FCPrint[3, "FCTraceExpand: Intermediate result ", ex,  FCDoControl->optVerbose];
 
 		If[	OptionValue[FCTraceFactor],
-			FCPrint[1, "FCTraceExpand: Applying FCTraceFactor ", FCDoControl->fctreVerbose];
+			FCPrint[1, "FCTraceExpand: Applying FCTraceFactor ", FCDoControl->optVerbose];
 			ex = FCTraceFactor[ex];
-			FCPrint[3, "FCTraceExpand: After applying FCTraceFactor ", ex,  FCDoControl->fctreVerbose]
+			FCPrint[3, "FCTraceExpand: After applying FCTraceFactor ", ex,  FCDoControl->optVerbose]
 		];
 
 		res = ex;
@@ -162,9 +168,9 @@ FCTraceExpand[expr_, OptionsPattern[]] :=
 			res = FCE[res]
 		];
 
-		FCPrint[1, "FCTraceExpand: Leaving.", FCDoControl->fctreVerbose];
+		FCPrint[1, "FCTraceExpand: Leaving.", FCDoControl->optVerbose];
 
-		FCPrint[3, "FCTraceExpand: Leaving with ", res,  FCDoControl->fctreVerbose];
+		FCPrint[3, "FCTraceExpand: Leaving with ", res,  FCDoControl->optVerbose];
 
 		res
 	];
