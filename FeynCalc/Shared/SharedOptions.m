@@ -285,6 +285,17 @@ PaVeAutoOrder::usage =
 functions. When set to True,  the arguments of the PaVe functions will be
 automatically ordered by using known symmetries between those arguments.";
 
+Rename::usage =
+"Rename is an option for FeynAmpDenominatorSimplify and FCLoopPakOrder.
+
+In FeynAmpDenominatorSimplify it determines whether multi-loop integrals
+should be checked for symmetries under renamings of the loop momenta. The
+default value is True.
+
+In FCLoopPakOrder, setting it to True makes the function return the original
+polynomial with the Feynman parameter variables renamed according to the
+canonical ordering. The default value is False.";
+
 PaVeOrderList::usage=
 "PaVeOrderList is an option for PaVeOrder and PaVeReduce, specifying in which
 order the arguments of D0 are to be permuted.";

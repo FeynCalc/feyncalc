@@ -34,10 +34,6 @@ Contract::fail =
 "Error! Contract has encountered a fatal problem and must abort the computation. \
 The problem reads: `1`";
 
-Rename::usage =
-"Rename is an option for Contract. If set to True, dummy indices in Eps are
-renamed, using $MU[i].";
-
 (* ------------------------------------------------------------------------ *)
 
 
