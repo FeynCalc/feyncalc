@@ -12,7 +12,7 @@
 
 
 (* ::Text:: *)
-(*`SetMandelstam[x, {p1, p2, p3, p4, p5}, {m1, m2, m3, m4, m5}]` defines $x[i, j] = (p_i+p_j)^2$ and sets the $p_i$ on-shell. The $p_i$ satisfy: $p_1 + p_2 + p_3 + p_4 + p_5 = 0$.*)
+(*`SetMandelstam[x, {p1, p2, p3, p4, p5}, {m1, m2, m3, m4, m5}]` defines $x[i, i+1] = (p_i+p_{i+1})^2$ for $i=1, \ldots, 4$ as well as $x[1, 5] = (p_1+p_5)^2$ and sets the $p_i$ on-shell. All other scalar products are expressed in terms of these variables. The same applies to any number $n$ of momenta, with $x[1, n] = (p_1+p_n)^2$ closing the chain. The $p_i$ satisfy: $p_1 + p_2 + p_3 + p_4 + p_5 = 0$.*)
 
 
 (* ::Subsection:: *)
@@ -43,7 +43,7 @@ SP[p1,p4]
 
 
 (* ::Text:: *)
-(*`SetMandelstam` simultaneously sets scalar products in $4$ and $D dimensions. This is controlled by the option `Dimension`.*)
+(*`SetMandelstam` simultaneously sets scalar products in $4$ and $D$ dimensions. This is controlled by the option `Dimension`.*)
 
 
 SPD[p1,p2]
@@ -52,7 +52,7 @@ SPD[p1,p3]
 
 
 (* ::Text:: *)
-(*It is also possible to have more than just 4 momenta. For example, for $p1+p2=p3+p4+p5$ we can obtain `x[i, j]` given by $(p_i+p_j)^2$*)
+(*It is also possible to have more than just 4 momenta. For example, for $p1+p2=p3+p4+p5$ we can express all scalar products in terms of `x[i, i+1]` given by $(p_i+p_{i+1})^2$ and `x[1, 5]` given by $(p_1+p_5)^2$*)
 
 
 FCClearScalarProducts[];

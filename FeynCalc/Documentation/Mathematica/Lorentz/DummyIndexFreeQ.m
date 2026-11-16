@@ -8,7 +8,7 @@
 
 
 (* ::Text:: *)
-(*`DummyIndexFreeQ[exp, {head1, head2, ...}]` returns `True` if the expression contains dummy indices with heads `head1`, `head2`, ... and `False` otherwise.*)
+(*`DummyIndexFreeQ[exp, {head1, head2, ...}]` returns `True` if the expression does not contain dummy indices with heads `head1`, `head2`, ... and `False` otherwise.*)
 
 
 (* ::Text:: *)

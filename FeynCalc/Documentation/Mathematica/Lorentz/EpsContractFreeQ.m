@@ -8,7 +8,7 @@
 
 
 (* ::Text:: *)
-(*`EpsContractFreeQ[exp]` returns `True` if the expression contains epsilon tensors that can be contracted with each other. The function is optimized for large expressions, i.e. it is not so good as a criterion in e.g. `Select`.*)
+(*`EpsContractFreeQ[exp]` returns `True` if the expression does not contain epsilon tensors that can be contracted with each other and `False` otherwise. The function is optimized for large expressions, i.e. it is not so good as a criterion in e.g. `Select`.*)
 
 
 (* ::Subsection:: *)

@@ -15,10 +15,6 @@
 (*For contractions of Dirac matrices with each other use `DiracSimplify`.*)
 
 
-(* ::Text:: *)
-(*`Contract[exp1, exp2]` contracts `(exp1*exp2)`, where `exp1` and `exp2` may be larger products of sums of metric tensors and 4-vectors. This can be also useful when evaluating polarization sums, where `exp2` should be the product (or expanded sum) of the polarization sums for the vector bosons.*)
-
-
 (* ::Subsection:: *)
 (*See also*)
 
