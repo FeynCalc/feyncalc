@@ -151,7 +151,26 @@ ExpandAll[(CVD[p, ci2] - CVD[q1, ci2]) (CVD[p, ciMinus2] -
 GFAD[{{-EN[\"n1\"] + TC[p - q1], 1}, 1}]*
 QMCHN[0.1*FMBra[n1]*FMKet[n1]*
 	r[CartesianIndex[hold[ciMinus2], -1 + D]], QGIQiMinus2,
-	QGIQiMinus1]*TC[q1])"}
+	QGIQiMinus1]*TC[q1])"},
+{"fcstContractContractionsIn4dims-ID38","DataType[mu, FreeIndex] = True; \n tmp = Contract[MT[mu, nu] FV[p, mu] FV[q, nu]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"Pair[LorentzIndex[mu], LorentzIndex[nu]]*Pair[LorentzIndex[mu], Momentum[p]]*Pair[LorentzIndex[nu], Momentum[q]]"},
+{"fcstContractContractionsIn4dims-ID39","DataType[mu, FreeIndex] = True; \n tmp = Contract[MT[mu, nu] FV[p, mu] FV[q, nu] + FV[k, a] FV[l, a]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"Pair[LorentzIndex[mu], LorentzIndex[nu]]*Pair[LorentzIndex[mu], Momentum[p]]*Pair[LorentzIndex[nu], Momentum[q]] + Pair[Momentum[k], Momentum[l]]"},
+{"fcstContractContractionsIn4dims-ID40","DataType[mu, FreeIndex] = True; \n tmp = Contract[FV[q, nu] MT[mu, nu] FV[p, mu]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"Pair[LorentzIndex[mu], LorentzIndex[nu]]*Pair[LorentzIndex[mu], Momentum[p]]*Pair[LorentzIndex[nu], Momentum[q]]"},
+{"fcstContractContractionsIn4dims-ID41","DataType[mu, FreeIndex] = True; \n tmp = Contract[MT[mu, nu] FV[p, mu] FV[q, nu], Factoring -> True]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"Pair[LorentzIndex[mu], LorentzIndex[nu]]*Pair[LorentzIndex[mu], Momentum[p]]*Pair[LorentzIndex[nu], Momentum[q]]"},
+{"fcstContractContractionsIn4dims-ID42","DataType[mu, FreeIndex] = True; \n tmp = Contract[MT[mu, nu] FV[p, mu] DiracGamma[LorentzIndex[nu]]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"DiracGamma[LorentzIndex[nu]]*Pair[LorentzIndex[mu], LorentzIndex[nu]]*Pair[LorentzIndex[mu], Momentum[p]]"},
+{"fcstContractContractionsIn4dims-ID43","DataType[mu, FreeIndex] = True; \n tmp = Contract[LC[mu, nu, rho, sigma] FV[p, nu] FV[q, rho] FV[r, sigma]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"Eps[LorentzIndex[mu], LorentzIndex[nu], LorentzIndex[rho], LorentzIndex[sigma]]*Pair[LorentzIndex[nu], Momentum[p]]*Pair[LorentzIndex[rho], Momentum[q]]*Pair[LorentzIndex[sigma], Momentum[r]]"},
+{"fcstContractContractionsIn4dims-ID44","Contract[FV[p + q, mu] FV[r, mu]]",
+	"Pair[Momentum[p], Momentum[r]] + Pair[Momentum[q], Momentum[r]]"},
+{"fcstContractContractionsIn4dims-ID45","Contract[FV[p + q, a] FV[r, a] FV[k, b] FV[s, b], Expanding -> False]",
+	"Pair[Momentum[k], Momentum[s]]*(Pair[Momentum[p], Momentum[r]] + Pair[Momentum[q], Momentum[r]])"},
+{"fcstContractContractionsIn4dims-ID46","Contract[LC[a, b, c, d] LC[a, e, f, g] FV[p, b] FV[q, c] FV[r, d] FV[s, e] FV[t, f] FV[u, g], EpsContract -> False]",
+	"Eps[LorentzIndex[a], Momentum[p], Momentum[q], Momentum[r]]*Eps[LorentzIndex[a], Momentum[s], Momentum[t], Momentum[u]]"},
+{"fcstContractContractionsIn4dims-ID47","Contract[MT[mu, nu] MT[nu, rho] MT[rho, mu]]","4"}
 };
 
 Tests`Lorentz`fcstContractDDims = {
@@ -300,7 +319,17 @@ mu] (MTD[r, a] MTD[s, b] +
 {"fcstContractDDims-ID20","Contract[(MTD[r, a] MTD[s, b] + MTD[r, b] MTD[s, a]) MTD[mu,
 nu] (MTD[r, a] MTD[s, b] +
 	MTD[r, b] MTD[s, a] FVD[l, la] FVD[l, la]), FCE -> True]",
-	"D*(1 + D)*MTD[mu, nu]*(1 + SPD[l, l])"}
+	"D*(1 + D)*MTD[mu, nu]*(1 + SPD[l, l])"},
+{"fcstContractDDims-ID21","DataType[mu, FreeIndex] = True; \n tmp = Contract[MTD[mu, nu] FVD[p, mu] FVD[q, nu]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"Pair[LorentzIndex[mu, D], LorentzIndex[nu, D]]*Pair[LorentzIndex[mu, D], Momentum[p, D]]*Pair[LorentzIndex[nu, D], Momentum[q, D]]"},
+{"fcstContractDDims-ID22","DataType[mu, FreeIndex] = True; \n tmp = Contract[FVD[p, mu] GAD[mu]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"DiracGamma[LorentzIndex[mu, D], D]*Pair[LorentzIndex[mu, D], Momentum[p, D]]"},
+{"fcstContractDDims-ID23","Contract[SPD[p + q, r] MTD[mu, nu] FVD[k, mu] FVD[s, nu]]",
+	"Pair[Momentum[k, D], Momentum[s, D]]*(Pair[Momentum[p, D], Momentum[r, D]] + Pair[Momentum[q, D], Momentum[r, D]])"},
+{"fcstContractDDims-ID24","Contract[FVD[p + q, mu] FVD[r, mu] FVD[k, nu] FVD[s, nu], Expanding -> False]",
+	"Pair[Momentum[k, D], Momentum[s, D]]*(Pair[Momentum[p, D], Momentum[r, D]] + Pair[Momentum[q, D], Momentum[r, D]])"},
+{"fcstContractDDims-ID25","Contract[FV[p + q, mu] FV[r, mu], MomentumCombine -> False]",
+	"Pair[Momentum[p], Momentum[r]] + Pair[Momentum[q], Momentum[r]]"}
 };
 
 
@@ -372,7 +401,13 @@ FCE -> True]","2*(1 - D)*SPE[q, q]"},
 	D MTD[loor1, lora] MTD[lor1, lor2] MTE[loor2, lorb]) (FVD[q,
 	loor1] FVD[q, lor2] MTD[loor2, lor1] MTD[lora, lorb] +
 	FVD[q, loor1] FVD[q, lor1] MTD[loor2, lor2] MTD[lora, lorb])],
-FCE -> True]","2*(1 - D)*SPE[q, q]"}
+FCE -> True]","2*(1 - D)*SPE[q, q]"},
+{"fcstContractBMHV-ID58","DataType[mu, FreeIndex] = True; \n tmp = Contract[MTE[mu, nu] FVE[p, mu] FVE[q, nu]]; \n DataType[mu, FreeIndex] = False; \n tmp",
+	"Pair[LorentzIndex[mu, -4 + D], LorentzIndex[nu, -4 + D]]*Pair[LorentzIndex[mu, -4 + D], Momentum[p, -4 + D]]*Pair[LorentzIndex[nu, -4 + D], Momentum[q, -4 + D]]"},
+{"fcstContractBMHV-ID59","Contract[MTD[mu, nu] MTE[nu, rho] MTE[rho, mu]]","-4 + D"},
+{"fcstContractBMHV-ID60","Contract[FVE[p, mu] FVE[q, nu] MTE[mu, nu] + FVD[p, mu] FVD[q, nu] MTD[mu, nu]]",
+	"Pair[Momentum[p, -4 + D], Momentum[q, -4 + D]] + Pair[Momentum[p, D], Momentum[q, D]]"},
+{"fcstContractBMHV-ID61","Contract[MTE[mu, nu] MTD[nu, rho] MT[rho, mu]]","0"}
 };
 
 Tests`Lorentz`fcstContractCartesian = {
@@ -385,7 +420,15 @@ Contract[LC[0][p1, p2, p3] LC[0][q1, q2, q3]]] - Contract[EpsEvaluate[LC[0][p1, 
 {"fcstContractCartesian-ID5","Contract[(CVD[q, loor1] CVD[q, lor2] KDD[loor2, lor1] KDD[lora,
 	lorb] + CVD[q, loor1] CVD[q, lor1] KDD[loor2, lor2] KDD[lora,
 	lorb]) (KDD[loor2, lora] KDD[lor1, lor2] KDE[loor1, lorb] -
-	D KDD[loor1, lora] KDD[lor1, lor2] KDE[loor2, lorb]), FCE -> True]","2*(1 - D)*CSPE[q, q]"}
+	D KDD[loor1, lora] KDD[lor1, lor2] KDE[loor2, lorb]), FCE -> True]","2*(1 - D)*CSPE[q, q]"},
+{"fcstContractCartesian-ID6","Contract[CVD[p, i] CVD[q, i] CVD[r, j] CVD[s, j]]",
+	"CartesianPair[CartesianMomentum[p, -1 + D], CartesianMomentum[q, -1 + D]]*CartesianPair[CartesianMomentum[r, -1 + D], CartesianMomentum[s, -1 + D]]"},
+{"fcstContractCartesian-ID7","Contract[(CVD[p, i] + CVD[q, i]) (CVD[r, i] + CVD[s, i]), Expanding -> False]",
+	"CartesianPair[CartesianMomentum[p, -1 + D], CartesianMomentum[r, -1 + D]] + CartesianPair[CartesianMomentum[p, -1 + D], CartesianMomentum[s, -1 + D]] + CartesianPair[CartesianMomentum[q, -1 + D], CartesianMomentum[r, -1 + D]] + CartesianPair[CartesianMomentum[q, -1 + D], CartesianMomentum[s, -1 + D]]"},
+{"fcstContractCartesian-ID8","Contract[CVD[p + q, i] CVD[r, i]]",
+	"CartesianPair[CartesianMomentum[p, -1 + D], CartesianMomentum[r, -1 + D]] + CartesianPair[CartesianMomentum[q, -1 + D], CartesianMomentum[r, -1 + D]]"},
+{"fcstContractCartesian-ID9","Contract[KD[i, j] KD[i, j] KD[k, l] KD[k, l]]","9"},
+{"fcstContractCartesian-ID10","Contract[CLC[i, j, k] CLC[i, j, l] KD[k, l]]","6"}
 }
 
 

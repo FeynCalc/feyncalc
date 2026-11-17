@@ -163,12 +163,11 @@ Contract[expr_/; Head[expr]=!=List, opts:OptionsPattern[]] :=
 
 		time=AbsoluteTime[];
 		FCPrint[1,"Contract: Separating terms that contain Lorentz indices with a FreeIndex DataType", FCDoControl->optVerbose];
-		freeIndList = Cases[res, _LorentzIndex, Infinity] // DeleteDuplicates // Sort //
+		freeIndList = Cases[tmp, _LorentzIndex, Infinity] // DeleteDuplicates // Sort //
 			Cases[#, LorentzIndex[i_, ___] /; DataType[i, FreeIndex] :> {i, freeHead[i]}, Infinity] & // DeleteDuplicates // Sort;
 		If[	freeIndList=!={},
-			FCPrint[3, "Contract: List of indices that should not be summed over", freeIndList, FCDoControl->optVerbose];
-			tmp/. Map[(Rule @@ #) &, freeIndList];
-			{tmp,rest2} = FCSplit[tmp, {freeHead},Expanding->False];
+			FCPrint[3, "Contract: List of indices that should not be summed over: ", freeIndList, FCDoControl->optVerbose];
+			{tmp,rest2} = FCSplit[tmp, freeIndList[[All,1]], Expanding->False];
 		];
 		FCPrint[1,"Contract: Splitting done, timing: ", N[AbsoluteTime[] - time, 4] , FCDoControl->optVerbose];
 
@@ -236,12 +235,12 @@ Contract[expr_/; Head[expr]=!=List, opts:OptionsPattern[]] :=
 
 		If[ OptionValue[MomentumCombine] && LeafCount[tmp] < 1000,
 			time=AbsoluteTime[];
-			FCPrint[1,"Contract: Applying MometumCombine.", FCDoControl->optVerbose];
+			FCPrint[1,"Contract: Applying MomentumCombine.", FCDoControl->optVerbose];
 			tmp =  MomentumCombine[tmp, FCI->True];
-			FCPrint[1,"Contract: MometumCombine done, timing: ", N[AbsoluteTime[] - time, 4] , FCDoControl->optVerbose];
+			FCPrint[1,"Contract: MomentumCombine done, timing: ", N[AbsoluteTime[] - time, 4] , FCDoControl->optVerbose];
 		];
 
-		FCPrint[3, "Contract: After MometumCombine: ", tmp, FCDoControl->optVerbose];
+		FCPrint[3, "Contract: After MomentumCombine: ", tmp, FCDoControl->optVerbose];
 
 		time=AbsoluteTime[];
 
@@ -298,7 +297,7 @@ Contract[expr_/; Head[expr]=!=List, opts:OptionsPattern[]] :=
 			time=AbsoluteTime[];
 			FCPrint[1,"Contract: Expanding w.r.t Lorentz and Cartesian indices.", FCDoControl->optVerbose];
 			If[!FreeQ[tmpFin, LorentzIndex],
-				tmpFin = Expand[tmpFin, CartesianIndex]
+				tmpFin = Expand[tmpFin, LorentzIndex]
 			];
 			If[!FreeQ[tmpFin, CartesianIndex],
 				tmpFin = Expand[tmpFin, CartesianIndex]
@@ -495,7 +494,7 @@ cartesianContract[x : Except[_Plus], opts:OptionsPattern[]] :=
 	is in the second slot of B1. Proceeding this way with the other Bs
 	we can do the contractions much faster as compared to expanding everything.
 	Obviously, this trick can work only for specific expressions. If Bs are
-	not Pairs but e.g. Eps tensors or Dirac matirces, the trick won't work.
+	not Pairs but e.g. Eps tensors or Dirac matrices, the trick won't work.
 *)
 
 (*prepareProductContractions -> prepareProductContractions *)
@@ -560,13 +559,13 @@ prepareProductContractions[expr_Times, optVerbose_] :=
 				time=AbsoluteTime[];
 				FCPrint[1,"Contract: prepareProductContractions: Removing isolations.", FCDoControl->optVerbose];
 				relevantPart = FRH[relevantPart, IsolateNames->prefactorIso];
-				FCPrint[1,"Contract: prepareProductContractions: Done remvoing isolations, timing: ", N[AbsoluteTime[] - time, 4] , FCDoControl->optVerbose];
+				FCPrint[1,"Contract: prepareProductContractions: Done removing isolations, timing: ", N[AbsoluteTime[] - time, 4] , FCDoControl->optVerbose];
 
 
 				If[	optExpandScalarProduct,
 					time=AbsoluteTime[];
 					FCPrint[1,"Contract: prepareProductContractions: Applying ExpandScalarProduct.", FCDoControl->optVerbose];
-					res = ExpandScalarProduct[relevantPart,FCI->True];
+					relevantPart = ExpandScalarProduct[relevantPart,FCI->True];
 					FCPrint[1,"Contract: prepareProductContractions: ExpandScalarProduct done, timing: ", N[AbsoluteTime[] - time, 4] , FCDoControl->optVerbose];
 				];
 				,
@@ -613,7 +612,7 @@ reduceSumsToProducts[a_,b_, optVerbose_]:=
 		];
 
 		If[ TrueQ[MatchQ[SelectNotFree[b, Pair,CartesianPair], HoldPattern[Times][__CartesianPair, __Pair] |
-			HoldPattern[Times][__Pair, __CartesianPair] | HoldPattern[Times][__Pair] | HoldPattern[Times][__CartesianPairPair]]] || (Head[b]===Pair) || (Head[b]===CartesianPair),
+			HoldPattern[Times][__Pair, __CartesianPair] | HoldPattern[Times][__Pair] | HoldPattern[Times][__CartesianPair]]] || (Head[b]===Pair) || (Head[b]===CartesianPair),
 
 			(*The simpler piece is just a product of Pairs times some irrelevant term *)
 			FCPrint[3, "Contract: reduceSumsToProducts: b factorizes, calling contractWithProductOfPairs.", FCDoControl->optVerbose];
@@ -622,7 +621,7 @@ reduceSumsToProducts[a_,b_, optVerbose_]:=
 
 			(*
 				b is a product, but not w.r.t Pairs, e.g. "x * (FV[p1, mu] + FV[p2, mu])(FV[p1, nu] + FV[p3, nu])"
-				We need to collect this w.r.t LorentIndices, since this is what reduceSumsToProducts expects.
+				We need to collect this w.r.t LorentzIndices, since this is what reduceSumsToProducts expects.
 			*)
 			FCPrint[3, "Contract: reduceSumsToProducts: b doesn't factorize, calling Collect2.", FCDoControl->optVerbose];
 			bnew = Collect2[b, {LorentzIndex,CartesianIndex}];

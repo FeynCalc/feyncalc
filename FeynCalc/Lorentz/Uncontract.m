@@ -181,7 +181,7 @@ Uncontract[ex_, q:Except[_?OptionQ], OptionsPattern[]] :=
 
 
 					Pair[li, li2] Pair[LightConePerpendicularComponent[Momentum[g, dimSelectLorentz[d]],n,nb],li]*
-					Pair[li2, Momentum[LightConePerpendicularComponent[p,n,nb],dimSelectLorentz[d]]]
+					Pair[li2, LightConePerpendicularComponent[Momentum[p,dimSelectLorentz[d]],n,nb]]
 					)
 
 				}];
@@ -383,7 +383,7 @@ Uncontract[ex_, q:Except[_?OptionQ], OptionsPattern[]] :=
 			FCPrint[3, "Uncontract: After applying the replacement rule for DiracGamma: ", exp , FCDoControl->ucVerbose]
 		];
 
-		(* Select suitable PaulSigmas *)
+		(* Select suitable PauliSigmas *)
 		If[	!FreeQ[exp,PauliSigma] && OptionValue[PauliSigma],
 			FCPrint[1, "Uncontract: Uncontracting PauliSigma objects.", FCDoControl->ucVerbose];
 			exp = powerExpand[exp, q, PauliSigma, dotTimes] /. qRule;
@@ -399,6 +399,7 @@ Uncontract[ex_, q:Except[_?OptionQ], OptionsPattern[]] :=
 				allObjects = Join[allObjects, Cases[tmp, PauliChain[_,_,_], Infinity]//DeleteDuplicates//Sort];
 			];
 
+			selectedObjects = SelectNotFree[allObjects, q];
 			If[ !OptionValue[Polarization],
 				selectedObjects = SelectFree[selectedObjects, Polarization];
 			];
