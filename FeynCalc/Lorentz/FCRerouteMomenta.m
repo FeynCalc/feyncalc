@@ -102,7 +102,7 @@ FCRerouteMomenta[expr_, in_List/; in=!={}, out_List /; (out =!= {} && ! OptionQ[
 		ex = FCE[ex];
 
 		If[! MatchQ[{in, out}, {{__Symbol}, {__Symbol}}],
-			Print["error. incorrect input"];
+			Message[FCRerouteMomenta::failmsg,"Incorrect input."];
 			Abort[]
 		];
 
@@ -208,7 +208,7 @@ FCRerouteMomenta[expr_, in_List/; in=!={}, out_List /; (out =!= {} && ! OptionQ[
 		];
 
 		objectsEval = FixedPoint[ReplaceAll[OptionValue[Expand]/@(#),rule]&, objectsEval,OptionValue[MaxIterations]];
-		FCPrint[3,"FCRerouteMomenta: List of suitable objects after applying the replacements: " ,objects, FCDoControl->fcrmVerbose];
+		FCPrint[3,"FCRerouteMomenta: List of suitable objects after applying the replacements: " ,objectsEval, FCDoControl->fcrmVerbose];
 
 		(* 	If we want to eliminate particular momenta, we may also make use of replacement rules
 			that do not change the total number of the momenta. Such rules are available only if the
@@ -230,7 +230,7 @@ FCRerouteMomenta[expr_, in_List/; in=!={}, out_List /; (out =!= {} && ! OptionQ[
 		];
 
 		FCPrint[1,"FCRerouteMomenta: Leaving.", FCDoControl->fcrmVerbose];
-		FCPrint[3,"FCRerouteMomenta: Leaving with ", expr, FCDoControl->fcrmVerbose];
+		FCPrint[3,"FCRerouteMomenta: Leaving with ", res, FCDoControl->fcrmVerbose];
 
 		res
 

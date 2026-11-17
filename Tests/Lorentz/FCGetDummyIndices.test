@@ -53,5 +53,84 @@ CartesianMomentum[p1]]+CartesianPair[CartesianIndex[i],\
 CartesianMomentum[p2]]+CartesianPair[CartesianIndex[i],\
 CartesianMomentum[p3]] \
 CartesianPair[CartesianIndex[j],CartesianIndex[j]],{CartesianIndex}]",
-	"{j}"}
+	"{j}"},
+{"fcstFCGetDummyIndices-ID13",
+"Options[FCGetDummyIndices]",
+	"{DiracChainExpand -> True, DotSimplify -> True, Expanding -> True, \
+FCTraceExpand -> True, FCVerbose -> False, First -> False, Inverse -> False, \
+PauliChainExpand -> True}"},
+{"fcstFCGetDummyIndices-ID14",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},First->True]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID15",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+DotSimplify->False]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID16",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+Expanding->False]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID17",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+FCTraceExpand->False]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID18",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+DiracChainExpand->False]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID19",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+PauliChainExpand->False]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID20",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+Inverse->False]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID21",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+FCVerbose->0]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID22",
+"FCGetDummyIndices[DiracGamma[LorentzIndex[i],D].\
+DiracGamma[LorentzIndex[i],D],{LorentzIndex}]",
+	"{i}"},
+{"fcstFCGetDummyIndices-ID23",
+"FCGetDummyIndices[DiracGamma[LorentzIndex[i],D].DiracGamma[LorentzIndex[i],D],\
+{LorentzIndex},DotSimplify->False]",
+	"{i}"},
+{"fcstFCGetDummyIndices-ID24",
+"FCGetDummyIndices[PauliSigma[CartesianIndex[i]].\
+PauliSigma[CartesianIndex[i]],{CartesianIndex}]",
+	"{i}"},
+{"fcstFCGetDummyIndices-ID25",
+"FCGetDummyIndices[PauliSigma[CartesianIndex[i]].PauliSigma[CartesianIndex[i]],\
+{CartesianIndex},PauliChainExpand->False]",
+	"{i}"},
+{"fcstFCGetDummyIndices-ID26",
+"FCGetDummyIndices[FV[p1,i]FV[p2,i],{LorentzIndex}]",
+	"{}"},
+{"fcstFCGetDummyIndices-ID27",
+"FCGetDummyIndices[MT[i,j]MT[i,k]FV[q,k],{LorentzIndex}]",
+	"{}"},
+{"fcstFCGetDummyIndices-ID28",
+"FCGetDummyIndices[CartesianPair[CartesianIndex[i],CartesianMomentum[p]]^2 \
+CartesianPair[CartesianIndex[j],CartesianMomentum[q]]^2,{CartesianIndex}]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID29",
+"FCGetDummyIndices[FV[p1,i]FV[p2,i]+CartesianPair[CartesianIndex[a],\
+CartesianMomentum[q]]^2,{LorentzIndex,CartesianIndex}]",
+	"{a}"},
+{"fcstFCGetDummyIndices-ID30",
+"FCGetDummyIndices[DiracTrace[GSD[p].GSD[q]],{LorentzIndex}]",
+	"{}"},
+{"fcstFCGetDummyIndices-ID31",
+"FCGetDummyIndices[FCI[FV[p1,i]FV[p2,i]MT[j,j]],{LorentzIndex},\
+Expanding->False,DotSimplify->False]",
+	"{i, j}"},
+{"fcstFCGetDummyIndices-ID32",
+"Length[Options[FCGetDummyIndices]]",
+	"8"},
+{"fcstFCGetDummyIndices-ID33",
+"MatchQ[Options[FCGetDummyIndices], {___, Inverse -> False, ___}]",
+	"True"}
 });

@@ -31,8 +31,10 @@ Options[FourLaplacian] = {
 };
 
 FourLaplacian[x_, i_, j_, opt:OptionsPattern[]] :=
-	FourLaplacian[x, Momentum[i, OptionValue[Dimension]], Momentum[j, OptionValue[Dimension]], opt] /;
-	(Head[i] =!= Momentum) && (Head[j] =!= Momentum);
+	FourLaplacian[x,
+		If[Head[i] === Momentum, i, Momentum[i, OptionValue[Dimension]]],
+		If[Head[j] === Momentum, j, Momentum[j, OptionValue[Dimension]]], opt] /;
+	(Head[i] =!= Momentum) || (Head[j] =!= Momentum);
 
 
 FourLaplacian[x_, i_Momentum, j_Momentum, OptionsPattern[]] :=

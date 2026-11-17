@@ -95,7 +95,7 @@ MomentumExpand[expr_/;!MemberQ[{Momentum,CartesianMomentum,TemporalMomentum,List
 		If[	!FreeQ[aux, LightConePerpendicularComponent],
 			aux = momExpand[aux,LightConePerpendicularComponent,All];
 			If[	!FreeQ2[aux,{expandVec,linearizeVec,noexpand}],
-				Message[MomentumExpand::failmsg, "Something went wrong during the expansion of 4-momenta."];
+				Message[MomentumExpand::failmsg, "Something went wrong during the expansion of light-cone perpendicular components."];
 				Abort[]
 			]
 		];

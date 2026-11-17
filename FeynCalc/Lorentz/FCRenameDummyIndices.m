@@ -92,7 +92,7 @@ FCRenameDummyIndices[expr_, OptionsPattern[]] :=
 			FCPrint[1, "FCRenameDummyIndices: Applying DotSimplify.", FCDoControl->rdiVerbose];
 			exprFCI = DotSimplify[exprFCI, FCI->True, Expanding->optExpanding];
 			FCPrint[1, "FCRenameDummyIndices: DotSimplify done, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->rdiVerbose];
-			FCPrint[3, "FCRenameDummyIndices: After FCColorIsolate: ", exprFCI, FCDoControl->rdiVerbose];
+			FCPrint[3, "FCRenameDummyIndices: After DotSimplify: ", exprFCI, FCDoControl->rdiVerbose];
 
 		];
 

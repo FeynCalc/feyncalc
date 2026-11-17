@@ -50,12 +50,12 @@ compareValues[head_,vtype_,spsVerbose_]:=
 		parallelKernels = With[{xxx=head,yyy=vtype},ParallelEvaluate[yyy[xxx], DistributedContexts -> None]];
 		Table[
 		If[	Length[currentKernel]=!=Length[parallelKernels[[i]]],
-			FCPrint[1,"FCScalarProductsSynchronizedQ: Length missmatch between downvalues for "<>ToString[head]<>" on the master kernel and the subkernel ", i, ": ",
+			FCPrint[1,"FCScalarProductsSynchronizedQ: Length mismatch between downvalues for "<>ToString[head]<>" on the master kernel and the subkernel ", i, ": ",
 				Length[currentKernel]," vs ",Length[parallelKernels[[i]]], FCDoControl->spsVerbose];
 			Throw[False]
 		];
 		If[	currentKernel=!=parallelKernels[[i]],
-			FCPrint[1,"FCScalarProductsSynchronizedQ: Value missmatch between downvalues for "<>ToString[head]<>" on the master kernel and a subkernel.", FCDoControl->spsVerbose];
+			FCPrint[1,"FCScalarProductsSynchronizedQ: Value mismatch between downvalues for "<>ToString[head]<>" on the master kernel and a subkernel.", FCDoControl->spsVerbose];
 			Throw[False]
 		];,{i,1,$KernelCount}];
 		True
@@ -71,7 +71,7 @@ FCScalarProductsSynchronizedQ[OptionsPattern[]] :=
 				];
 		];
 
-		FCPrint[1,"FCScalarProductsSynchronizedQ: Comparing downvalues for Pair." FCDoControl->spsVerbose];
+		FCPrint[1,"FCScalarProductsSynchronizedQ: Comparing downvalues for Pair.", FCDoControl->spsVerbose];
 
 		If[	$ParallelizeFeynCalc,
 			res = Catch[

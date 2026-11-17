@@ -104,7 +104,7 @@ FCSchoutenBruteForce[expr_, epsvars_List, vars_List/;(!OptionQ[vars] || vars==={
 				resSchouten=resSchouten2
 			];
 			resSchouten = Expand2[resSchouten];
-			lengthResSchouten = Length[resSchouten];
+			lengthResSchouten = NTerms[resSchouten];
 
 			If[	lengthResSchouten<=lengthOriginal,
 				FCPrint[1, "FCSchoutenBruteForce. Extra gain from Schouten: ", lengthOriginal-lengthResSchouten, FCDoControl->fcsbVerbose];
@@ -220,19 +220,19 @@ FCSchoutenBruteForce[expr_, epsvars_List, vars_List/;(!OptionQ[vars] || vars==={
 				If [optRule,
 					FCPrint[0, "FCSchoutenBruteForce: The following rule was applied: ", finalRule, " ", FCDoControl->fcsbVerbose];
 				];
-				FCPrint[0, "FCSchoutenBruteForce: The numbers of terms in the expression decreased by: ", gain, FCDoControl->fcsbVerbose];
+				FCPrint[0, "FCSchoutenBruteForce: The number of terms in the expression decreased by: ", gain, FCDoControl->fcsbVerbose];
 				FCPrint[0, "FCSchoutenBruteForce: Current length of the expression: ", resLength, FCDoControl->fcsbVerbose],
 				gain===0 && (repRule =!= {{},{}}),
 				If [optRule,
 					FCPrint[0, "FCSchoutenBruteForce: The following rule was applied: ", finalRule, " ", FCDoControl->fcsbVerbose];
 				];
-				FCPrint[0, "FCSchoutenBruteForce: The numbers of terms remained unchanged.", FCDoControl->fcsbVerbose];
+				FCPrint[0, "FCSchoutenBruteForce: The number of terms remained unchanged.", FCDoControl->fcsbVerbose];
 				FCPrint[0, "FCSchoutenBruteForce: Current length of the expression: ", resLength, FCDoControl->fcsbVerbose],
 				gain<0 && (repRule =!= {{},{}}),
 				If [optRule,
 					FCPrint[0, "FCSchoutenBruteForce: The following rule was applied: ", finalRule, " ", FCDoControl->fcsbVerbose];
 				];
-				FCPrint[0, "FCSchoutenBruteForce: The number of terms increased by: ", gain, FCDoControl->fcsbVerbose];
+				FCPrint[0, "FCSchoutenBruteForce: The number of terms increased by: ", -gain, FCDoControl->fcsbVerbose];
 				FCPrint[0, "FCSchoutenBruteForce: Current length of the expression: ", resLength, FCDoControl->fcsbVerbose],
 				repRule === {{},{}},
 				FCPrint[0, "FCSchoutenBruteForce: No suitable replacement rules were found.", FCDoControl->fcsbVerbose]

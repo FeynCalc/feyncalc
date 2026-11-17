@@ -35,8 +35,7 @@ Begin["`FCGetDimensions`Private`"]
 Options[FCGetDimensions] = {
 	ChangeDimension 	-> False,
 	FCI 				-> False,
-	FreeQ				-> {},
-	"DiracGamma[5]" 		-> True
+	FreeQ				-> {}
 };
 
 FCGetDimensions[expr_, OptionsPattern[]]:=
@@ -45,6 +44,7 @@ FCGetDimensions[expr_, OptionsPattern[]]:=
 		optFreeQ = OptionValue[FreeQ];
 		If[	Head[optFreeQ]=!=List,
 			Message[FCGetDimensions::failmsg, "The value of the FreeQ option must be a list."];
+			Abort[]
 		];
 
 		If[	!OptionValue[FCI],

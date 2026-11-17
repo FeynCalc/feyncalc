@@ -25,16 +25,6 @@ Owing to the fact that in FeynCalc dummy Cartesian index are always understood
 to be upper indices, applying ThreeDivergence to an expression is equivalent
 to the action of $\\nabla^i = \\frac{\\partial}{\\partial p^i}$.";
 
-ThreeDivergence::notvec=
-"`1` is not a Lorentz vector. Evaluation aborted!";
-
-ThreeDivergence::extfail=
-"Failed to extract the name of the Lorentz vector from `1`. Evaluation aborted!";
-
-ThreeDivergence::toocompl=
-"The structure `1` w.r.t which you are trying to differentiate is too complicated \
-to ensure the correct result. Evaluation aborted!";
-
 ThreeDivergence::failmsg =
 "Error! ThreeDivergence has encountered a fatal problem and must abort the computation. \
 The problem reads: `1`";
@@ -42,7 +32,7 @@ The problem reads: `1`";
 ThreeDivergence::warn =
 "Warning! The input expression also depends on `1` in dimensions other than `2`. \
 The derivative of a vector in one dimension (D-1, 3 or D-4) w.r.t. the same vector in a \
-different dimension (D-1, 3 or D-4) is meaningnful only when using the t'Hooft-Veltman \
+different dimension (D-1, 3 or D-4) is meaningful only when using the t'Hooft-Veltman \
 scheme. For every other scheme please recheck your input expressions and ensure that \
 all matrices, spinors and tensors are purely D-1-dimensional or 3-dimensional. You might \
 want to use FCGetDimensions[exp] to find the offending terms. If you explicitly \
@@ -194,7 +184,7 @@ threeDerivative[x_, ve_]:=
 		FCPrint[3, "ThreeDivergence: threeDerivative: p and mu: ", {p,mu}, FCDoControl->fdVerbose];
 
 		If [p===ve || mu===ve || Head[mu]=!=CartesianIndex || FreeQ[p,CartesianMomentum],
-			Message[ThreeDivergence::failmsg, "Failed to extract the name of the Lorentz vector from " <>
+			Message[ThreeDivergence::failmsg, "Failed to extract the name of the Cartesian vector from " <>
 				ToString[ve,InputForm] <> ". Evaluation aborted!"];
 			Abort[]
 		];
@@ -212,7 +202,7 @@ threeDerivative[x_, ve_]:=
 			Message[ThreeDivergence::warnLorentz, ToString[p0,InputForm]];
 		];
 
-		(*	Differentation of FADs is very easy to mess up, so we need to be careful here.
+		(*	Differentiation of FADs is very easy to mess up, so we need to be careful here.
 			Essentially, we have d/dx  1/f(g(x)) = -1/[f(g(x))]^2 * f'(g(x))* g'(x), where f(x)=x, i.e.
 			the sole purpose of f(x) is that we can recover FADs after the differentiation, c.f.
 			D[1/f[g[x]], x] /. f -> Identity *)

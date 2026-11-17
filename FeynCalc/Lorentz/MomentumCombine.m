@@ -197,7 +197,7 @@ MomentumCombine[expr_, OptionsPattern[]] :=
 		];
 
 		FCPrint[1,"MomentumCombine: Leaving.", FCDoControl->mcVerbose];
-		FCPrint[3,"MomentumCombine: Leaving with ", expr, FCDoControl->mcVerbose];
+		FCPrint[3,"MomentumCombine: Leaving with ", res, FCDoControl->mcVerbose];
 		res
 	];
 
@@ -351,14 +351,14 @@ rulesSP[optQuadratic_, optExcept_, optExcludeScalarProducts_,optNumberQ_] := {
 	(n1_. Pair[LightConePerpendicularComponent[a_Momentum,n_,nb_], LightConePerpendicularComponent[Momentum[x_, dim_:4],n_,nb_]] +
 	n1_. Pair[LightConePerpendicularComponent[a_Momentum,n_,nb_], LightConePerpendicularComponent[Momentum[y_, dim_:4],n_,nb_]]):>
 		n1 Pair[LightConePerpendicularComponent[a,n,nb], LightConePerpendicularComponent[Momentum[Expand[x + y],dim],n,nb]]/;
-		FreeQ2[n,{Pair,CartesianPair,TemporalPair,FeynAmpDenominator,DOT}] &&
+		FreeQ2[n1,{Pair,CartesianPair,TemporalPair,FeynAmpDenominator,DOT}] &&
 		(FreeQ2[{x,y},optExcludeScalarProducts] || FreeQ2[a[[1]],optExcludeScalarProducts]) &&
 		!IntersectingQ[{a,x,y},optExcept],
 
 	(n1_. Pair[LightConePerpendicularComponent[a_Momentum,n_,nb_], LightConePerpendicularComponent[Momentum[x_, dim_:4],n_,nb_]] -
 	n1_. Pair[LightConePerpendicularComponent[a_Momentum,n_,nb_], LightConePerpendicularComponent[Momentum[y_, dim_:4],n_,nb_]]):>
 		n1 Pair[LightConePerpendicularComponent[a,n,nb], LightConePerpendicularComponent[Momentum[Expand[x - y],dim],n,nb]]/;
-		FreeQ2[n,{Pair,CartesianPair,TemporalPair,FeynAmpDenominator,DOT}] &&
+		FreeQ2[n1,{Pair,CartesianPair,TemporalPair,FeynAmpDenominator,DOT}] &&
 		(FreeQ2[{x,y},optExcludeScalarProducts] || FreeQ2[a[[1]],optExcludeScalarProducts]) &&
 		!IntersectingQ[{a,x,y},optExcept],
 

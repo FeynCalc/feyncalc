@@ -76,7 +76,31 @@ Momentum[n,D],Momentum[nb,D]],LightConePerpendicularComponent[\
 Momentum[p,D],Momentum[n,D],Momentum[nb,D]]]^2",
 "Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[n, \
 D], Momentum[nb, D]], LightConePerpendicularComponent[Momentum[p, D], \
-Momentum[n, D], Momentum[nb, D]]]"}
+Momentum[n, D], Momentum[nb, D]]]"},
+{"fcstPairContract-ID21",
+	"PairContract[LorentzIndex[mu], Momentum[p]] DiracGamma[LorentzIndex[mu]]",
+	"DiracGamma[Momentum[p]]"},
+{"fcstPairContract-ID22",
+	"PairContract[LorentzIndex[mu], Momentum[p]] f[LorentzIndex[mu]]",
+	"f[Momentum[p]]"},
+{"fcstPairContract-ID23",
+	"PairContract[LorentzIndex[mu, D], Momentum[p, D]] DiracGamma[LorentzIndex[mu, D], D]",
+	"DiracGamma[Momentum[p, D], D]"},
+{"fcstPairContract-ID24",
+	"PairContract[Momentum[p], LorentzIndex[mu]] DiracGamma[LorentzIndex[mu]]",
+	"DiracGamma[Momentum[p]]"},
+{"fcstPairContract-ID25",
+	"PairContract[LorentzIndex[mu], Momentum[p]] PairContract[LorentzIndex[mu], Momentum[q]]",
+	"Pair[Momentum[p], Momentum[q]]"},
+{"fcstPairContract-ID26",
+	"PairContract[Momentum[p + q], Momentum[r]]",
+	"Pair[Momentum[p + q], Momentum[r]]"},
+{"fcstPairContract-ID27",
+	"PairContract[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]]] DiracGamma[LorentzIndex[mu]]",
+	"DiracGamma[LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]]]"},
+{"fcstPairContract-ID28",
+	"PairContract[LorentzIndex[mu], Momentum[p]] DiracGamma[LorentzIndex[mu]] DiracGamma[LorentzIndex[nu]] FV[q, nu]",
+	"DiracGamma[LorentzIndex[nu]]*DiracGamma[Momentum[p]]*FV[q, nu]"}
 });
 
 Tests`Lorentz`fcstPairContract2 =
@@ -140,7 +164,22 @@ Momentum[n,D],Momentum[nb,D]],LightConePerpendicularComponent[\
 Momentum[p,D],Momentum[n,D],Momentum[nb,D]]]^2",
 "Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[n, \
 D], Momentum[nb, D]], LightConePerpendicularComponent[Momentum[p, D], \
-Momentum[n, D], Momentum[nb, D]]]"}
+Momentum[n, D], Momentum[nb, D]]]"},
+{"fcstPairContract2-ID20",
+	"PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], Momentum[p]] PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], Momentum[q]]",
+	"Pair[Momentum[p], Momentum[q]]"},
+{"fcstPairContract2-ID21",
+	"PairContract2[LightConePerpendicularComponent[LorentzIndex[mu, D], Momentum[n, D], Momentum[nb, D]], Momentum[p, D]] PairContract2[LightConePerpendicularComponent[LorentzIndex[mu, D], Momentum[n, D], Momentum[nb, D]], Momentum[q, D]]",
+	"Pair[Momentum[p, D], Momentum[q, D]]"},
+{"fcstPairContract2-ID22",
+	"PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], Momentum[p + q]] PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], Momentum[r]]",
+	"Pair[Momentum[p + q], Momentum[r]]"},
+{"fcstPairContract2-ID23",
+	"PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], Momentum[p]] PairContract2[LightConePerpendicularComponent[LorentzIndex[nu], Momentum[n], Momentum[nb]], Momentum[q]]",
+	"PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], Momentum[p]]*PairContract2[LightConePerpendicularComponent[LorentzIndex[nu], Momentum[n], Momentum[nb]], Momentum[q]]"},
+{"fcstPairContract2-ID24",
+	"PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], Momentum[p]] PairContract2[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], LightConePerpendicularComponent[LorentzIndex[nu], Momentum[n], Momentum[nb]]]",
+	"PairContract2[LightConePerpendicularComponent[LorentzIndex[nu], Momentum[n], Momentum[nb]], Momentum[p]]"}
 })
 
 Tests`Lorentz`fcstPairContract3 = {
@@ -167,7 +206,16 @@ Momentum[n,D],Momentum[nb,D]],LightConePerpendicularComponent[\
 Momentum[p,D],Momentum[n,D],Momentum[nb,D]]]^2",
 "Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[n, \
 D], Momentum[nb, D]], LightConePerpendicularComponent[Momentum[p, D], \
-Momentum[n, D], Momentum[nb, D]]]"}
+Momentum[n, D], Momentum[nb, D]]]"},
+{"fcstPairContract3-ID6",
+	"PairContract3[Momentum[p + q], Momentum[r]]",
+	"Pair[Momentum[p], Momentum[r]] + Pair[Momentum[q], Momentum[r]]"},
+{"fcstPairContract3-ID7",
+	"PairContract3[LightConePerpendicularComponent[LorentzIndex[mu], Momentum[n], Momentum[nb]], LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]]] f[LorentzIndex[mu]]",
+	"f[LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]]]"},
+{"fcstPairContract3-ID8",
+	"PairContract3[LightConePerpendicularComponent[LorentzIndex[mu, D], Momentum[n, D], Momentum[nb, D]], LightConePerpendicularComponent[Momentum[p, D], Momentum[n, D], Momentum[nb, D]]] DiracGamma[LorentzIndex[mu, D], D]",
+	"DiracGamma[LightConePerpendicularComponent[Momentum[p, D], Momentum[n, D], Momentum[nb, D]], D]"}
 }
 
 Tests`Lorentz`fcstCartesianPairContract =
@@ -365,5 +413,17 @@ CartesianPair/.PairContract\[Rule]Pair",
 {"fcstCartesianPairContract-ID53","CartesianPairContract[CartesianIndex[i], CartesianIndex[i,D-4]]","0"},
 {"fcstCartesianPairContract-ID55","CartesianPairContract[CartesianIndex[i,D-1], CartesianIndex[i,D-4]]","D-4"},
 {"fcstCartesianPairContract-ID56","CartesianPairContract[CartesianMomentum[p2, -1 + D],CartesianMomentum[p2, -1 + D]]",
-"CartesianPair[CartesianMomentum[p2, -1 + D],CartesianMomentum[p2, -1 + D]]"}
+"CartesianPair[CartesianMomentum[p2, -1 + D],CartesianMomentum[p2, -1 + D]]"},
+{"fcstCartesianPairContract-ID57",
+	"CartesianPair[CartesianIndex[i], CartesianMomentum[p]] CartesianPair[CartesianIndex[i], CartesianMomentum[q]] /. CartesianPair -> CartesianPairContract /. CartesianPairContract -> CartesianPair",
+	"CartesianPair[CartesianMomentum[p], CartesianMomentum[q]]"},
+{"fcstCartesianPairContract-ID58",
+	"CartesianPair[CartesianIndex[i, D - 4], CartesianIndex[j, D - 4]] CartesianPair[CartesianIndex[j, D - 4], CartesianMomentum[k, D - 4]] /. CartesianPair -> CartesianPairContract /. CartesianPairContract -> CartesianPair",
+	"CartesianPair[CartesianIndex[i, -4 + D], CartesianMomentum[k, -4 + D]]"},
+{"fcstCartesianPairContract-ID59",
+	"CartesianPair[CartesianIndex[i], CartesianIndex[i]]^2 /. CartesianPair -> CartesianPairContract",
+	"9"},
+{"fcstCartesianPairContract-ID60",
+	"CartesianPairContract[CartesianIndex[i, D - 4], CartesianIndex[j, D - 4]]",
+	"CartesianPairContract[CartesianIndex[i, -4 + D], CartesianIndex[j, -4 + D]]"}
 });

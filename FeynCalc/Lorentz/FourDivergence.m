@@ -20,15 +20,8 @@ FourDivergence::usage =
 $p^{\\mu }$. FourDivergence[exp, FV[p, mu], FV[p,nu], ...] gives the multiple
 derivative.";
 
-FourDivergence::notvec=
-"`1` is not a Lorentz vector. Evaluation aborted!";
-
 FourDivergence::extfail=
-"Failed to extract the name of the Lorentz vector from `1`. Evaluation aborted!"
-
-FourDivergence::toocompl=
-"The structure `1` w.r.t which you are trying to differentiate is too complicated \
-to ensure the correct result. Evaluation aborted!";
+"Failed to extract the name of the Lorentz vector from `1`. Evaluation aborted!";
 
 FourDivergence::failmsg =
 "Error! FourDivergence has encountered a fatal problem and must abort the computation. \
@@ -37,7 +30,7 @@ The problem reads: `1`";
 FourDivergence::warn =
 "Warning! The input expression also depends on `1` in dimensions other than `2`. \
 The derivative of a vector in one dimension (D, 4 or D-4) w.r.t. the same vector in a \
-different dimension (D, 4 or D-4) is meaningnful only when using the t'Hooft-Veltman \
+different dimension (D, 4 or D-4) is meaningful only when using the t'Hooft-Veltman \
 scheme. For every other scheme please recheck your input expressions and ensure that \
 all matrices, spinors and tensors are purely D-dimensional or 4-dimensional. You might \
 want to use FCGetDimensions[exp] to find the offending terms. If you explicitly \
@@ -47,7 +40,7 @@ FourDivergence::warnCartesian =
 "Warning! The input expression also depends on the 3-momentum `1`. The derivatives of \
 such quantities w.r.t the corresponding 4-vector are zero. Please check that \
 this is indeed intended. You can deactivate this message for the current session by \
-evaluating  Off[ThreeDivergence::warnCartesian].";
+evaluating  Off[FourDivergence::warnCartesian].";
 
 (* ------------------------------------------------------------------------ *)
 
@@ -208,7 +201,7 @@ fourDerivative[x_, ve_]:=
 			Message[FourDivergence::warnCartesian, ToString[p0,InputForm]];
 		];
 
-		(*	Differentation of FADs is very easy to mess up, so we need to be careful here.
+		(*	Differentiation of FADs is very easy to mess up, so we need to be careful here.
 			Essentially, we have d/dx  1/f(g(x)) = -1/[f(g(x))]^2 * f'(g(x))* g'(x), where f(x)=x, i.e.
 			the sole purpose of f(x) is that we can recover FADs after the differentiation, c.f.
 			D[1/f[g[x]], x] /. f -> Identity *)

@@ -17,15 +17,12 @@
 
 Schouten::usage =
 "Schouten[exp] attempts to automatically remove spurious terms in exp by
-applying the Schouten's identity.
+applying Schouten's identity.
 
-Schouten applies the identity for $4$-vectors on at most $42$ terms in a sum.
-If it should operate on a larger expression you can give a second argument,
-e.g. Schouten[expr, 4711] which will work on sums with less than $4711$ terms.
-
-Schouten is also an option of Contract and DiracTrace. It may be set to an
-integer indicating the maximum number of terms onto which the function
-Schouten will be applied.";
+Schouten applies the identity for $4$-vectors only on sums with fewer than
+$42$ terms. If it should operate on a larger expression you can give a second
+argument, e.g. Schouten[expr, 4711] which will work on sums with fewer than
+$4711$ terms.";
 
 (* ------------------------------------------------------------------------ *)
 
@@ -88,7 +85,7 @@ epsnterms[a_] :=
 
 schouten[x_, optarg_] :=
 	Block[{	i=0, nx, temp0, temp, lind, ltemp, ntemp,
-			schou, sor, all, result, numberofli, temp1, nxf = 1},
+			schou, sor, all, result, numberofli, temp1},
 
 		nx = EpsEvaluate[ExpandScalarProduct[x,FCI->True],FCI->True];
 		(* Split the sum into two parts *)
@@ -98,14 +95,14 @@ schouten[x_, optarg_] :=
 		all = FCSplit[nx,{Eps}];
 
 		If[ !(Head[all[[2]]]===Plus),
-			Return[result nxf]
+			Return[result]
 		];
 
 		temp0 = FCSplit[all[[2]], {Pair}];
 		temp = temp0[[2]];
 
 		If[ !((Head[temp]===Plus) && Length[temp] > 1 && (Length[temp] < optarg)),
-			Return[result nxf]
+			Return[result]
 		];
 
 		ltemp = Length[temp];
@@ -160,7 +157,7 @@ schouten[x_, optarg_] :=
 			];
 
 		result = all[[1]]  + temp0[[1]] + temp;
-		result nxf
+		result
 	];
 
 FCPrint[1,"Schouten.m loaded."];

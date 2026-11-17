@@ -123,5 +123,68 @@ SFAD[{{-p1-p2-p4+Q,0},{0,1},1}],{Q},{p1,p2,p3,p4},FCE->True]", "GFAD[{{-Q2 SPD[p
 	c SPD[p2, Q] SPD[p4, Q], 1}, 1}] SFAD[{{p1, 0}, {0, 1},
 1}] SFAD[{{p2, 0}, {0, 1}, 1}] SFAD[{{p1 + p2, 0}, {0, 1},
 1}] SFAD[{{p3, 0}, {0, 1}, 1}] SFAD[{{p4, 0}, {0, 1},
-1}] SFAD[{{p1 + p4, 0}, {0, 1}, 1}]"}
+1}] SFAD[{{p1 + p4, 0}, {0, 1}, 1}]"},
+{"fcstRerouteMomenta-ID22",
+"FCRerouteMomenta[FV[p1,mu]+FV[p2,mu]+FV[p3,mu],{k1,k2},{p1,p2,p3}]",
+"Pair[LorentzIndex[mu], Momentum[p1]] + Pair[LorentzIndex[mu], Momentum[p2]] \
++ Pair[LorentzIndex[mu], Momentum[p3]]"},
+{"fcstRerouteMomenta-ID23",
+"FCRerouteMomenta[FV[p1,mu]+FV[p2,mu]+FV[p3,mu],{k1,k2},{p1,p2,p3},\
+MomentumCombine->True]",
+"Pair[LorentzIndex[mu], Momentum[k1 + k2]]"},
+{"fcstRerouteMomenta-ID24",
+"FCRerouteMomenta[SP[p1,p2]+SP[p1,p3],{k1,k2},{p1,p2,p3}]",
+"Pair[Momentum[p1], Momentum[p2]] + Pair[Momentum[p1], Momentum[p3]]"},
+{"fcstRerouteMomenta-ID25",
+"FCRerouteMomenta[SPD[p1,p2]+SPD[p1,p3],{k1,k2},{p1,p2,p3}]",
+"Pair[Momentum[p1, D], Momentum[p2, D]] + Pair[Momentum[p1, D], Momentum[p3, \
+D]]"},
+{"fcstRerouteMomenta-ID26",
+"FCRerouteMomenta[FAD[{p1+p2,m},{p3,m}],{k1,k2},{p1,p2,p3}]",
+"FeynAmpDenominator[PropagatorDenominator[Momentum[p1, D] + Momentum[p2, D], \
+m], PropagatorDenominator[Momentum[p3, D], m]]"},
+{"fcstRerouteMomenta-ID27",
+"FCRerouteMomenta[CSP[p1,p2]+CSP[p1,p3],{k1,k2},{p1,p2,p3}]",
+"CartesianPair[CartesianMomentum[p1], CartesianMomentum[p2]] + \
+CartesianPair[CartesianMomentum[p1], CartesianMomentum[p3]]"},
+{"fcstRerouteMomenta-ID28",
+"FCRerouteMomenta[CV[p1,i]+CV[p2,i]+CV[p3,i],{k1,k2},{p1,p2,p3}]",
+"CartesianPair[CartesianIndex[i], CartesianMomentum[p1]] + \
+CartesianPair[CartesianIndex[i], CartesianMomentum[p2]] + \
+CartesianPair[CartesianIndex[i], CartesianMomentum[p3]]"},
+{"fcstRerouteMomenta-ID29",
+"FCRerouteMomenta[FAD[p1+p2+p3],{k1,k2},{p1,p2,p3},Eliminate->{p1}]",
+"FeynAmpDenominator[PropagatorDenominator[Momentum[k1, D] + Momentum[k2, D], \
+0]]"},
+{"fcstRerouteMomenta-ID30",
+"FCRerouteMomenta[LC[][p1,p2,p3,p4],{k1,k2,k3},{p1,p2,p3,p4}]",
+"Eps[Momentum[p1], Momentum[p2], Momentum[p3], Momentum[p4]]"},
+{"fcstRerouteMomenta-ID31",
+"FCRerouteMomenta[GSD[p1]+GSD[p2],{k1,k2},{p1,p2,p3},InitialSubstitutions->\
+{p3->k1+k2}]",
+"DiracGamma[Momentum[p1, D], D] + DiracGamma[Momentum[p2, D], D]"},
+{"fcstRerouteMomenta-ID32",
+"FCRerouteMomenta[SFAD[{{p1+p2+p3,0},{0,1},1}],{k1,k2},{p1,p2,p3},FCE->True]",
+"SFAD[{{k1 + k2, 0}, {0, 1}, 1}]"},
+{"fcstRerouteMomenta-ID33",
+"FCRerouteMomenta[SP[p1,p2],{q1,q2,q3},{p1,p2,p3}]",
+"Pair[Momentum[p1], Momentum[p2]]"},
+{"fcstRerouteMomenta-ID34",
+"FCRerouteMomenta[FV[p1,mu]FV[p1,mu],{k1,k2},{p1,p2}]",
+"Pair[LorentzIndex[mu], Momentum[p1]]^2"},
+{"fcstRerouteMomenta-ID35",
+"FCRerouteMomenta[FAD[p1,p2,p1+p2-Q] SPD[p1+p2-Q,p1+p2-Q],{Q},{p1,p2,p3}]",
+"FeynAmpDenominator[PropagatorDenominator[Momentum[p1, D], 0], \
+PropagatorDenominator[Momentum[p2, D], 0], PropagatorDenominator[-Momentum[p3, \
+D], 0]]*Pair[Momentum[p3, D], Momentum[p3, D]]"},
+{"fcstRerouteMomenta-ID36",
+"FCRerouteMomenta[GS[p1]+GS[p2]+GS[p3],{k1,k2},{p1,p2,p3},\
+DiracGammaCombine->True]",
+"DiracGamma[Momentum[k1 + k2]]"},
+{"fcstRerouteMomenta-ID37",
+"FCRerouteMomenta[TC[p1],{k1,k2},{p1,p2,p3}]",
+"TemporalPair[ExplicitLorentzIndex[0], TemporalMomentum[p1]]"},
+{"fcstRerouteMomenta-ID38",
+"FCRerouteMomenta[GS[p1+p2],{k1,k2},{p1,p2,p3},Replace->{GS}]",
+"DiracGamma[Momentum[p1 + p2]]"}
 });

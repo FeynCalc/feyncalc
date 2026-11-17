@@ -21,10 +21,6 @@ CartesianToLorentz::usage=
 (when possible). Using options one can specify which types of tensors should
 be converted.";
 
-CartesianToLorentz::fail=
-"Error! CartesianToLorentz has encountered a fatal problem and must abort the computation. \
-The problem reads: `1`";
-
 (* ------------------------------------------------------------------------ *)
 
 Begin["`Package`"]

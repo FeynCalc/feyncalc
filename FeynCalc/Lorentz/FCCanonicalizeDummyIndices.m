@@ -268,8 +268,8 @@ FCCanonicalizeDummyIndices[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 
 			If[	!MatchQ[indexExtract, {{___LorentzIndex} ...}],
 					Message[FCCanonicalizeDummyIndices::failmsg,
-					"Failed to  properly extract dummy Lorentz indices."];
-					FCPrint[1,"FCCanonicalizDummyIndices: Entering with: ", indexExtract, FCDoControl->canodummyVerbose];
+					"Failed to properly extract dummy Lorentz indices."];
+					FCPrint[1,"FCCanonicalizeDummyIndices: Entering with: ", indexExtract, FCDoControl->canodummyVerbose];
 					Abort[]
 			];
 
@@ -304,8 +304,8 @@ FCCanonicalizeDummyIndices[expr_/;Head[expr]=!=List, OptionsPattern[]] :=
 
 			If[	!MatchQ[indexExtract, {{___CartesianIndex} ...}],
 					Message[FCCanonicalizeDummyIndices::failmsg,
-					"Failed to  properly extract dummy Cartesian indices."];
-					FCPrint[1,"FCCanonicalizDummyIndices: Entering with: ", indexExtract, FCDoControl->canodummyVerbose];
+					"Failed to properly extract dummy Cartesian indices."];
+					FCPrint[1,"FCCanonicalizeDummyIndices: Entering with: ", indexExtract, FCDoControl->canodummyVerbose];
 					Abort[]
 			];
 

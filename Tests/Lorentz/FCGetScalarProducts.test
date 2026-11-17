@@ -23,5 +23,59 @@ Hold[Pair][Momentum[q2, D], Momentum[q2, D]] -> M2^2, Hold[Pair][Momentum[q1, D]
 "{Hold[Pair][Momentum[p1], Momentum[p1]] -> m2^2, Hold[Pair][Momentum[p1], Momentum[p2]] -> s}"},
 {"fcstFCGetScalarProducts-ID3", "res=FCGetScalarProducts[{p1,p2,q1,q2},SetDimensions->{D}]; \n
 FCClearScalarProducts[] \n res", "{Hold[Pair][Momentum[q1, D],
-Momentum[q1, D]] -> M1^2, Hold[Pair][Momentum[q2, D], Momentum[q2, D]] -> M2^2, Hold[Pair][Momentum[q1, D], Momentum[q2, D]] -> t}"}
+Momentum[q1, D]] -> M1^2, Hold[Pair][Momentum[q2, D], Momentum[q2, D]] -> M2^2, Hold[Pair][Momentum[q1, D], Momentum[q2, D]] -> t}"},
+{"fcstFCGetScalarProducts-ID4", "FCClearScalarProducts[]; \n CSPD[r1,s1]=d12; \n
+res=FCGetScalarProducts[{r1,s1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1, -1 + D], CartesianMomentum[s1, -1 + D]] -> d12}"},
+{"fcstFCGetScalarProducts-ID5", "FCClearScalarProducts[]; \n CSPD[r1,s1]=d12; \n
+res=FCGetScalarProducts[{r1,s1},SetDimensions->{D}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1, -1 + D], CartesianMomentum[s1, -1 + D]] -> d12}"},
+{"fcstFCGetScalarProducts-ID6", "FCClearScalarProducts[]; \n CSPD[r1,s1]=d12; \n
+res=FCGetScalarProducts[{r1,s1},SetDimensions->{4}]; \n FCClearScalarProducts[]; \n res",
+"{}"},
+{"fcstFCGetScalarProducts-ID7", "FCClearScalarProducts[]; \n CSPD[r1,s1]=d12; \n
+res=FCGetScalarProducts[{r1,s1},SetDimensions->{D-1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1, -1 + D], CartesianMomentum[s1, -1 + D]] -> d12}"},
+{"fcstFCGetScalarProducts-ID8", "FCClearScalarProducts[]; \n CSP[r1,s1]=c12; \n CSPD[r1,s1]=d12; \n
+res=FCGetScalarProducts[{r1,s1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1], CartesianMomentum[s1]] -> c12, Hold[CartesianPair][CartesianMomentum[r1, -1 + D], CartesianMomentum[s1, -1 + D]] -> d12}"},
+{"fcstFCGetScalarProducts-ID9", "FCClearScalarProducts[]; \n CSPD[q1,q2]=t; \n CSP[q1,q2]=u; \n
+res=FCGetScalarProducts[{q1,q2},SetDimensions->{4,D}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[q1], CartesianMomentum[q2]] -> u, Hold[CartesianPair][CartesianMomentum[q1, -1 + D], CartesianMomentum[q2, -1 + D]] -> t}"},
+{"fcstFCGetScalarProducts-ID10", "FCClearScalarProducts[]; \n CSPD[r1,r1]=mm; \n
+res=FCGetScalarProducts[{r1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1, -1 + D], CartesianMomentum[r1, -1 + D]] -> mm}"},
+{"fcstFCGetScalarProducts-ID11", "FCClearScalarProducts[]; \n CSPD[p1+q1,r1]=ss; \n
+res=FCGetScalarProducts[{p1,q1,r1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[p1 + q1, -1 + D], CartesianMomentum[r1, -1 + D]] -> ss}"},
+{"fcstFCGetScalarProducts-ID12", "FCClearScalarProducts[]; \n CSPD[r1,s1]=1; \n CSPD[r1,s1]=2; \n
+res=FCGetScalarProducts[{r1,s1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1, -1 + D], CartesianMomentum[s1, -1 + D]] -> 2}"},
+{"fcstFCGetScalarProducts-ID13", "FCClearScalarProducts[]; \n CSPD[r1,s1]=d12; \n
+res=FCGetScalarProducts[{r1,s1,r1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1, -1 + D], CartesianMomentum[s1, -1 + D]] -> d12}"},
+{"fcstFCGetScalarProducts-ID14", "FCClearScalarProducts[]; \n CSPE[r1,s1]=e12; \n
+res=FCGetScalarProducts[{r1,s1},SetDimensions->{D-4}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[CartesianPair][CartesianMomentum[r1, -4 + D], CartesianMomentum[s1, -4 + D]] -> e12}"},
+{"fcstFCGetScalarProducts-ID15", "FCClearScalarProducts[]; \n SPE[p1,q1]=e12; \n
+res=FCGetScalarProducts[{p1,q1},SetDimensions->{D-4}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[Pair][Momentum[p1, -4 + D], Momentum[q1, -4 + D]] -> e12}"},
+{"fcstFCGetScalarProducts-ID16", "FCClearScalarProducts[]; \n res=FCGetScalarProducts[{}]; \n
+FCClearScalarProducts[]; \n res",
+"{}"},
+{"fcstFCGetScalarProducts-ID17", "FCClearScalarProducts[]; \n SP[p1,q1]=a12; \n
+res=FCGetScalarProducts[{r1,s1}]; \n FCClearScalarProducts[]; \n res",
+"{}"},
+{"fcstFCGetScalarProducts-ID18", "FCClearScalarProducts[]; \n SP[p1,q1]=a12; \n SPD[p1,q1]=b12; \n
+res=FCGetScalarProducts[{p1,q1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[Pair][Momentum[p1], Momentum[q1]] -> a12, Hold[Pair][Momentum[p1, D], Momentum[q1, D]] -> b12}"},
+{"fcstFCGetScalarProducts-ID19", "FCClearScalarProducts[]; \n SP[p1,q1]=a12; \n SPD[p1,q1]=b12; \n
+res=FCGetScalarProducts[{p1,q1},SetDimensions->{4}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[Pair][Momentum[p1], Momentum[q1]] -> a12}"},
+{"fcstFCGetScalarProducts-ID20", "FCClearScalarProducts[]; \n SP[p1,q1]=1; \n SP[p1,q1]=2; \n
+res=FCGetScalarProducts[{p1,q1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[Pair][Momentum[p1], Momentum[q1]] -> 2}"},
+{"fcstFCGetScalarProducts-ID21", "FCClearScalarProducts[]; \n SPD[p1,q1]=b12; \n
+res=FCGetScalarProducts[{p1,q1,r1,s1}]; \n FCClearScalarProducts[]; \n res",
+"{Hold[Pair][Momentum[p1, D], Momentum[q1, D]] -> b12}"}
 });

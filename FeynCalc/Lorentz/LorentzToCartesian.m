@@ -21,10 +21,6 @@ LorentzToCartesian::usage=
 (when possible). Using options one can specify which types of tensors should
 be converted.";
 
-LorentzToCartesian::fail=
-"Error! LorentzToCartesian has encountered a fatal problem and must abort the computation. \
-The problem reads: `1`";
-
 (* ------------------------------------------------------------------------ *)
 
 Begin["`Package`"]
@@ -255,7 +251,7 @@ pauliSigmaToCPauliSigma[LorentzIndex[a_, dim_Symbol], dim_Symbol-1]:=
 pauliSigmaToCPauliSigma[LorentzIndex[a_, dim_Symbol-4], dim_Symbol-4]:=
 	(
 	tmpci= CartesianIndex[$MU[Unique[]],dim-4];
-	FeynCalc`Package`MetricS Pair[LorentzIndex[a,dim], tmpci] PauliSigma[tmpci,dim-4]
+	FeynCalc`Package`MetricS Pair[LorentzIndex[a,dim-4], tmpci] PauliSigma[tmpci,dim-4]
 	);
 
 pauliSlashToCPauliSlash[Momentum[a_]]:=
@@ -269,13 +265,6 @@ pauliSlashToCPauliSlash[Momentum[a_, dim_Symbol], dim_Symbol-1]:=
 pauliSlashToCPauliSlash[Momentum[a_, dim_Symbol-4], dim_Symbol-4]:=
 	FeynCalc`Package`MetricS PauliSigma[CartesianMomentum[a,dim-4],dim-4];
 
-
-powerExpand[ex_, head_, times_]:=
-	ex /. Power[Pattern[z,Blank[head]], n_Integer?Positive] :>
-		Apply[times, Table[z, {Abs[n]}]]^Sign[n]/; !FreeQ[ex,Power];
-
-powerExpand[ex_, _, _, _]:=
-	ex/; FreeQ[ex,Power];
 
 FCPrint[1,"LorentzToCartesian.m loaded."];
 End[]

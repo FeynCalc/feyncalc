@@ -21,7 +21,7 @@ specified replacement rules. Various options can be used to customize the
 replacement procedure.";
 
 FCReplaceMomenta::repfail=
-"Error! Failed to replace all occurences of `1` with `2`. Evaluation aborted.";
+"Error! Failed to replace all occurrences of `1` with `2`. Evaluation aborted.";
 
 FCReplaceMomenta::failmsg =
 "Error! FCReplaceMomenta has encountered a fatal problem and must abort \
@@ -91,7 +91,7 @@ FCReplaceMomenta[expr_, replacementRules_List,  OptionsPattern[]] :=
 
 		(*we also want something like p1->x*p2 to work!*)
 
-		If[	!MathcQ[replacementRules,{___Rule}],
+		If[	!MatchQ[replacementRules,{___Rule}],
 			Message[FCReplaceMomenta::failmsg, "The momentum replacement rules are incorrect."];
 			Abort[]
 
@@ -158,7 +158,7 @@ FCReplaceMomenta[expr_, replacementRules_List,  OptionsPattern[]] :=
 		];
 
 
-		FCPrint[3,"FCReplaceMomenta: Intermediate repalcement rule:.", intermediateRepRule, FCDoControl->fcrmVerbose];
+		FCPrint[3,"FCReplaceMomenta: Intermediate replacement rule:.", intermediateRepRule, FCDoControl->fcrmVerbose];
 
 		relevantObjectsEval = relevantObjectsEval /. Dispatch[intermediateRepRule];
 
@@ -167,7 +167,7 @@ FCReplaceMomenta[expr_, replacementRules_List,  OptionsPattern[]] :=
 
 		finalRepRule = Thread[Rule[relevantObjects,relevantObjectsEval]];
 
-		FCPrint[3,"FCReplaceMomenta: Final repalcement rule:.", finalRepRule, FCDoControl->fcrmVerbose];
+		FCPrint[3,"FCReplaceMomenta: Final replacement rule:.", finalRepRule, FCDoControl->fcrmVerbose];
 
 		If[	TrueQ[maskedObjects=!={}],
 			(*	We do not want any replacements inside the heads that were previously filtered out!	*)

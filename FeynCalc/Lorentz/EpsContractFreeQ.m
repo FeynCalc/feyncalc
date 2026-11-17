@@ -11,7 +11,7 @@
 	Copyright (C) 2014-2026 Vladyslav Shtabovenko
 *)
 
-(* :Summary: Checks if the expression contains contractalbe epsilon tensors	*)
+(* :Summary: Checks if the expression contains contractable epsilon tensors	*)
 
 (* ------------------------------------------------------------------------ *)
 

@@ -121,7 +121,7 @@ epscon/:
 
 epscon/:
 	epscon[a1_,a2_,a3_,a4_]^n_Integer?Positive :=
-	(Message[EpsContract::failmsg,"Epsilon tensor to a power higher than two with uncontracted Lorentz indices violates Einsein summation convention!"]; Abort[])/; n>=3 && !FreeQ[{a1,a2,a3,a4},LorentzIndex];
+	(Message[EpsContract::failmsg,"Epsilon tensor to a power higher than two with uncontracted Lorentz indices violates Einstein summation convention!"]; Abort[])/; n>=3 && !FreeQ[{a1,a2,a3,a4},LorentzIndex];
 
 epscon/:
 	epscon[a1_,a2_,a3_,a4_] epscon[b1_,b2_,b3_,b4_] :=

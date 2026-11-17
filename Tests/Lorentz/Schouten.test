@@ -24,5 +24,121 @@ MT[d,f])]", "0"},
 {"fcstSchouten-ID3",
 "Schouten[(-32*I)*(MT[b,c]*LC[a][k,p,y]-MT[a,c]*LC[b][k,p,y]+FV[p,\
 c]*LC[a,b][k,y]-FV[k,c]*LC[a,b][p,y]-FV[y,b]*LC[a,c][k,p]+FV[y,a]*LC[\
-b,c][k,p]+SP[p,y]*LC[a,b,c][k]-SP[k,y]*LC[a,b,c][p])]", "0"}
+b,c][k,p]+SP[p,y]*LC[a,b,c][k]-SP[k,y]*LC[a,b,c][p])]", "0"},
+{"fcstSchouten-ID4",
+"Schouten[-FV[k,mu] LC[][q1,q2,q3,q4]-SP[k,q4] LC[mu][q1,q2,q3]+SP[k,q3] \
+LC[mu][q1,q2,q4]-SP[k,q2] LC[mu][q1,q3,q4]+SP[k,q1] LC[mu][q2,q3,q4], 6]",
+"0"},
+{"fcstSchouten-ID5",
+"Schouten[-FV[k,mu] LC[][q1,q2,q3,q4]-SP[k,q4] LC[mu][q1,q2,q3]+SP[k,q3] \
+LC[mu][q1,q2,q4]-SP[k,q2] LC[mu][q1,q3,q4]+SP[k,q1] LC[mu][q2,q3,q4], 2]",
+"-(Eps[Momentum[q1], Momentum[q2], Momentum[q3], Momentum[q4]]*\
+Pair[LorentzIndex[mu], Momentum[k]]) + Eps[LorentzIndex[mu], Momentum[q2], \
+Momentum[q3], Momentum[q4]]*Pair[Momentum[k], Momentum[q1]] - \
+Eps[LorentzIndex[mu], Momentum[q1], Momentum[q3], Momentum[q4]]*\
+Pair[Momentum[k], Momentum[q2]] + Eps[LorentzIndex[mu], Momentum[q1], \
+Momentum[q2], Momentum[q4]]*Pair[Momentum[k], Momentum[q3]] - \
+Eps[LorentzIndex[mu], Momentum[q1], Momentum[q2], Momentum[q3]]*\
+Pair[Momentum[k], Momentum[q4]]"},
+{"fcstSchouten-ID6",
+"Schouten[-FV[k,mu] LC[][q1,q2,q3,q4]-SP[k,q4] LC[mu][q1,q2,q3]+SP[k,q3] \
+LC[mu][q1,q2,q4]-SP[k,q2] LC[mu][q1,q3,q4]+SP[k,q1] LC[mu][q2,q3,q4], 5]",
+"-(Eps[Momentum[q1], Momentum[q2], Momentum[q3], Momentum[q4]]*\
+Pair[LorentzIndex[mu], Momentum[k]]) + Eps[LorentzIndex[mu], Momentum[q2], \
+Momentum[q3], Momentum[q4]]*Pair[Momentum[k], Momentum[q1]] - \
+Eps[LorentzIndex[mu], Momentum[q1], Momentum[q3], Momentum[q4]]*\
+Pair[Momentum[k], Momentum[q2]] + Eps[LorentzIndex[mu], Momentum[q1], \
+Momentum[q2], Momentum[q4]]*Pair[Momentum[k], Momentum[q3]] - \
+Eps[LorentzIndex[mu], Momentum[q1], Momentum[q2], Momentum[q3]]*\
+Pair[Momentum[k], Momentum[q4]]"},
+{"fcstSchouten-ID7",
+"Schouten[LC[a,b][c,d]+LC[a,c][d,b]+LC[a,d][b,c]]",
+"Eps[LorentzIndex[a], LorentzIndex[b], Momentum[c], Momentum[d]] - \
+Eps[LorentzIndex[a], LorentzIndex[c], Momentum[b], Momentum[d]] + \
+Eps[LorentzIndex[a], LorentzIndex[d], Momentum[b], Momentum[c]]"},
+{"fcstSchouten-ID8",
+"Schouten[LC[][p1,p2,p3,p4]]",
+"Eps[Momentum[p1], Momentum[p2], Momentum[p3], Momentum[p4]]"},
+{"fcstSchouten-ID9", "Schouten[FV[p,mu]]",
+"Pair[LorentzIndex[mu], Momentum[p]]"},
+{"fcstSchouten-ID10", "Schouten[3 x + MT[a,b]]",
+"3*x + Pair[LorentzIndex[a], LorentzIndex[b]]"},
+{"fcstSchouten-ID11",
+"Schouten[SP[k,y] LC[a,b,c][p]-SP[k,p] LC[a,b,c][y]+FV[p,c] LC[a,b][k,y]-\
+FV[p,b] LC[a,c][k,y]+FV[p,a] LC[b,c][k,y]-FV[k,c] LC[a,b][p,y]+FV[k,b] \
+LC[a,c][p,y]-FV[k,a] LC[b,c][p,y]]",
+"-(Eps[LorentzIndex[a], LorentzIndex[b], LorentzIndex[c], \
+Momentum[y]]*Pair[Momentum[k], Momentum[p]]) + 2*Eps[LorentzIndex[a], \
+LorentzIndex[b], LorentzIndex[c], Momentum[p]]*Pair[Momentum[k], \
+Momentum[y]] - Eps[LorentzIndex[a], LorentzIndex[b], LorentzIndex[c], \
+Momentum[k]]*Pair[Momentum[p], Momentum[y]]"},
+{"fcstSchouten-ID12",
+"Schouten[LC[][n1,n2,n3,n4] SP[p,q]]",
+"Eps[Momentum[n1], Momentum[n2], Momentum[n3], Momentum[n4]]*\
+Pair[Momentum[p], Momentum[q]]"},
+{"fcstSchouten-ID13",
+"Schouten[MT[a,b] LC[c][p,q,r]-MT[a,c] LC[b][p,q,r]+FV[p,c] LC[a,b][q,r]-\
+FV[p,b] LC[a,c][q,r]+FV[q,c] LC[a,b][p,r]-FV[q,b] LC[a,c][p,r]+FV[r,c] \
+LC[a,b][p,q]-FV[r,b] LC[a,c][p,q]]",
+"-2*Eps[LorentzIndex[a], LorentzIndex[c], Momentum[q], \
+Momentum[r]]*Pair[LorentzIndex[b], Momentum[p]] - 2*Eps[LorentzIndex[a], \
+LorentzIndex[c], Momentum[p], Momentum[q]]*Pair[LorentzIndex[b], \
+Momentum[r]] + 2*Eps[LorentzIndex[a], LorentzIndex[b], Momentum[q], \
+Momentum[r]]*Pair[LorentzIndex[c], Momentum[p]] + 2*Eps[LorentzIndex[a], \
+LorentzIndex[b], Momentum[p], Momentum[q]]*Pair[LorentzIndex[c], \
+Momentum[r]]"},
+{"fcstSchouten-ID14",
+"Schouten[SPD[k,y] SPD[p,q] LC[a,b,c][p]]",
+"Eps[LorentzIndex[a], LorentzIndex[b], LorentzIndex[c], Momentum[p]]*\
+Pair[Momentum[k, D], Momentum[y, D]]*Pair[Momentum[p, D], Momentum[q, D]]"},
+{"fcstSchouten-ID15",
+"Schouten[GS[a].GS[b].GS[c].GS[d]]",
+"DiracGamma[Momentum[a]] . DiracGamma[Momentum[b]] . DiracGamma[Momentum[c]] . \
+DiracGamma[Momentum[d]]"},
+{"fcstSchouten-ID16",
+"Schouten[FVD[k,mu] LCI[][q1,q2,q3,q4]]",
+"Pair[LorentzIndex[mu, D], Momentum[k, D]]*LCI[][q1, q2, q3, q4]"},
+{"fcstSchouten-ID17",
+"Schouten[LC[][p1,p2,p3,p4]+LC[][p1,p2,p3,p4]]",
+"2*Eps[Momentum[p1], Momentum[p2], Momentum[p3], Momentum[p4]]"},
+{"fcstSchouten-ID18",
+"Schouten[SPD[k,p] - FV[a,mu] LC[][v1,v2,v3,v4]-SP[a,v4] \
+LC[mu][v1,v2,v3]+SP[a,v3] LC[mu][v1,v2,v4]-SP[a,v2] LC[mu][v1,v3,v4]+\
+SP[a,v1] LC[mu][v2,v3,v4]]",
+"Pair[Momentum[k, D], Momentum[p, D]]"},
+{"fcstSchouten-ID19",
+"Schouten[LC[][k,p1,p2,p3] SPD[q,q]]",
+"Eps[Momentum[k], Momentum[p1], Momentum[p2], Momentum[p3]]*\
+Pair[Momentum[q, D], Momentum[q, D]]"},
+{"fcstSchouten-ID20",
+"Schouten[LC[mu][a,b,c] FV[d,mu]]",
+"Eps[LorentzIndex[mu], Momentum[a], Momentum[b], Momentum[c]]*\
+Pair[LorentzIndex[mu], Momentum[d]]"},
+{"fcstSchouten-ID21", "Schouten[0]", "0"},
+{"fcstSchouten-ID22",
+"Schouten[LC[][a,b,c,d] SPD[e,f] + LC[][a,b,c,e] SPD[d,f] + LC[][a,b,c,f] \
+SPD[d,e],3]",
+"Eps[Momentum[a], Momentum[b], Momentum[c], Momentum[f]]*Pair[Momentum[d, D], \
+Momentum[e, D]] + Eps[Momentum[a], Momentum[b], Momentum[c], Momentum[e]]*\
+Pair[Momentum[d, D], Momentum[f, D]] + Eps[Momentum[a], Momentum[b], \
+Momentum[c], Momentum[d]]*Pair[Momentum[e, D], Momentum[f, D]]"},
+{"fcstSchouten-ID23",
+"Schouten[LC[a,b][c,d] + LC[a,b][d,c]]", "0"},
+{"fcstSchouten-ID24",
+"Schouten[SP[k,q1] LC[mu][q2,q3,q4] + SP[k,q2] LC[mu][q4,q3,q1] + SP[k,q3] \
+LC[mu][q1,q4,q2] + SP[k,q4] LC[mu][q2,q1,q3] - FV[k,mu] LC[][q1,q2,q3,q4]]",
+"-2*Eps[LorentzIndex[mu], Momentum[q1], Momentum[q2], Momentum[q4]]*\
+Pair[Momentum[k], Momentum[q3]]"},
+{"fcstSchouten-ID25",
+"Schouten[Eps[LorentzIndex[mu], LorentzIndex[nu], Momentum[p], \
+Momentum[q]] MT[mu,nu]]",
+"Eps[LorentzIndex[mu], LorentzIndex[nu], Momentum[p], \
+Momentum[q]]*Pair[LorentzIndex[mu], LorentzIndex[nu]]"},
+{"fcstSchouten-ID26",
+"Schouten[x LC[][a,b,c,d], 2]",
+"x*Eps[Momentum[a], Momentum[b], Momentum[c], Momentum[d]]"},
+{"fcstSchouten-ID27",
+"Schouten[LC[][a,b,c,d] + LC[][a,b,c,e]]",
+"Eps[Momentum[a], Momentum[b], Momentum[c], Momentum[d]] + Eps[Momentum[a], \
+Momentum[b], Momentum[c], Momentum[e]]"}
 });

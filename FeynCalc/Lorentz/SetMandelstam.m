@@ -135,11 +135,6 @@ SetMandelstam[s_,t_,u_,p1_,p2_,p3_,p4_,m1_,m2_,m3_,m4_, OptionsPattern[]] :=
 			(* Need to solve this for all unique scalar product variables *)
 			solveSpVars = Cases2[mandelstamRels, {Pair, SP, SPD}];
 
-			(* Sanity check *)
-			If[ Complement[Head/@solveSpVars,{Pair, SP, SPD}] =!= {},
-				Message[SetMandelstam::failmsg, "Failed to set the scalar products."];
-				Abort[]
-			];
 
 			sol = Solve[mandelstamRels, solveSpVars]//First;
 

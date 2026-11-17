@@ -239,7 +239,7 @@ PairContract2/:
 		];
 
 PairContract2/:
-	PairContract2[LigtConePerpendicularComponent[z_LorentzIndex,n_,nb_],x_] PairContract2[LigtConePerpendicularComponent[z_LorentzIndex,n_,nb_],y_] :=
+	PairContract2[LightConePerpendicularComponent[z_LorentzIndex,n_,nb_],x_] PairContract2[LightConePerpendicularComponent[z_LorentzIndex,n_,nb_],y_] :=
 		If[ FreeQ[{x,y}, LorentzIndex],
 			Pair[x,y],
 			PairContract2[x,y]
@@ -321,9 +321,6 @@ PairContract3/: PairContract3[LightConePerpendicularComponent[LorentzIndex[z_,di
 
 
 
-(*here f could be anything (Dirac matrix, tensor function etc.) carrying a Lorentz index*)
-PairContract/: PairContract[LorentzIndex[z_,dim___],(h:LorentzIndex|Momentum|ExplicitLorentzIndex)[x_,dim___]] f_[a__] :=
-	(f[a] /. LorentzIndex[z, ___]->h[x,dim]) /;(!FreeQ[f[a], LorentzIndex[z,___]]);
 
 
 PairContract3/: PairContract3[LorentzIndex[z_,dimL_:4],(h:CartesianIndex|CartesianMomentum)[x_,dimC_:3]] f_[a__] :=

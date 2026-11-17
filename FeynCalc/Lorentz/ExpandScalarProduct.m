@@ -57,7 +57,7 @@ ExpandScalarProduct[expr_, OptionsPattern[]] :=
 		];
 
 
-		(* This is to speed up things when dealing with tirival scalar products *)
+		(* This is to speed up things when dealing with trivial scalar products *)
 		If[	MatchQ[ex, Pair[Momentum[_, ___], Momentum[_, ___]] | CartesianPair[CartesianMomentum[_, ___], CartesianMomentum[_, ___]]] && FreeQ[ex,Plus],
 			Return[ex]
 		];

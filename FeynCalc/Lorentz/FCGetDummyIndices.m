@@ -26,7 +26,7 @@ End[]
 
 Begin["`FCGetDummyIndices`Private`"]
 
-Options[FCGetDummyIndices] =
+Options[FCGetDummyIndices] :=
 	Options[FCGetFreeIndices];
 
 FCGetDummyIndices[expr_, heads_List, opts:OptionsPattern[]]:=
