@@ -1969,7 +1969,33 @@ Momentum[nb,D]], D]"},
 {"fcstFeynCalcInternal-ID589", "FCI[SP[p,
 LightConePerpendicularComponent[Momentum[a], Momentum[q],
 Momentum[p]]]]",
-"0"}
+"0"},
+{"fcstFeynCalcInternal-ID590", "SPLR[p]//FCI",
+"Pair[LightConePerpendicularComponent[Momentum[p], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]], LightConePerpendicularComponent[Momentum[p], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]]]"},
+{"fcstFeynCalcInternal-ID591", "SPLRD[p]//FCI",
+"Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[FCGV[\"n\"], D], Momentum[FCGV[\"nb\"], D]], LightConePerpendicularComponent[Momentum[p, D], Momentum[FCGV[\"n\"], D], Momentum[FCGV[\"nb\"], D]]]"},
+{"fcstFeynCalcInternal-ID592", "SPLR[p,n,nb]//FCI",
+"Pair[LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]], LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]]]"},
+{"fcstFeynCalcInternal-ID593", "SPLRD[p,n,nb]//FCI",
+"Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[n, D], Momentum[nb, D]], LightConePerpendicularComponent[Momentum[p, D], Momentum[n, D], Momentum[nb, D]]]"},
+{"fcstFeynCalcInternal-ID594","FCClearScalarProducts[]; \n SPLR[p]=xx; \n res=FCI[SPLR[p]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcInternal-ID595","FCClearScalarProducts[]; \n SPLR[p,q]=xx; \n res=FCI[SPLR[p,q]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcInternal-ID596","FCClearScalarProducts[]; \n SPLR[p,n,nb]=xx; \n res=FCI[SPLR[p,n,nb]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcInternal-ID597","FCClearScalarProducts[]; \n SPLRD[p]=xx; \n res=FCI[SPLRD[p]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcInternal-ID598","FCClearScalarProducts[]; \n SPLRD[p,q]=xx; \n res=FCI[SPLRD[p,q]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcInternal-ID599","FCClearScalarProducts[]; \n SPLRD[p,n,nb]=xx; \n res=FCI[SPLRD[p,n,nb]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"}
 };
 
 

@@ -3150,6 +3150,18 @@ SPLR/:
 			LightConePerpendicularComponent[Momentum[b],Momentum[n],Momentum[nb]]]=c
 		);
 
+SPLR/:
+	Set[SPLR[a_] , c_]:=
+		(SPLR[a,a]=c);
+
+SPLR/:
+	Set[SPLR[a_, b_] , c_]:=
+		With[{n=$FCDefaultLightconeVectorN, nb=$FCDefaultLightconeVectorNB}, SPLR[a,b,n,nb]=c];
+
+SPLR/:
+	Set[SPLR[a_, n_, nb_] , c_]:=
+		(SPLR[a,a,n,nb]=c);
+
 SPLRD/:
 	Set[SPLRD[a_, b_, n_, nb_] , c_]:=
 		(
@@ -3157,6 +3169,18 @@ SPLRD/:
 			LightConePerpendicularComponent[Momentum[a,D],Momentum[n,D],Momentum[nb,D]],
 			LightConePerpendicularComponent[Momentum[b,D],Momentum[n,D],Momentum[nb,D]]]=c
 		);
+
+SPLRD/:
+	Set[SPLRD[a_] , c_]:=
+		(SPLRD[a,a]=c);
+
+SPLRD/:
+	Set[SPLRD[a_, b_] , c_]:=
+		With[{n=$FCDefaultLightconeVectorN, nb=$FCDefaultLightconeVectorNB}, SPLRD[a,b,n,nb]=c];
+
+SPLRD/:
+	Set[SPLRD[a_, n_, nb_] , c_]:=
+		(SPLRD[a,a,n,nb]=c);
 
 initialDataTypeDownValues			= DownValues[DataType];
 

@@ -2037,7 +2037,25 @@ Pair[Momentum[k1, D], Momentum[k1, D]] +
 "Hold[SPD[p_, q_]]"},
 {"fcstFeynCalcExternal-ID542",
 "{Hold[x Pair[Momentum[p, D], Momentum[q, D]]], Pair[Momentum[p, D], Momentum[q, D]]}//FCE",
-"{Hold[x*SPD[p, q]], SPD[p, q]}"}
+"{Hold[x*SPD[p, q]], SPD[p, q]}"},
+{"fcstFeynCalcExternal-ID543","FCClearScalarProducts[]; \n SPLR[p]=xx; \n res=FCE[Pair[LightConePerpendicularComponent[Momentum[p], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]], LightConePerpendicularComponent[Momentum[p], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]]]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcExternal-ID544","FCClearScalarProducts[]; \n SPLR[p,q]=xx; \n res=FCE[Pair[LightConePerpendicularComponent[Momentum[p], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]], LightConePerpendicularComponent[Momentum[q], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]]]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcExternal-ID545","FCClearScalarProducts[]; \n SPLR[p,n,nb]=xx; \n res=FCE[Pair[LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]], LightConePerpendicularComponent[Momentum[p], Momentum[n], Momentum[nb]]]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcExternal-ID546","FCClearScalarProducts[]; \n SPLRD[p]=xx; \n res=FCE[Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[FCGV[\"n\"], D], Momentum[FCGV[\"nb\"], D]], LightConePerpendicularComponent[Momentum[p, D], Momentum[FCGV[\"n\"], D], Momentum[FCGV[\"nb\"], D]]]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcExternal-ID547","FCClearScalarProducts[]; \n SPLRD[p,q]=xx; \n res=FCE[Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[FCGV[\"n\"], D], Momentum[FCGV[\"nb\"], D]], LightConePerpendicularComponent[Momentum[q, D], Momentum[FCGV[\"n\"], D], Momentum[FCGV[\"nb\"], D]]]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"},
+{"fcstFeynCalcExternal-ID548","FCClearScalarProducts[]; \n SPLRD[p,n,nb]=xx; \n res=FCE[Pair[LightConePerpendicularComponent[Momentum[p, D], Momentum[n, D], Momentum[nb, D]], LightConePerpendicularComponent[Momentum[p, D], Momentum[n, D], Momentum[nb, D]]]]; \n
+FCClearScalarProducts[]; \n res",
+	"xx"}
 };
 
 

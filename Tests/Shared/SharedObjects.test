@@ -1624,5 +1624,74 @@ FCGV[\"nb\"]] . GSLRD[p3, FCGV[\"n\"], FCGV[\"nb\"]]"},
 {"fcstShareObjectsLightCone-ID66",
 "LightConePerpendicularComponent[LightConePerpendicularComponent[\
 Momentum[p,d],n,nb],n,nb]",
-"LightConePerpendicularComponent[Momentum[p, d], n, nb]"}
+"LightConePerpendicularComponent[Momentum[p, d], n, nb]"},
+{"fcstShareObjectsLightCone-ID67","FCClearScalarProducts[]; \n SPLRD[p1]=xx; \n res={SPLRD[p1],SPLRD[p1,p1],SPLRD[-p1],SPLRD[p1,p1,n,nb]}; \n
+FCClearScalarProducts[]; \n res",
+	"{xx, xx, xx, SPLRD[p1, p1, n, nb]}"},
+{"fcstShareObjectsLightCone-ID68","FCClearScalarProducts[]; \n SPLRD[p1]=xx; \n res={SPLRD[p1,p1],SPLRD[p1,p1,FCGV[\"n\"],FCGV[\"nb\"]],SPLR[p1,p1,FCGV[\"n\"],FCGV[\"nb\"]]}; \n
+FCClearScalarProducts[]; \n res",
+	"{xx, xx, SPLR[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID69","FCClearScalarProducts[]; \n SPLR[p1]=aa; \n SPLR[p1]=bb; \n res={SPLR[p1],SPLR[p1,p1],SPLR[p1,p1,FCGV[\"n\"],FCGV[\"nb\"]]}; \n
+FCClearScalarProducts[]; \n res",
+	"{bb, bb, bb}"},
+{"fcstShareObjectsLightCone-ID70","FCClearScalarProducts[]; \n SPLRD[p1,n2,nb2]=yy; \n res={SPLRD[p1,n2,nb2],SPLRD[p1,p1,n2,nb2],SPLRD[p1],SPLRD[p1,p1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{yy, yy, SPLRD[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], SPLRD[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID71","FCClearScalarProducts[]; \n SPLR[p1,n2,nb2]=v1; \n res={SPLR[p1,n2,nb2],SPLR[p1,p1,n2,nb2],SPLR[p1],SPLR[p1,p1],SPLR[-p1,n2,nb2]}; \n
+FCClearScalarProducts[]; \n res",
+	"{v1, v1, SPLR[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], SPLR[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], v1}"},
+{"fcstShareObjectsLightCone-ID72","FCClearScalarProducts[]; \n SPLR[p1,q1]=5; \n res=Length[$ScalarProducts]; \n
+FCClearScalarProducts[]; \n res",
+	"1"},
+{"fcstShareObjectsLightCone-ID73","FCClearScalarProducts[]; \n SPLRD[p1,q1]=5; \n res=Length[$ScalarProducts]; \n
+FCClearScalarProducts[]; \n res",
+	"1"},
+{"fcstShareObjectsLightCone-ID74","FCClearScalarProducts[]; \n SPLR[p1,q1]=5; \n SPLRD[p2,q2]=6; \n res={Length[$ScalarProducts],SPLR[p1,q1],SPLRD[p2,q2],SPLR[p2,q2],SPLRD[p1,q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{2, 5, 6, SPLR[p2, q2, FCGV[\"n\"], FCGV[\"nb\"]], SPLRD[p1, q1, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID75","FCClearScalarProducts[]; \n SPLR[p1]=9; \n res=Contract[FVLR[p1,mu] FVLR[p1,mu]]; \n
+FCClearScalarProducts[]; \n res",
+	"9"},
+{"fcstShareObjectsLightCone-ID76","FCClearScalarProducts[]; \n SPLRD[p1]=9; \n res=Contract[FVLRD[p1,mu] FVLRD[p1,mu]]; \n
+FCClearScalarProducts[]; \n res",
+	"9"},
+{"fcstShareObjectsLightCone-ID77","FCClearScalarProducts[]; \n SPLR[p1]=aa; \n SPLR[p1,q1]=bb; \n res={SPLR[p1],SPLR[p1,q1],SPLR[p1,p1],SPLR[q1,p1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{aa, bb, aa, bb}"},
+{"fcstShareObjectsLightCone-ID78","FCClearScalarProducts[]; \n SPLR[p1]=1; \n SPLR[p2]=2; \n res={SPLR[p1]+SPLR[p2],SPLR[p1,p1]+SPLR[p2,p2],SPLRD[p1],SPLRD[p1,p1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{3, 3, SPLRD[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], SPLRD[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID79","FCClearScalarProducts[]; \n SPLR[p1]=aa; \n res={SPLR[-p1],SPLR[2 p1],SPLR[p1+q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{aa, SPLR[2 p1, 2 p1, FCGV[\"n\"], FCGV[\"nb\"]], SPLR[p1 + q1, p1 + q1, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID80","FCClearScalarProducts[]; \n SPLRD[p1+q1]=dd; \n res={SPLRD[p1+q1],SPLRD[p1+q1,p1+q1],SPLRD[-p1-q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{dd, dd, dd}"},
+{"fcstShareObjectsLightCone-ID81","FCClearScalarProducts[]; \n SPLRD[p1+q1,p2]=zz; \n res={SPLRD[p1+q1,p2],SPLRD[p2,p1+q1],SPLRD[-p1-q1,p2]}; \n
+FCClearScalarProducts[]; \n res",
+	"{zz, zz, -zz}"},
+{"fcstShareObjectsLightCone-ID82","FCClearScalarProducts[]; \n SPLR[p1,p2]=aa; \n res={SPLR[p1,p2],SPLR[p1,p2,FCGV[\"n\"],FCGV[\"nb\"]],SPLR[p1],SPLR[p2]}; \n
+FCClearScalarProducts[]; \n res",
+	"{aa, aa, SPLR[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], SPLR[p2, p2, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID83","FCClearScalarProducts[]; \n SPLRD[n2,nb2]=qq; \n res={SPLRD[n2,nb2],SPLRD[n2,nb2,FCGV[\"n\"],FCGV[\"nb\"]],SPLRD[n2,n2],SPLRD[nb2,nb2]}; \n
+FCClearScalarProducts[]; \n res",
+	"{qq, qq, SPLRD[n2, n2, FCGV[\"n\"], FCGV[\"nb\"]], SPLRD[nb2, nb2, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID84","FCClearScalarProducts[]; \n SPLRD[p1]=5; \n SPLRD[p2,q2]=6; \n FCClearScalarProducts[]; \n
+res={SPLRD[p1],SPLRD[p1,p1],SPLRD[p2,q2],Length[$ScalarProducts]}; \n res",
+	"{SPLRD[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], SPLRD[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], SPLRD[p2, q2, FCGV[\"n\"], FCGV[\"nb\"]], 0}"},
+{"fcstShareObjectsLightCone-ID85","FCClearScalarProducts[]; \n SPLRD[p1,q1]=c1; \n SPLR[p1,q1,n2,nb2]=c2; \n res={SPLRD[p1,q1],SPLR[p1,q1,n2,nb2],SPLRD[p1,q1,n2,nb2],SPLR[p1,q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{c1, c2, SPLRD[p1, q1, n2, nb2], SPLR[p1, q1, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstShareObjectsLightCone-ID86", "GALRD[{mu1,mu2},n,nb]",
+"GALRD[mu1, n, nb] . GALRD[mu2, n, nb]"},
+{"fcstShareObjectsLightCone-ID87", "GSLRD[{p1,p2}]",
+"GSLRD[p1, FCGV[\"n\"], FCGV[\"nb\"]] . GSLRD[p2, FCGV[\"n\"], FCGV[\"nb\"]]"},
+{"fcstShareObjectsLightCone-ID88",
+"LightConePerpendicularComponent[Momentum[p1,D]]",
+"LightConePerpendicularComponent[Momentum[p1, D], Momentum[FCGV[\"n\"], \
+D], Momentum[FCGV[\"nb\"], D]]"},
+{"fcstShareObjectsLightCone-ID89", "SPLR[-p1,q1]",
+"SPLR[-p1, q1, FCGV[\"n\"], FCGV[\"nb\"]]"},
+{"fcstShareObjectsLightCone-ID90", "SPLRD[p1+q1,p2]",
+"SPLRD[p2, p1 + q1, FCGV[\"n\"], FCGV[\"nb\"]]"}
 })

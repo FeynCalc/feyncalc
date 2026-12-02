@@ -710,7 +710,62 @@ FCClearScalarProducts[]; \n tmp", "23"},
 {"fcstScalarProductSet-ID311","FCClearScalarProducts[]; \n
 SPLRD[a,b,n,nb]=23; \n tmp= ScalarProduct[LightConePerpendicularComponent[Momentum[a,D],Momentum[n,D],Momentum[nb,D]],
 LightConePerpendicularComponent[Momentum[b,D],Momentum[n,D],Momentum[nb,D]]]; \n
-FCClearScalarProducts[]; \n tmp", "23"}
+FCClearScalarProducts[]; \n tmp", "23"},
+{"fcstScalarProductSet-ID312","FCClearScalarProducts[]; \n SP[p1,q1]=1; \n SP[p1,q1]=2; \n
+res={SP[p1,q1],SPD[p1,q1],SPE[p1,q1],ScalarProduct[p1,q1],Pair[Momentum[p1],Momentum[q1]],ScalarProduct[p1,q1,Dimension->D]}; \n
+FCClearScalarProducts[]; \n res",
+	"{2, SPD[p1, q1], SPE[p1, q1], 2, 2, Pair[Momentum[p1, D], Momentum[q1, D]]}"},
+{"fcstScalarProductSet-ID313","FCClearScalarProducts[]; \n SPLR[p1,q1]=23; \n
+res={SPLR[p1,q1],SPLR[q1,p1],SPLR[-p1,q1],SPLR[p1,-q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{23, 23, -23, -23}"},
+{"fcstScalarProductSet-ID314","FCClearScalarProducts[]; \n SPLR[p1,q1]=xx; \n
+res={SPLR[p1,q1],SPLR[p1,q1,FCGV[\"n\"],FCGV[\"nb\"]],SPLR[p1,q1,n,nb]}; \n
+FCClearScalarProducts[]; \n res",
+	"{xx, xx, SPLR[p1, q1, n, nb]}"},
+{"fcstScalarProductSet-ID315","FCClearScalarProducts[]; \n SPLR[p1]=xx; \n
+res={SPLR[p1],SPLR[p1,p1],SPLR[-p1],SPLR[p1,p1,n,nb]}; \n
+FCClearScalarProducts[]; \n res",
+	"{xx, xx, xx, SPLR[p1, p1, n, nb]}"},
+{"fcstScalarProductSet-ID316","FCClearScalarProducts[]; \n SPLR[p1,n,nb]=yy; \n
+res={SPLR[p1,n,nb],SPLR[p1,p1,n,nb],SPLR[p1],SPLR[-p1,n,nb]}; \n
+FCClearScalarProducts[]; \n res",
+	"{yy, yy, SPLR[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]], yy}"},
+{"fcstScalarProductSet-ID317","FCClearScalarProducts[]; \n SPLR[p1,q1,n,nb]=1; \n
+SPLR[p1,q1,n,nb]=2; \n res=SPLR[p1,q1,n,nb]; \n
+FCClearScalarProducts[]; \n res",
+	"2"},
+{"fcstScalarProductSet-ID318","FCClearScalarProducts[]; \n n0=Length[DownValues[SPLR]]; \n
+SPLR[p1,q1,n,nb]=1; \n SPLR[p1,q1,n,nb]=2; \n
+res=Length[DownValues[SPLR]]-n0; \n FCClearScalarProducts[]; \n res",
+	"4"},
+{"fcstScalarProductSet-ID319","FCClearScalarProducts[]; \n
+ScalarProduct[LightConePerpendicularComponent[Momentum[p1],Momentum[n],Momentum[nb]],
+LightConePerpendicularComponent[Momentum[q1],Momentum[n],Momentum[nb]]]=1; \n
+ScalarProduct[LightConePerpendicularComponent[Momentum[p1],Momentum[n],Momentum[nb]],
+LightConePerpendicularComponent[Momentum[q1],Momentum[n],Momentum[nb]]]=2; \n
+res={SPLR[p1,q1,n,nb],SPLR[q1,p1,n,nb],SPLR[-p1,q1,n,nb]}; \n
+FCClearScalarProducts[]; \n res",
+	"{2, 2, -2}"},
+{"fcstScalarProductSet-ID320","FCClearScalarProducts[]; \n SPLRD[p1,q1]=23; \n
+res={SPLRD[p1,q1],SPLRD[q1,p1],SPLRD[-p1,q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{23, 23, -23}"},
+{"fcstScalarProductSet-ID321","FCClearScalarProducts[]; \n SPLRD[p1,q1,n,nb]=1; \n
+SPLRD[p1,q1,n,nb]=2; \n res={SPLRD[p1,q1,n,nb],SPLRD[q1,p1,n,nb]}; \n
+FCClearScalarProducts[]; \n res",
+	"{2, 2}"},
+{"fcstScalarProductSet-ID322","FCClearScalarProducts[]; \n SPLRD[p1,n,nb]=yy; \n
+res={SPLRD[p1,n,nb],SPLRD[p1,p1,n,nb],SPLRD[p1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{yy, yy, SPLRD[p1, p1, FCGV[\"n\"], FCGV[\"nb\"]]}"},
+{"fcstScalarProductSet-ID323","FCClearScalarProducts[]; \n SPLR[p1+q1,p2]=zz; \n
+res={SPLR[p1+q1,p2],SPLR[p2,q1+p1],SPLR[-p1-q1,p2]}; \n
+FCClearScalarProducts[]; \n res",
+	"{zz, zz, -zz}"},
+{"fcstScalarProductSet-ID324","FCClearScalarProducts[]; \n SPLR[p1,q1]=zz; \n
+FCClearScalarProducts[]; \n SPLR[p1,q1]",
+	"SPLR[p1, q1, FCGV[\"n\"], FCGV[\"nb\"]]"}
 });
 
 Tests`Lorentz`fsctSPSet = ({
@@ -851,7 +906,36 @@ Tests`Lorentz`fsctSPSet = ({
 {"fsctSPSet-ID99", "SPE[-a-b,-c-d]//FCI", "abval"},
 {"fsctSPSet-ID100", "FCClearScalarProducts[]; \n SPD[p]=xxx; \n SPD[p,p]", "xxx"},
 {"fsctSPSet-ID101", "FCClearScalarProducts[]; \n SP[p]=xxx; \n SP[p,p]", "xxx"},
-{"fsctSPSet-ID102", "FCClearScalarProducts[]; \n SPE[p]=xxx; \n SPE[p,p]", "xxx"}
+{"fsctSPSet-ID102", "FCClearScalarProducts[]; \n SPE[p]=xxx; \n SPE[p,p]", "xxx"},
+{"fsctSPSet-ID103", "FCClearScalarProducts[]; \n SPD[p1,q1]=1; \n SP[p1,q1]=2; \n
+res={SP[p1,q1],SPD[p1,q1],Pair[Momentum[p1],Momentum[q1]],Pair[Momentum[p1,D],Momentum[q1,D]]}; \n
+FCClearScalarProducts[]; \n res",
+	"{2, 1, 2, 1}"},
+{"fsctSPSet-ID104", "FCClearScalarProducts[]; \n SP[p1,q1]=1; \n SPD[p1,q1]=2; \n
+res={SP[p1,q1],SP[q1,p1],SPD[q1,p1],SPD[-p1,q1],SP[p1,-q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{1, 1, 2, -2, -1}"},
+{"fsctSPSet-ID105", "FCClearScalarProducts[]; \n SP[p1,p1]=0; \n SP[p1,p1]=mm^2; \n SP[p1,q1]=1; \n
+res={SP[p1,p1],SP[p1,q1]-SP[q1,-p1],Contract[FV[p1,mu]FV[q1,mu]]}; \n
+FCClearScalarProducts[]; \n res",
+	"{mm^2, 2, 1}"},
+{"fsctSPSet-ID106", "FCClearScalarProducts[]; \n n0=Length[DownValues[Pair]]; \n SP[p1,q1]=1; \n
+SPD[p1,q1]=2; \n SPE[p1,q1]=3; \n res=Length[DownValues[Pair]]-n0; \n
+FCClearScalarProducts[]; \n res",
+	"12"},
+{"fsctSPSet-ID107", "FCClearScalarProducts[]; \n n0=Length[DownValues[Pair]]; \n SP[p1,q1]=1; \n
+SP[p1,q1]=2; \n SP[p1,q1]=3; \n SP[p1,q1]=4; \n SP[p1,q1]=5; \n
+res=Length[DownValues[Pair]]-n0; \n FCClearScalarProducts[]; \n res",
+	"4"},
+{"fsctSPSet-ID108", "FCClearScalarProducts[]; \n SPD[p1+q1,r1]=1; \n SPD[p1+q1,r1]=2; \n
+res={ExpandScalarProduct[SPD[p1+q1,r1]],ExpandScalarProduct[SPD[r1,p1+q1]],SPD[p1,r1]+SPD[q1,r1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{2, 2, SPD[p1, r1] + SPD[q1, r1]}"},
+{"fsctSPSet-ID109", "FCClearScalarProducts[]; \n n0=Length[DownValues[SPLR]]; \n
+n1=Length[DownValues[SPLRD]]; \n SP[p1,q1]=1; \n
+res={Length[DownValues[SPLR]]-n0,Length[DownValues[SPLRD]]-n1}; \n
+FCClearScalarProducts[]; \n res",
+	"{0, 0}"}
 });
 
 Tests`Lorentz`fcstCartesianScalarProduct = {
@@ -1022,7 +1106,23 @@ Tests`Lorentz`fsctCSPSet = ({
 {"fsctCSPSet-ID99", "CSPE[-a-b,-c-d]//FCI", "abval"},
 {"fsctCSPSet-ID100", "FCClearScalarProducts[]; \n CSPD[p]=xxx; \n CSPD[p,p]", "xxx"},
 {"fsctCSPSet-ID101", "FCClearScalarProducts[]; \n CSP[p]=xxx; \n CSP[p,p]", "xxx"},
-{"fsctCSPSet-ID102", "FCClearScalarProducts[]; \n CSPE[p]=xxx; \n CSPE[p,p]", "xxx"}
+{"fsctCSPSet-ID102", "FCClearScalarProducts[]; \n CSPE[p]=xxx; \n CSPE[p,p]", "xxx"},
+{"fsctCSPSet-ID103", "FCClearScalarProducts[]; \n CSP[r1,s1]=1; \n CSP[r1,s1]=2; \n
+res={CSP[r1,s1],CSP[s1,r1],CSP[-r1,-s1],CartesianPair[CartesianMomentum[r1],CartesianMomentum[s1]],CSPD[r1,s1],CSPE[r1,s1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{2, 2, 2, 2, CSPD[r1, s1], CSPE[r1, s1]}"},
+{"fsctCSPSet-ID104", "FCClearScalarProducts[]; \n n0=Length[DownValues[CartesianPair]]; \n
+CSP[r1,s1]=1; \n CSP[r1,s1]=2; \n
+res=Length[DownValues[CartesianPair]]-n0; \n FCClearScalarProducts[]; \n res",
+	"4"},
+{"fsctCSPSet-ID105", "FCClearScalarProducts[]; \n CSP[r1,s1]=1; \n CSPE[r1,s1]=2; \n CSPE[r1,s1]=3; \n
+res={CSPE[r1,s1],CSP[r1,s1],CartesianPair[CartesianMomentum[r1,D-4],CartesianMomentum[s1,D-4]]}; \n
+FCClearScalarProducts[]; \n res",
+	"{3, 1, 3}"},
+{"fsctCSPSet-ID106", "FCClearScalarProducts[]; \n CSP[r1,s1]=1; \n CSPE[r1,s1]=2; \n
+res={CSP[r1,s1],CSPE[r1,s1],CSPE[s1,r1],CartesianPair[CartesianMomentum[r1,D-4],CartesianMomentum[s1,D-4]]}; \n
+FCClearScalarProducts[]; \n res",
+	"{1, 2, 2, 2}"}
 });
 
 
@@ -1704,10 +1804,43 @@ D]}"},
 "FCClearScalarProducts[];CartesianMomentum[p,D-4]=ab;CSPE[p,p]=0; \
 tmp = {CartesianMomentum[p],CartesianMomentum[p,D-1],CartesianMomentum[p,D-\
 4]}; \n FCClearScalarProducts[]; \n tmp", "{CartesianMomentum[p], CartesianMomentum[p, -1 + D], 0}"},
-{"fcstScalarProductSet-ID312",
+{"fcstCartesianScalarProductSet-ID314",
 "FCClearScalarProducts[]; \n CSP[p] = s; \n CSP[P] = CSP[p]; \n tmp=(CSP[P] - CSP[p]); \n
 FCClearScalarProducts[]; tmp",
-"0"}
+"0"},
+{"fcstCartesianScalarProductSet-ID315",
+"FCClearScalarProducts[]; \n CSP[r1,r1]=0; \n CSP[r1,r1]=mm; \n
+res={CSP[r1,r1],CSP[r1],CartesianMomentum[r1]}; \n FCClearScalarProducts[]; \n res",
+	"{mm, mm, CartesianMomentum[r1]}"},
+{"fcstCartesianScalarProductSet-ID316",
+"FCClearScalarProducts[]; \n CSP[r1,r1]=0; \n CSP[r1,r1]=mm; \n
+res={CSP[r1,r1],CartesianMomentum[r1],CartesianMomentum[r1,D-1],CartesianMomentum[r1,D-4]}; \n
+FCClearScalarProducts[]; \n res",
+	"{mm, CartesianMomentum[r1], CartesianMomentum[r1, -1 + D], CartesianMomentum[r1, -4 + D]}"},
+{"fcstCartesianScalarProductSet-ID317",
+"FCClearScalarProducts[]; \n CSPD[r1,r1]=0; \n CSPD[r1,r1]=mm; \n
+res={CSPD[r1,r1],CartesianMomentum[r1,D-1],CartesianMomentum[r1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{mm, CartesianMomentum[r1, -1 + D], CartesianMomentum[r1]}"},
+{"fcstCartesianScalarProductSet-ID318",
+"FCClearScalarProducts[]; \n CSPE[r1,r1]=0; \n CSPE[r1,r1]=mm; \n
+res={CSPE[r1,r1],CartesianMomentum[r1,D-4],CartesianMomentum[r1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{mm, CartesianMomentum[r1, -4 + D], CartesianMomentum[r1]}"},
+{"fcstCartesianScalarProductSet-ID319",
+"FCClearScalarProducts[]; \n n0=Length[DownValues[CartesianMomentum]]; \n CSP[r1,r1]=0; \n
+CSP[r1,r1]=0; \n res=Length[DownValues[CartesianMomentum]]-n0; \n
+FCClearScalarProducts[]; \n res",
+	"3"},
+{"fcstCartesianScalarProductSet-ID320",
+"FCClearScalarProducts[]; \n CSPD[r1,r1]=0; \n CSP[r1,r1]=mm; \n
+res={CartesianMomentum[r1,D-1],CartesianMomentum[r1],CSP[r1,r1],CSPD[r1,r1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{0, CartesianMomentum[r1], mm, 0}"},
+{"fcstCartesianScalarProductSet-ID321",
+"FCClearScalarProducts[]; \n CSP[r1,r1]=mm; \n CSP[r1,r1]=0; \n
+res={CSP[r1,r1],CartesianMomentum[r1],CSP[r1]}; \n FCClearScalarProducts[]; \n res",
+	"{0, 0, 0}"}
 });
 
 Tests`Lorentz`fcstSetTemporalComponent = {
@@ -1718,7 +1851,25 @@ Tests`Lorentz`fcstSetTemporalComponent = {
 {"fcstSetTemporalComponent-ID3", "TC[p] = c; TemporalPair[TemporalMomentum[p], ExplicitLorentzIndex[0]]",
 "c"},
 {"fcstSetTemporalComponent-ID4", "FCClearScalarProducts[]; \n Head[TC[p]]",
-"TC"}
+"TC"},
+{"fcstSetTemporalComponent-ID5", "FCClearScalarProducts[]; \n TC[k1]=aa; \n TC[k1]=bb; \n
+res={TC[k1],TC[-k1],TemporalMomentum[k1]}; \n FCClearScalarProducts[]; \n res",
+"{bb, -bb, TemporalMomentum[k1]}"},
+{"fcstSetTemporalComponent-ID6", "FCClearScalarProducts[]; \n SetTemporalComponent[k1,aa]; \n
+SetTemporalComponent[k1,bb]; \n res={TC[k1],TC[-k1],TC[p1]}; \n
+FCClearScalarProducts[]; \n res",
+"{bb, -bb, TC[p1]}"},
+{"fcstSetTemporalComponent-ID7", "FCClearScalarProducts[]; \n n0=Length[DownValues[TC]]; \n
+TC[k1]=1; \n TC[k1]=2; \n TC[k1]=3; \n res=Length[DownValues[TC]]-n0; \n
+FCClearScalarProducts[]; \n res",
+"2"},
+{"fcstSetTemporalComponent-ID8", "FCClearScalarProducts[]; \n n0=Length[DownValues[TemporalPair]]; \n
+SetTemporalComponent[k1,1]; \n SetTemporalComponent[k1,2]; \n
+res=Length[DownValues[TemporalPair]]-n0; \n FCClearScalarProducts[]; \n res",
+"2"},
+{"fcstSetTemporalComponent-ID9", "FCClearScalarProducts[]; \n TC[k1+q1]=dd; \n
+res={TC[k1+q1],TC[q1+k1],TC[-k1-q1]}; \n FCClearScalarProducts[]; \n res",
+"{dd, dd, -dd}"}
 };
 
 
