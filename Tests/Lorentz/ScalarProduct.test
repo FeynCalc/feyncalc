@@ -765,7 +765,22 @@ FCClearScalarProducts[]; \n res",
 	"{zz, zz, -zz}"},
 {"fcstScalarProductSet-ID324","FCClearScalarProducts[]; \n SPLR[p1,q1]=zz; \n
 FCClearScalarProducts[]; \n SPLR[p1,q1]",
-	"SPLR[p1, q1, FCGV[\"n\"], FCGV[\"nb\"]]"}
+	"SPLR[p1, q1, FCGV[\"n\"], FCGV[\"nb\"]]"},
+{"fcstScalarProductSet-ID325","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n SP[p1,q1]=1; \n SP[p1,q1]=2; \n res={FCValuesSynchronizedQ[{ScalarProduct,Pair,SP,SPD,SPE,Momentum},DownValues], ParallelEvaluate[SP[p1,q1],DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {2, 2}}"},
+{"fcstScalarProductSet-ID326","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n SPD[p1,q1]=1; \n SPD[p1,q1]=2; \n res={FCValuesSynchronizedQ[{ScalarProduct,Pair,SP,SPD,SPE,Momentum},DownValues], ParallelEvaluate[SPD[p1,q1],DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {2, 2}}"},
+{"fcstScalarProductSet-ID327","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n SP[p1-q1]=0; \n SP[p1-q1]=ss; \n res={FCValuesSynchronizedQ[{ScalarProduct,Pair,SP,Momentum},DownValues], ParallelEvaluate[{SP[p1-q1],SP[q1-p1]},DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {{ss, ss}, {ss, ss}}}"},
+{"fcstScalarProductSet-ID328","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n SPLR[p1,q1]=1; \n SPLR[p1,q1]=2; \n res={FCValuesSynchronizedQ[{ScalarProduct,Pair,SPLR},DownValues], ParallelEvaluate[{SPLR[p1,q1],SPLR[-p1,q1]},DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {{2, -2}, {2, -2}}}"},
+{"fcstScalarProductSet-ID329","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n SPLRD[p1,q1]=1; \n SPLRD[p1,q1]=2; \n res={FCValuesSynchronizedQ[{ScalarProduct,Pair,SPLRD},DownValues], ParallelEvaluate[{SPLRD[p1,q1],SPLRD[-p1,q1]},DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {{2, -2}, {2, -2}}}"}
 });
 
 Tests`Lorentz`fsctSPSet = ({
@@ -1840,7 +1855,16 @@ FCClearScalarProducts[]; \n res",
 {"fcstCartesianScalarProductSet-ID321",
 "FCClearScalarProducts[]; \n CSP[r1,r1]=mm; \n CSP[r1,r1]=0; \n
 res={CSP[r1,r1],CartesianMomentum[r1],CSP[r1]}; \n FCClearScalarProducts[]; \n res",
-	"{0, 0, 0}"}
+	"{0, 0, 0}"},
+{"fcstCartesianScalarProductSet-ID322","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n CSP[r1,s1]=1; \n CSP[r1,s1]=2; \n res={FCValuesSynchronizedQ[{CartesianScalarProduct,CartesianPair,CSP,CSPD,CSPE,CartesianMomentum},DownValues], ParallelEvaluate[CSP[r1,s1],DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {2, 2}}"},
+{"fcstCartesianScalarProductSet-ID323","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n CSPD[r1,s1]=1; \n CSPD[r1,s1]=2; \n res={FCValuesSynchronizedQ[{CartesianScalarProduct,CartesianPair,CSP,CSPD,CSPE,CartesianMomentum},DownValues], ParallelEvaluate[CSPD[r1,s1],DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {2, 2}}"},
+{"fcstCartesianScalarProductSet-ID324","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n CSP[r1,r1]=0; \n CSP[r1,r1]=mm; \n res={FCValuesSynchronizedQ[{CartesianScalarProduct,CartesianPair,CSP,CartesianMomentum},DownValues], ParallelEvaluate[{CSP[r1,r1],CartesianMomentum[r1]},DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {{mm, CartesianMomentum[r1]}, {mm, CartesianMomentum[r1]}}}"}
 });
 
 Tests`Lorentz`fcstSetTemporalComponent = {
@@ -1869,7 +1893,10 @@ res=Length[DownValues[TemporalPair]]-n0; \n FCClearScalarProducts[]; \n res",
 "2"},
 {"fcstSetTemporalComponent-ID9", "FCClearScalarProducts[]; \n TC[k1+q1]=dd; \n
 res={TC[k1+q1],TC[q1+k1],TC[-k1-q1]}; \n FCClearScalarProducts[]; \n res",
-"{dd, dd, -dd}"}
+"{dd, dd, -dd}"},
+{"fcstSetTemporalComponent-ID10","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n SetTemporalComponent[k1,1]; \n SetTemporalComponent[k1,2]; \n res={FCValuesSynchronizedQ[{TemporalPair,TC},DownValues], ParallelEvaluate[{TC[k1],TC[-k1]},DistributedContexts->None]}; \n
+FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
+	"{True, {{2, -2}, {2, -2}}}"}
 };
 
 

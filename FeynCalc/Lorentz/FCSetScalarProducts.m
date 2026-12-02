@@ -41,7 +41,7 @@ Begin["`FCSetScalarProducts`Private`"]
 
 hold::usage="";
 tmp::usage="";
-fcssVerbise::usage="";
+fcssVerbose::usage="";
 
 SetAttributes[FCSetScalarProducts, HoldFirst];
 
@@ -55,25 +55,25 @@ FCSetScalarProducts[exprs_List, vals_List/; (!OptionQ[vals] || vals==={}), Optio
 	Block[{	lhsHeads, set, lhs, aux, check},
 
 			If [OptionValue[FCVerbose]===False,
-				fcssVerbise=$VeryVerbose,
+				fcssVerbose=$VeryVerbose,
 				If[MatchQ[OptionValue[FCVerbose], _Integer],
-					fcssVerbise=OptionValue[FCVerbose]
+					fcssVerbose=OptionValue[FCVerbose]
 				];
 			];
 
-			FCPrint[1, "FCSetScalarProducts: Entering with: ", StandardForm[HoldForm[exprs]], FCDoControl->fcssVerbise];
+			FCPrint[1, "FCSetScalarProducts: Entering with: ", StandardForm[HoldForm[exprs]], FCDoControl->fcssVerbose];
 
 			lhs = HoldForm[exprs] /. OptionValue[InitialSubstitutions] /. ruMaskHeads;
 
-			FCPrint[3, "FCSetScalarProducts: lhs: ", lhs, FCDoControl->fcssVerbise];
+			FCPrint[3, "FCSetScalarProducts: lhs: ", lhs, FCDoControl->fcssVerbose];
 
 			lhs = ReleaseHold[lhs];
 
-			FCPrint[3, "FCSetScalarProducts: lhs after ReleaseHold: ", lhs, FCDoControl->fcssVerbise];
+			FCPrint[3, "FCSetScalarProducts: lhs after ReleaseHold: ", lhs, FCDoControl->fcssVerbose];
 
 			lhsHeads = Head /@ lhs;
 
-			FCPrint[1, "FCSetScalarProducts: Heads on the lhs: ", lhsHeads, FCDoControl->fcssVerbise];
+			FCPrint[1, "FCSetScalarProducts: Heads on the lhs: ", lhsHeads, FCDoControl->fcssVerbose];
 			If[ !MatchQ[lhsHeads,{__hold}],
 				Message[FCSetScalarProducts::failmsg, "The left hand side contains quantities that cannot be assigned values to."];
 				Abort[]
@@ -95,11 +95,11 @@ ruMaskHeads = {
 };
 
 setKinematicVar[lhs_, rhs_] :=
-	With[{head = (Head[lhs] /. hold->Identity) , arg = lhs[[1]]}, (head[arg] = rhs; head[arg] = rhs)]/;
+	With[{head = (Head[lhs] /. hold->Identity) , arg = lhs[[1]]}, head[arg] = rhs]/;
 	Length[lhs] === 1 && Head[lhs]=!=List;
 
 setKinematicVar[lhs_, rhs_] :=
-	With[{head = (Head[lhs] /. hold->Identity), arg1 = lhs[[1]], arg2 = lhs[[2]]}, (head[arg1, arg2] = rhs; head[arg1, arg2] = rhs)] /;
+	With[{head = (Head[lhs] /. hold->Identity), arg1 = lhs[[1]], arg2 = lhs[[2]]}, head[arg1, arg2] = rhs] /;
 	Length[lhs] === 2  && Head[lhs]=!=List;
 
 

@@ -172,8 +172,8 @@ ScalarProduct/:
 
 			If[	$ParallelizeFeynCalc && OptionValue[ScalarProduct,{c},FCParallelize] && ($KernelID===0),
 				FCPrint[1,"ScalarProduct: Setting scalar product value on subkernels. ", FCDoControl->spVerbose];
-				With[{xxx=dims,yyy=z},
-					ParallelEvaluate[setScalarProduct[araw,braw, yyy, xxx, spVerbose];,DistributedContexts -> None]];
+				With[{xxx=dims,yyy=z,vvv=spVerbose},
+					ParallelEvaluate[setScalarProduct[araw,braw, yyy, xxx, vvv];,DistributedContexts -> None]];
 				FCPrint[1,"ScalarProduct: Done setting scalar product value on subkernels. ", FCDoControl->spVerbose]
 			];
 
@@ -193,11 +193,9 @@ ScalarProduct/:
 
 
 setScalarProduct[araw_,braw_,z_, dims_, spVerbose_]:=
-	Block[ {downv, pair,  ruleClearSP,ruleClearPair, a, b,
-			ruleClearFCESP,ruleClearFCESPD,ruleClearFCESPE,
+	Block[ {downv, pair, a, b,
 			spList, pairList, fceList, valsListOrig, valsList,
-			slot,setval,dummy, tuples, hp, pr, sp, entry,
-			ruleClearFCESPLR, ruleClearFCESPLRD},
+			slot,setval,dummy, tuples, hp, pr, sp, entry, splrList, splrdList},
 
 		{a,b} = Sort[{araw,braw}];
 		tuples = {	{(a/NumericalFactor[a]), Expand[(a/NumericalFactor[a])], Expand[-(a/NumericalFactor[a])]},
@@ -224,6 +222,10 @@ setScalarProduct[araw_,braw_,z_, dims_, spVerbose_]:=
 
 		fceList = Flatten[Outer[HoldPattern[pair[#1, #2]] &, Sequence@@tuples]];
 
+		(*	Left-hand sides for SPLR and SPLRD. If an entry remains unevaluated, the vectors are not of the corresponding type	*)
+		splrList = fceList /. Verbatim[HoldPattern][pair[x_, y_]] :> splr[x, y];
+		splrdList = fceList /. Verbatim[HoldPattern][pair[x_, y_]] :> splrd[x, y];
+
 		FCPrint[2,"ScalarProduct: spList: ", spList, FCDoControl->spVerbose];
 
 		FCPrint[2,"ScalarProduct: pairList: ", pairList, FCDoControl->spVerbose];
@@ -239,86 +241,55 @@ setScalarProduct[araw_,braw_,z_, dims_, spVerbose_]:=
 			Abort[]
 		];
 
-		(* Rules for removing previous DownValues *)
-		ruleClearSP = DeleteDuplicates[Flatten[Map[(Flatten[Outer[dummy[HoldPattern[sp[#1, #2, Rule[Dimension, slot]]],
-			pair[#1, #2, Rule[Dimension, slot]]] &, Sequence@@tuples]] /. slot -> Slot[1]) &, dims] /.
-			pair -> ScalarProduct /. dummy -> RuleDelayed /.sp[j__,Dimension->4]->sp[j]/.sp->ScalarProduct]];
-
-		ruleClearPair =	DeleteDuplicates[Flatten[Map[(Flatten[Outer[dummy[hp[pr[Momentum[#1, slot], Momentum[#2, slot]]],
-			pair[#1, #2, Rule[Dimension, slot]]] &, Sequence@@tuples]] /. slot -> Slot[1]) &, dims] /.
-			pair -> ScalarProduct /. dummy -> RuleDelayed]] /. hp->HoldPattern /. pr->Pair;
-
-		If[	FreeQ[tuples,LightConePerpendicularComponent],
-			ruleClearFCESP = DeleteDuplicates[Flatten[Outer[dummy[HoldPattern[SP[#1,#2]],
-				pair[#1, #2, Rule[Dimension, 4]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-				pair -> ScalarProduct /. dummy -> RuleDelayed]];
-
-			ruleClearFCESPD = DeleteDuplicates[Flatten[Outer[dummy[HoldPattern[SPD[#1,#2]],
-				pair[#1, #2, Rule[Dimension, D]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-				pair -> ScalarProduct /. dummy -> RuleDelayed]];
-
-			ruleClearFCESPE = DeleteDuplicates[Flatten[Outer[dummy[HoldPattern[SPE[#1,#2]],
-				pair[#1, #2, Rule[Dimension, D-4]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-				pair -> ScalarProduct /. dummy -> RuleDelayed]],
-
-			ruleClearFCESPLR = DeleteDuplicates[Flatten[Outer[dummy[holdPattern[splr[#1,#2]],
-				pair[#1, #2, Rule[Dimension, 4]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-				pair -> ScalarProduct /. dummy -> RuleDelayed /. holdPattern->HoldPattern]];
-
-			ruleClearFCESPLRD = DeleteDuplicates[Flatten[Outer[dummy[HoldPattern[splrd[#1,#2]],
-				pair[#1, #2, Rule[Dimension, D]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-				pair -> ScalarProduct /. dummy -> RuleDelayed /. holdPattern->HoldPattern]]
-
-		];
 			(*	Check if ScalarProduct's have already been set to something. If yes,
 			remove existing value. Notice that say (p-q)^2 and (q-p)^2 are the same but
 			treated as different by Mathematica, so that we need to account for these cases	*)
-		If[	(spList/.HoldPattern->Identity/.Pair->pair) =!= pairList/.HoldPattern->Identity,
+		If[	(spList/.HoldPattern->Identity/.Pair->pair) =!= (pairList/.HoldPattern->Identity),
 
-			FCPrint[1,"ScalarProduct: Removing old values for scalar product of ", {a,b}, " and it variations ", FCDoControl->spVerbose];
+			FCPrint[1,"ScalarProduct: Removing old values for scalar product of ", {a,b}, " and its variations ", FCDoControl->spVerbose];
 			(*	 for ScalarProduct	*)
 			downv = DownValues[ScalarProduct];
-			downv = Complement[downv,ruleClearSP];
+			downv = removeDownValues[downv,spList];
 			DownValues[ScalarProduct] = downv;
 
 			(*	 for Pair	*)
 			downv = DownValues[Pair];
-			downv = Complement[downv,ruleClearPair];
+			downv = removeDownValues[downv,pairList/.pair->Pair];
 			DownValues[Pair] = downv;
 
 			If[	FreeQ[tuples,LightConePerpendicularComponent],
 				(*	 for SP	*)
 				If[	!FreeQ[dims,4],
 					downv = DownValues[SP];
-					downv = Complement[downv,ruleClearFCESP];
+					downv = removeDownValues[downv,fceList/.pair->SP];
 					DownValues[SP] = downv
 				];
 
 				(*	 for SPD	*)
 				If[	!FreeQ[dims,D],
 					downv = DownValues[SPD];
-					downv = Complement[downv,ruleClearFCESPD];
+					downv = removeDownValues[downv,fceList/.pair->SPD];
 					DownValues[SPD] = downv;
 				];
 
 				(*	 for SPE	*)
 				downv = DownValues[SPE];
 				If[	!FreeQ[dims,D-4],
-					downv = Complement[downv,ruleClearFCESPE];
+					downv = removeDownValues[downv,fceList/.pair->SPE];
 					DownValues[SPE] = downv;
 				],
 
 				(*	 for SPLR	*)
-				If[	!FreeQ[dims,4],
+				If[	!FreeQ[dims,4] && FreeQ[splrList,splr],
 					downv = DownValues[SPLR];
-					downv = Complement[downv,ruleClearFCESPLR];
+					downv = removeDownValues[downv,splrList];
 					DownValues[SPLR] = downv
 				];
 
-				(*	 for SPD	*)
-				If[	!FreeQ[dims,D],
+				(*	 for SPLRD	*)
+				If[	!FreeQ[dims,D] && FreeQ[splrdList,splrd],
 					downv = DownValues[SPLRD];
-					downv = Complement[downv,ruleClearFCESPLRD];
+					downv = removeDownValues[downv,splrdList];
 					DownValues[SPLRD] = downv;
 				]
 			];
@@ -356,15 +327,13 @@ setScalarProduct[araw_,braw_,z_, dims_, spVerbose_]:=
 			],
 
 			FCPrint[1,"ScalarProduct: Setting DownValues for SPLR", FCDoControl->spVerbose];
-			If[	MemberQ[dims,4],
-				DownValues[SPLR]=Join[DeleteDuplicates[Thread[dummy[fceList/.pair->splr,valsListOrig]]]/.HoldPattern->holdPattern/.
-					holdPattern->HoldPattern/.dummy->RuleDelayed,DownValues[SPLR]]
+			If[	MemberQ[dims,4] && FreeQ[splrList,splr],
+				DownValues[SPLR]=Join[DeleteDuplicates[Thread[dummy[splrList,valsListOrig]]]/.dummy->RuleDelayed,DownValues[SPLR]]
 			];
 
 			FCPrint[1,"ScalarProduct: Setting DownValues for SPLRD", FCDoControl->spVerbose];
-			If[	MemberQ[dims,D],
-				DownValues[SPLRD]=Join[DeleteDuplicates[Thread[dummy[fceList/.pair->splrd,valsListOrig]]]/.HoldPattern->holdPattern/.
-					holdPattern->HoldPattern/.dummy->RuleDelayed,DownValues[SPLRD]]
+			If[	MemberQ[dims,D] && FreeQ[splrdList,splrd],
+				DownValues[SPLRD]=Join[DeleteDuplicates[Thread[dummy[splrdList,valsListOrig]]]/.dummy->RuleDelayed,DownValues[SPLRD]]
 			]
 		];
 
@@ -396,10 +365,10 @@ CartesianScalarProduct/:
 				];
 			];
 
-			If[	$ParallelizeFeynCalc && OptionValue[CartesianScalarProduct,{c},FCParallelize],
+			If[	$ParallelizeFeynCalc && OptionValue[CartesianScalarProduct,{c},FCParallelize] && ($KernelID===0),
 				FCPrint[1,"CartesianScalarProduct: Setting Cartesian scalar product value on subkernels. ", FCDoControl->cspVerbose];
-				With[{xxx=dims,yyy=z},
-					ParallelEvaluate[setCartesianScalarProduct[araw,braw, yyy, xxx, cspVerbose];,DistributedContexts -> None]];
+				With[{xxx=dims,yyy=z,vvv=cspVerbose},
+					ParallelEvaluate[setCartesianScalarProduct[araw,braw, yyy, xxx, vvv];,DistributedContexts -> None]];
 				FCPrint[1,"CartesianScalarProduct: Done setting Cartesian scalar product value on subkernels. ", FCDoControl->cspVerbose]
 			];
 
@@ -411,11 +380,10 @@ CartesianScalarProduct/:
 		]/; araw=!=0 && braw=!=0 && FCPatternFreeQ[{araw,braw}];
 
 setCartesianScalarProduct[araw_,braw_,z_, dims_, cspVerbose_]:=
-	Block[{downv, cpair,  ruleClearCSP,ruleClearCartesianPair, a,b,
-			ruleClearFCECSP,ruleClearFCECSPD,ruleClearFCECSPE,
+	Block[{downv, cpair, a,b,
 			cspList, cpairList, fceList, valsListOrig, valsList,
 			slot, setval,dummy, tuples, hp, cpr, csp, entry,
-			ruleClearCartesianMomentum, cmomList},
+			cmomList},
 
 		{a,b} = Sort[{araw,braw}];
 		tuples = {	{(a/NumericalFactor[a]), Expand[(a/NumericalFactor[a])], Expand[-(a/NumericalFactor[a])]},
@@ -429,6 +397,17 @@ setCartesianScalarProduct[araw_,braw_,z_, dims_, cspVerbose_]:=
 			Abort[]
 		];
 
+		cmomList = DeleteDuplicates[Flatten[Map[Map[dummy[hp[cm[#, slot]], 0] &, tuples[[1]]] /. slot -> Slot[1] &, dims]]] /.
+			cm[x_,3]:> cm[x] /. hp->HoldPattern;
+
+		(*	If a^2 was previously set to 0, the corresponding CartesianMomentum[a]=0 must be removed
+			before the lists below are built. It is set again later on, if the new value of a^2 is also 0 *)
+		If[	a===b,
+			downv = DownValues[CartesianMomentum];
+			downv = removeDownValues[downv,cmomList[[All,1]]/.cm->CartesianMomentum];
+			DownValues[CartesianMomentum] = downv;
+		];
+
 		cspList = Flatten[Map[(Flatten[Outer[HoldPattern[csp[#1,#2,dummy[Dimension,slot]]]&,
 			Sequence@@tuples]]/.slot->Slot[1])&,dims]/.dummy->Rule]/.csp[j__,Dimension->3]:>csp[j]/.csp->CartesianScalarProduct;
 
@@ -437,9 +416,6 @@ setCartesianScalarProduct[araw_,braw_,z_, dims_, cspVerbose_]:=
 
 		fceList = Flatten[Outer[HoldPattern[cpair[#1, #2]] &, Sequence@@tuples]];
 
-		cmomList = DeleteDuplicates[Flatten[Map[Map[dummy[hp[cm[#, slot]], 0] &, tuples[[1]]] /. slot -> Slot[1] &, dims]]] /.
-			cm[x_,3]:> cm[x] /. hp->HoldPattern;
-
 		valsList = Flatten[Table[valsListOrig, {i, 1,Length[dims]}]];
 
 		If[Length[cspList]=!=Length[cpairList] || Length[cspList]=!=Length[valsList],
@@ -447,79 +423,41 @@ setCartesianScalarProduct[araw_,braw_,z_, dims_, cspVerbose_]:=
 			Abort[]
 		];
 
-		(* Rules for removing previous DownValues *)
-		ruleClearCSP = DeleteDuplicates[Flatten[Map[(Flatten[Outer[dummy[HoldPattern[csp[#1, #2, Rule[Dimension, slot]]],
-			cpair[#1, #2, Rule[Dimension, slot]]] &, Sequence@@tuples]] /. slot -> Slot[1]) &, dims] /.
-			cpair -> CartesianScalarProduct /. dummy -> RuleDelayed /.csp[j__,Dimension->3]:>csp[j]/.csp->CartesianScalarProduct]];
-
-		ruleClearCartesianPair =	DeleteDuplicates[Flatten[Map[(Flatten[Outer[dummy[hp[cpr[CartesianMomentum[#1, slot], CartesianMomentum[#2, slot]]],
-			cpair[#1, #2, Rule[Dimension, slot]]] &, Sequence@@tuples]] /. slot -> Slot[1]) &, dims] /.
-			cpair -> CartesianScalarProduct /. dummy -> RuleDelayed]] /. hp->HoldPattern /. cpr->CartesianPair;
-
-		(*For a^2 = 0 we need to set CartesianMomentum[a]=0 as well! *)
-
-		If[setval===0 && a===b,
-			ruleClearCartesianMomentum = DeleteDuplicates[
-			Flatten[Map[(Flatten[Outer[dummy[hp[cm[#1, slot]], CartesianMomentum[#1, slot]] &, Sequence @@ tuples]] /. slot -> Slot[1]) &, dims] /.
-			cpair -> CartesianScalarProduct /. dummy -> RuleDelayed]]/. cm[x_,3]:> cm[x] /. hp -> HoldPattern /. cm -> CartesianMomentum;
-		];
-
-		ruleClearFCECSP = DeleteDuplicates[Flatten[Outer[dummy[HoldPattern[CSP[#1,#2]],
-			cpair[#1, #2, Rule[Dimension, 3]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-			cpair -> CartesianScalarProduct /. dummy -> RuleDelayed]];
-
-		ruleClearFCECSPD = DeleteDuplicates[Flatten[Outer[dummy[HoldPattern[CSPD[#1,#2]],
-			cpair[#1, #2, Rule[Dimension, D-1]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-			cpair -> CartesianScalarProduct /. dummy -> RuleDelayed]];
-
-		ruleClearFCECSPE = DeleteDuplicates[Flatten[Outer[dummy[HoldPattern[CSPE[#1,#2]],
-			cpair[#1, #2, Rule[Dimension, D-4]]] &, Sequence@@tuples] /. slot -> Slot[1] /.
-			cpair -> CartesianScalarProduct /. dummy -> RuleDelayed]];
-
 			(*	Check if CartesianScalarProduct's have already been set to something. If yes,
 			remove existing value. Notice that say (p-q)^2 and (q-p)^2 are the same but
 			treated as different by Mathematica, so that we need to account for these cases	*)
-		If[	(cspList/.HoldPattern->Identity/.CartesianPair->cpair) =!= cpairList/.HoldPattern->Identity,
+		If[	(cspList/.HoldPattern->Identity/.CartesianPair->cpair) =!= (cpairList/.HoldPattern->Identity),
 
-			FCPrint[1,"CartesianScalarProduct: Removing old values for Cartesian scalar product of ", {a,b}, " and it variations ", FCDoControl->cspVerbose];
+			FCPrint[1,"CartesianScalarProduct: Removing old values for Cartesian scalar product of ", {a,b}, " and its variations ", FCDoControl->cspVerbose];
 			(*	 for CartesianScalarProduct	*)
 			downv = DownValues[CartesianScalarProduct];
-			downv = Complement[downv,ruleClearCSP];
+			downv = removeDownValues[downv,cspList];
 			DownValues[CartesianScalarProduct] = downv;
 
 			(*	 for CartesianPair	*)
 			downv = DownValues[CartesianPair];
-			downv = Complement[downv,ruleClearCartesianPair];
+			downv = removeDownValues[downv,cpairList/.cpair->CartesianPair];
 			DownValues[CartesianPair] = downv;
 
 			(*	 for CSP	*)
 			If[	!FreeQ[dims,3],
 				downv = DownValues[CSP];
-				downv = Complement[downv,ruleClearFCECSP];
+				downv = removeDownValues[downv,fceList/.cpair->CSP];
 				DownValues[CSP] = downv
 			];
 
 			(*	 for CSPD	*)
 			If[	!FreeQ[dims,D-1],
 				downv = DownValues[CSPD];
-				downv = Complement[downv,ruleClearFCECSPD];
+				downv = removeDownValues[downv,fceList/.cpair->CSPD];
 				DownValues[CSPD] = downv;
 			];
 
 			(*	 for CSPE	*)
 			downv = DownValues[CSPE];
 			If[	!FreeQ[dims,D-4],
-				downv = Complement[downv,ruleClearFCECSPE];
+				downv = removeDownValues[downv,fceList/.cpair->CSPE];
 				DownValues[CSPE] = downv;
-			];
-
-			(*	 for CartesianMomentum	*)
-
-			(*For a^2 = 0 we need to set CartesianMomentum[a]=0 as well! *)
-			If[setval===0 && a===b,
-				downv = DownValues[CartesianMomentum];
-				downv = Complement[downv,ruleClearCartesianMomentum];
-				DownValues[CartesianMomentum] = downv;
 			];
 
 			FCPrint[3,"CartesianScalarProduct: Downvalues for CartesianScalarProduct after removal ", DownValues[CartesianScalarProduct], FCDoControl->cspVerbose];
@@ -583,11 +521,11 @@ SetTemporalComponent[araw_, z_, OptionsPattern[]]:=
 				];
 		];
 
-		If[	$ParallelizeFeynCalc && OptionValue[FCParallelize],
+		If[	$ParallelizeFeynCalc && OptionValue[FCParallelize] && ($KernelID===0),
 				FCPrint[1,"SetTemporalComponent: Setting temporal component value on subkernels. ", FCDoControl->stcVerbose];
-				With[{yyy=z},
-					ParallelEvaluate[auxSetTemporalComponent[araw, yyy, stcVerbose];,DistributedContexts -> None]];
-				FCPrint[1,"SetTemporalComponent: Done setting temporal component value value on subkernels. ", FCDoControl->stcVerbose]
+				With[{yyy=z,vvv=stcVerbose},
+					ParallelEvaluate[auxSetTemporalComponent[araw, yyy, vvv];,DistributedContexts -> None]];
+				FCPrint[1,"SetTemporalComponent: Done setting temporal component value on subkernels. ", FCDoControl->stcVerbose]
 		];
 
 		FCPrint[1,"SetTemporalComponent: Setting temporal component value on the main kernel. ", FCDoControl->stcVerbose];
@@ -599,7 +537,7 @@ SetTemporalComponent[araw_, z_, OptionsPattern[]]:=
 
 
 auxSetTemporalComponent[araw_, z_, stcVerbose_]:=
-	Block[ {downv, a, ruleClearTV, ruleClearTemporalPair,
+	Block[ {downv, a,
 			tPairList, fceList, valsListOrig, valsList,
 			setval, dummy, tuples},
 
@@ -612,25 +550,21 @@ auxSetTemporalComponent[araw_, z_, stcVerbose_]:=
 		fceList = Flatten[Map[HoldPattern[TC[#]] &,tuples]];
 		valsList = valsListOrig;
 
-		(* Rules for removing previous DownValues *)
-		ruleClearTV = Thread[dummy[fceList, fceList/.HoldPattern->Identity]]/.dummy->RuleDelayed;
-		ruleClearTemporalPair = Thread[dummy[tPairList, tPairList/.HoldPattern->Identity]]/.dummy->RuleDelayed;
-
-		(*	Check if temporal componeents have already been set to something. If yes,
+		(*	Check if temporal components have already been set to something. If yes,
 		remove existing value.	*)
 		If[	Head[TemporalPair[ExplicitLorentzIndex[0],TemporalMomentum[a]]]=!=TemporalPair,
 
-			FCPrint[1,"SetTemporalComponent: Removing old values for and its variations"];
+			FCPrint[1,"SetTemporalComponent: Removing old values for the temporal component and its variations", FCDoControl->stcVerbose];
 
 			(*	 for TemporalPair	*)
 			downv = DownValues[TemporalPair];
-			downv = Complement[downv,ruleClearTemporalPair];
+			downv = removeDownValues[downv,tPairList];
 			DownValues[TemporalPair] = downv;
 
 			(*	 for TC	*)
 
 			downv = DownValues[TC];
-			downv = Complement[downv,ruleClearTV];
+			downv = removeDownValues[downv,fceList];
 			DownValues[TC] = downv;
 
 			FCPrint[3,"SetTemporalComponent: Downvalues for TemporalPair after removal ", DownValues[TemporalPair], FCDoControl->stcVerbose];
@@ -638,10 +572,10 @@ auxSetTemporalComponent[araw_, z_, stcVerbose_]:=
 		];
 
 		FCPrint[1,"SetTemporalComponent: Setting DownValues for TemporalPair", FCDoControl->stcVerbose];
-		DownValues[TemporalPair] = Join[Thread[dummy[tPairList, valsList]]/.dummy->RuleDelayed,DownValues[TemporalPair]];
+		DownValues[TemporalPair] = Join[DeleteDuplicates[Thread[dummy[tPairList, valsList]]]/.dummy->RuleDelayed,DownValues[TemporalPair]];
 
 		FCPrint[1,"SetTemporalComponent: Setting DownValues for TC", FCDoControl->stcVerbose];
-		DownValues[TC] = Join[Thread[dummy[fceList, valsList]]/.dummy->RuleDelayed,DownValues[TC]];
+		DownValues[TC] = Join[DeleteDuplicates[Thread[dummy[fceList, valsList]]]/.dummy->RuleDelayed,DownValues[TC]];
 
 		(* Last but not least, add the set scalar product to our list*)
 		FCPrint[1,"SetTemporalComponent: Adding TemporalMomentum to the list of set scalar products", FCDoControl->stcVerbose];
@@ -659,13 +593,14 @@ auxSetTemporalComponent[araw_, z_, stcVerbose_]:=
 
 	];
 
+(*	Unevaluated left-hand sides SPLR[x,y,n,nb] and SPLRD[x,y,n,nb] with x and y in the canonical order of SPLR and SPLRD	*)
 splr[c1_. LightConePerpendicularComponent[Momentum[a_], Momentum[n_],
 Momentum[nb_]],	c2_. LightConePerpendicularComponent[Momentum[b_], Momentum[n_], Momentum[nb_]]]:=
-	SPLR[c1 a, c2 b,n,nb];
+	With[{x = c1 a, y = c2 b}, If[OrderedQ[{x, y}], HoldPattern[SPLR[x, y, n, nb]], HoldPattern[SPLR[y, x, n, nb]]]];
 
 splrd[c1_. LightConePerpendicularComponent[Momentum[a_,D], Momentum[n_,D],
 Momentum[nb_,D]],	c2_. LightConePerpendicularComponent[Momentum[b_,D], Momentum[n_,D], Momentum[nb_,D]]]:=
-	SPLRD[c1 a, c2 b,n,nb];
+	With[{x = c1 a, y = c2 b}, If[OrderedQ[{x, y}], HoldPattern[SPLRD[x, y, n, nb]], HoldPattern[SPLRD[y, x, n, nb]]]];
 
 initialScalarProductDownValues 			= DownValues[ScalarProduct];
 initialScalarProductUpValues 			= UpValues[ScalarProduct];
@@ -673,6 +608,10 @@ initialCartesianScalarProductDownValues = DownValues[CartesianScalarProduct];
 initialCartesianScalarProductUpValues 	= UpValues[CartesianScalarProduct];
 
 Protect[SetTemporalComponent];
+
+(*	Remove all DownValues whose left-hand side coincides verbatim with one of the given ones	*)
+removeDownValues[downv_List, lhs_List] :=
+	DeleteCases[downv, RuleDelayed[Alternatives @@ (Verbatim /@ lhs), _]];
 
 FCPrint[1,"ScalarProduct.m loaded."];
 End[]
