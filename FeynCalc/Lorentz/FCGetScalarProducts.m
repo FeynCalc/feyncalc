@@ -51,7 +51,7 @@ FCGetScalarProducts[{moms__}, OptionsPattern[]] :=
 		cspRules = Map[ruleDelayed[List[CartesianMomentum[pattern[mom1,Blank[]],BlankNullSequence[]],
 			CartesianMomentum[pattern[mom2,Blank[]], BlankNullSequence[]]],Hold[CartesianPair][CartesianMomentum[mom1,#],CartesianMomentum[mom2,#]]]&,
 			optSetDimensions] /. pattern->Pattern /. ruleDelayed->RuleDelayed /. {
-				CartesianMomentum[x_,_Symbol] -> CartesianMomentum[x,_Symbol - 1],
+				CartesianMomentum[x_,d_Symbol] :> CartesianMomentum[x,d - 1],
 				CartesianMomentum[x_,4] -> CartesianMomentum[x,3]
 			};
 
