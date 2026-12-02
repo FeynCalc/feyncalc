@@ -55,7 +55,8 @@ FCGetScalarProducts[{moms__}, OptionsPattern[]] :=
 				CartesianMomentum[x_,4] -> CartesianMomentum[x,3]
 			};
 
-		res = Flatten[SelectNotFree[Map[(spList/.#)&, Join[spRules,cspRules]],{Hold[Pair],Hold[CartesianPair]}]];
+		(*	Only entries that match one of the rules are kept, so that Lorentz and Cartesian entries do not leak into each other	*)
+		res = Flatten[Map[Cases[spList,#]&, Join[spRules,cspRules]]];
 
 		res = Select[res,!MemberQ[{Pair,CartesianPair},Head[FRH[#]]]&];
 
