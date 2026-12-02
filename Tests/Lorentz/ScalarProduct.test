@@ -780,7 +780,28 @@ FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
 	"{True, {{2, -2}, {2, -2}}}"},
 {"fcstScalarProductSet-ID329","$ParallelizeFeynCalc = True; \n FCClearScalarProducts[]; \n SPLRD[p1,q1]=1; \n SPLRD[p1,q1]=2; \n res={FCValuesSynchronizedQ[{ScalarProduct,Pair,SPLRD},DownValues], ParallelEvaluate[{SPLRD[p1,q1],SPLRD[-p1,q1]},DistributedContexts->None]}; \n
 FCClearScalarProducts[]; \n $ParallelizeFeynCalc = False; \n res",
-	"{True, {{2, -2}, {2, -2}}}"}
+	"{True, {{2, -2}, {2, -2}}}"},
+{"fcstScalarProductSet-ID330","FCClearScalarProducts[]; \n SPD[p1,q1]=1; \n SPE[p1,q1]=3; \n res={SPD[p1,q1],SPE[p1,q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{1, 3}"},
+{"fcstScalarProductSet-ID331","FCClearScalarProducts[]; \n SPD[p1]=mm; \n SPE[p1]=ee; \n res={SPD[p1],SPE[p1],SPD[-p1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{mm, ee, mm}"},
+{"fcstScalarProductSet-ID332","FCClearScalarProducts[]; \n SPD[p1,q1]=1; \n ScalarProduct[p1,q1,SetDimensions->{D-4}]=3; \n res={SPD[p1,q1],SPE[p1,q1]}; \n
+FCClearScalarProducts[]; \n res",
+	"{1, 3}"},
+{"fcstScalarProductSet-ID333","FCClearScalarProducts[]; \n SPLRD[p1,q1]=x1; \n res=$ScalarProducts; \n
+FCClearScalarProducts[]; \n res",
+	"{{LightConePerpendicularComponent[Momentum[p1], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]], LightConePerpendicularComponent[Momentum[q1], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]]}}"},
+{"fcstScalarProductSet-ID334","FCClearScalarProducts[]; \n SPLRD[p1,q1,n,nb]=x1; \n res=$ScalarProducts; \n
+FCClearScalarProducts[]; \n res",
+	"{{LightConePerpendicularComponent[Momentum[p1], Momentum[n], Momentum[nb]], LightConePerpendicularComponent[Momentum[q1], Momentum[n], Momentum[nb]]}}"},
+{"fcstScalarProductSet-ID335","FCClearScalarProducts[]; \n SPLR[p1,q1]=x1; \n SPLRD[p1,q1]=x2; \n res=$ScalarProducts; \n
+FCClearScalarProducts[]; \n res",
+	"{{LightConePerpendicularComponent[Momentum[p1], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]], LightConePerpendicularComponent[Momentum[q1], Momentum[FCGV[\"n\"]], Momentum[FCGV[\"nb\"]]]}}"},
+{"fcstScalarProductSet-ID336","FCClearScalarProducts[]; \n SPLRD[p1,q1]=x1; \n res=FreeQ[$ScalarProducts,D]; \n
+FCClearScalarProducts[]; \n res",
+	"True"}
 });
 
 Tests`Lorentz`fsctSPSet = ({

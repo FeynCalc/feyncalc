@@ -183,7 +183,7 @@ ScalarProduct/:
 
 			(* If we are in the parallel mode and on the master kernel, need to check whether these values have already been set on subkernels*)
 			If[$ParallelizeFeynCalc && ($KernelID===0),
-			If[!FCScalarProductsSynchronizedQ[FCVerbose->3],
+			If[!FCScalarProductsSynchronizedQ[],
 				Message[ScalarProduct::notsync]
 			]
 			];
@@ -266,7 +266,7 @@ setScalarProduct[araw_,braw_,z_, dims_, spVerbose_]:=
 				];
 
 				(*	 for SPD	*)
-				If[	!FreeQ[dims,D],
+				If[	MemberQ[dims,D],
 					downv = DownValues[SPD];
 					downv = removeDownValues[downv,fceList/.pair->SPD];
 					DownValues[SPD] = downv;
@@ -287,7 +287,7 @@ setScalarProduct[araw_,braw_,z_, dims_, spVerbose_]:=
 				];
 
 				(*	 for SPLRD	*)
-				If[	!FreeQ[dims,D] && FreeQ[splrdList,splrd],
+				If[	MemberQ[dims,D] && FreeQ[splrdList,splrd],
 					downv = DownValues[SPLRD];
 					downv = removeDownValues[downv,splrdList];
 					DownValues[SPLRD] = downv;
@@ -339,7 +339,8 @@ setScalarProduct[araw_,braw_,z_, dims_, spVerbose_]:=
 
 		(* Last but not least, add the set scalar product to our list*)
 		FCPrint[1,"ScalarProduct: Adding vectors to the list of set scalar products", FCDoControl->spVerbose];
-		entry= Sort[{Momentum[araw],Momentum[braw]}];
+		(*	For light-cone perpendicular components, store the dimensionless vectors as for SP and SPD	*)
+		entry= Sort[Map[If[FreeQ[#,LightConePerpendicularComponent], Momentum[#], # /. Momentum[m_, _] :> Momentum[m]]&, {araw,braw}]];
 		If[	!MemberQ[$ScalarProducts,entry],
 			AppendTo[$ScalarProducts,entry]
 		];
