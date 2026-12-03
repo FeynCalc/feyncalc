@@ -337,6 +337,10 @@ EndPackage[];
 
 (*	Save the data type values after loading FeynCalc and the add-ons, so that FCClearDataTypes can restore them	*)
 FeynCalc`Package`initialDataTypeDownValues = DownValues[FeynCalc`DataType];
+FeynCalc`Package`initialNonComm = FeynCalc`$NonComm;
+FeynCalc`Package`initialFCTensorList = FeynCalc`$FCTensorList;
+FeynCalc`Package`initialNonCommQDownValues = DownValues[FeynCalc`NonCommQ];
+FeynCalc`Package`initialNonCommFreeQDownValues = DownValues[FeynCalc`NonCommFreeQ];
 
 If[ FeynCalc`Private`AddToTheContextPath=!={} && ListQ[FeynCalc`Private`AddToTheContextPath],
 	$ContextPath = Join[FeynCalc`Private`AddToTheContextPath,$ContextPath]

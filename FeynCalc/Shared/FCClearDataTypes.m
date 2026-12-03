@@ -50,12 +50,21 @@ FCClearDataTypes[OptionsPattern[]] :=
 				FCPrint[1,"FCClearDataTypes: Clearing DataType values on subkernels.", FCDoControl->fccspVerbose];
 				ParallelEvaluate[(
 					DownValues[DataType] = FeynCalc`Package`initialDataTypeDownValues;
+					$NonComm = FeynCalc`Package`initialNonComm;
+					$FCTensorList = FeynCalc`Package`initialFCTensorList;
+					DownValues[NonCommQ] = FeynCalc`Package`initialNonCommQDownValues;
+					DownValues[NonCommFreeQ] = FeynCalc`Package`initialNonCommFreeQDownValues;
 					);,	DistributedContexts -> None]
 		];
 
 		FCPrint[1,"FCClearDataTypes: Clearing DataType values on the master kernel.", FCDoControl->fccspVerbose];
 
 		DownValues[DataType] = FeynCalc`Package`initialDataTypeDownValues;
+		(*	DataType[x, NonCommutative] and DataType[x, FCTensor] also change $NonComm, $FCTensorList and the memoized values of NonCommQ and NonCommFreeQ	*)
+		$NonComm = FeynCalc`Package`initialNonComm;
+		$FCTensorList = FeynCalc`Package`initialFCTensorList;
+		DownValues[NonCommQ] = FeynCalc`Package`initialNonCommQDownValues;
+		DownValues[NonCommFreeQ] = FeynCalc`Package`initialNonCommFreeQDownValues;
 		FCPrint[1,"FCClearDataTypes: Done clearing DataType values on the master kernel.", FCDoControl->fccspVerbose];
 	];
 
