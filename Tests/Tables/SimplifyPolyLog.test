@@ -494,6 +494,6 @@ Sqrt[1-x]-Sqrt[-x])/Sqrt[-x]])/.x\[Rule]0.3]//Chop", "0"},
 1/6 Log[1 - x]^3 Log[x] - Log[1 - x] PolyLog[3, x] -
 PolyLog[4, 1 - x] + PolyLog[4, x] + PolyLog[4, x/(-1 + x)] +
 Log[1 - x] Zeta[3]"},
-{"fcstSimplifyPolyLog-ID157",
+{"fcstSimplifyPolyLog-ID158",
 "SimplifyPolyLog[PolyLog[4, 4, x]]", "Nielsen[4, 4, x]"}
 })
