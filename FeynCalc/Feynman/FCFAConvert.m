@@ -57,6 +57,15 @@ FCFAConvert::sumOverWarn =
 This may lead to a loss of overall factors multiplying some of your diagrams. \
 Please make sure that this is really what you want.";
 
+FCFAConvert::sumOverMixedWarn =
+"You are omitting SumOver objects whose summation index is present only in some \
+of the terms of a diagram. In the terms without this index the summation \
+produces a nontrivial factor (e.g. the number of colors) that will be lost, \
+while in the other terms the index is summed over implicitly. Replacing such \
+SumOver objects by the index range is also incorrect. Such diagrams usually \
+originate from four-fermion vertices with several color structures. Please \
+treat these SumOver objects term by term.";
+
 FCFAConvert::indexSumWarn =
 "The diagrams contain some explicit summations denoted with IndexSum that \
 might become obscured during the convertion. The removal of IndexSum symbols \
@@ -103,7 +112,7 @@ FCFAConvert[(FeynArts`FAFeynAmpList)[infos__][diags___], OptionsPattern[]] :=
 				repRulePolVectors,inMoms,outMoms,liNames,polVecs,loopMoms,dim,
 				sunNames, sunfNames, repRuleSUNIndices, repRuleSUNFIndices,
 				prefactor, inFAMoms, outFAMoms, loopFAMoms, lorentzIndices,
-				sunIndices, sunfIndices, sumOverInds, check, optDropSumOver},
+				sunIndices, sunfIndices, check, optDropSumOver},
 
 		inMoms			= OptionValue[IncomingMomenta];
 		outMoms			= OptionValue[OutgoingMomenta];
@@ -157,14 +166,17 @@ FCFAConvert[(FeynArts`FAFeynAmpList)[infos__][diags___], OptionsPattern[]] :=
 		 *)
 		If[	optDropSumOver=!=False,
 			If[	!FreeQ[diagsConverted,FeynArts`SumOver],
-				If[	optDropSumOver===True,
-					sumOverInds=Cases[diagsConverted,FeynArts`SumOver[a_,__]:>a,Infinity]//Union,
-					sumOverInds=Cases[diagsConverted,FeynArts`SumOver[a_,__]/;MemberQ[optDropSumOver,Head[a]]:>a,Infinity]//Union
-				];
-				check = Map[Function[x,Map[Count[x,#,Infinity]&,sumOverInds]],diagsConverted];
-				If[!FreeQ[check,1],
+				(*	For each diagram: {some index is absent, some index is present only in some of the terms}	*)
+				check = Map[sumOverCheck[#,optDropSumOver]&,diagsConverted];
+
+				If[	MemberQ[check,{True,_}],
 					Message[FCFAConvert::sumOverWarn];
-					FCPrint[0, "FCFAConvert: Affected diagrams: ", Position[check, x_ /; ! FreeQ[x, 1]]]
+					FCPrint[0, "FCFAConvert: Affected diagrams: ", Position[check,{True,_},{1}]]
+				];
+
+				If[	MemberQ[check,{_,True}],
+					Message[FCFAConvert::sumOverMixedWarn];
+					FCPrint[0, "FCFAConvert: Affected diagrams: ", Position[check,{_,True},{1}]]
 				]
 			];
 			If[	optDropSumOver===True,
@@ -272,6 +284,56 @@ FCFAConvert[(FeynArts`FAFeynAmpList)[infos__][diags___], OptionsPattern[]] :=
 
 		Return[diagsConverted]
 
+	];
+
+(*
+	Returns {some index is absent from the diagram, some index is present only in some of its terms}.
+	Indices of external particles are present in all terms. An internal index is present in all terms
+	if every sum containing it has it in all of its summands. Otherwise, we check it without expanding
+	the diagram. Color indices are assumed not to appear in denominators.
+*)
+sumOverCheck[ex_, opt_] :=
+	Block[{rest, inds, pres, intInds, sums},
+
+		If[	Head[ex]===Times,
+			rest = DeleteCases[ex, _FeynArts`SumOver],
+			rest = ex
+		];
+
+		If[	!FreeQ[rest,FeynArts`SumOver],
+			rest = ex /. _FeynArts`SumOver -> 1
+		];
+
+		If[	opt===True,
+			inds = Cases[ex, FeynArts`SumOver[a_,__] :> a, Infinity]//Union,
+			inds = Cases[ex, FeynArts`SumOver[a_,__]/; MemberQ[opt,Head[a]] :> a, Infinity]//Union
+		];
+
+		pres = Select[inds, !FreeQ[rest,#]&];
+		intInds = Intersection[pres, Cases[ex, FeynArts`SumOver[a_,_] :> a, Infinity]];
+
+		If[	intInds==={},
+			sums = {},
+			sums = Cases[rest, s_Plus /; !FreeQ[s,Alternatives@@intInds], {0,Infinity}]
+		];
+
+		{
+			Length[pres] < Length[inds],
+			AnyTrue[intInds, Function[ind,
+				AnyTrue[sums, Function[sum, !FreeQ[sum,ind] && AnyTrue[List@@sum, FreeQ[#,ind]&]]] &&
+				!indexPresentInEachTermQ[rest, ind]]]
+		}
+	];
+
+(*	True if every term of the expanded expression ex contains ind. The expression is not expanded	*)
+indexPresentInEachTermQ[ex_, ind_] :=
+	Switch[Head[ex],
+		Plus,
+			AllTrue[List@@ex, indexPresentInEachTermQ[#,ind]&],
+		Times | Dot | DOT | Power | DiracTrace | SUNTrace | PauliTrace,
+			AnyTrue[List@@ex, indexPresentInEachTermQ[#,ind]&],
+		_,
+			!FreeQ[ex,ind]
 	];
 
 FCPrint[1,"FCFAConvert.m loaded."];

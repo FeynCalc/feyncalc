@@ -1,0 +1,169 @@
+
+
+(* :Title: FCFAConvert.test													*)
+
+(*
+	This software is covered by the GNU General Public License 3.
+	Copyright (C) 1990-2026 Rolf Mertig
+	Copyright (C) 1997-2026 Frederik Orellana
+	Copyright (C) 2014-2026 Vladyslav Shtabovenko
+*)
+
+(* :Summary:  Framework independent unit tests for FCFAConvert 				*)
+
+(* ------------------------------------------------------------------------ *)
+
+Tests`Feynman`fcstFCFAConvert = {
+{"fcstFCFAConvert-ID1",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]] + b x FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID2",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"absent\""},
+{"fcstFCFAConvert-ID3",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID4",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] y (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + (b + c) FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID5",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]]) FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 3]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID6",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a + b) (u FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] + v FeynArts`IndexDelta[FeynArts`Index[Colour, 2], FeynArts`Index[Colour, 4]]) FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 3]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID7",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 1], 3, FeynArts`External] FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID8",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> False];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID9",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> {SUNFIndex}];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID10",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> {SUNIndex}];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID11",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]], {}],
+FeynArts`FAFeynAmp[FeynArts`GraphID[2], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]] + b x FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"absent\""},
+{"fcstFCFAConvert-ID12",
+"FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]] + b x FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True, List -> True]",
+"{a SUNFDelta[SUNFIndex[Col1], SUNFIndex[Col4]] SUNFDelta[SUNFIndex[Col2], SUNFIndex[Col4]] + b x SUNFDelta[SUNFIndex[Col1], SUNFIndex[Col4]] SUNFDelta[SUNFIndex[Col2], SUNFIndex[Col4]]}"},
+{"fcstFCFAConvert-ID13",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Gluon, 5], 8] (a FeynArts`IndexDelta[FeynArts`Index[Gluon, 1], FeynArts`Index[Gluon, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Gluon, 1], FeynArts`Index[Gluon, 5]] FeynArts`IndexDelta[FeynArts`Index[Gluon, 5], FeynArts`Index[Gluon, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID14",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Gluon, 5], 8] a FeynArts`IndexDelta[FeynArts`Index[Gluon, 1], FeynArts`Index[Gluon, 2]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"absent\""},
+{"fcstFCFAConvert-ID15",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Gluon, 5], 8] (a FeynArts`IndexDelta[FeynArts`Index[Gluon, 1], FeynArts`Index[Gluon, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Gluon, 1], FeynArts`Index[Gluon, 5]] FeynArts`IndexDelta[FeynArts`Index[Gluon, 5], FeynArts`Index[Gluon, 2]]), {}]], DropSumOver -> {SUNFIndex}];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID16",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Gluon, 5], 8] (a FeynArts`IndexDelta[FeynArts`Index[Gluon, 1], FeynArts`Index[Gluon, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Gluon, 1], FeynArts`Index[Gluon, 5]] FeynArts`IndexDelta[FeynArts`Index[Gluon, 5], FeynArts`Index[Gluon, 2]]), {}]], DropSumOver -> {SUNIndex}];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID17",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]], {}]], DropSumOver -> False];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID18",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]], {}],
+FeynArts`FAFeynAmp[FeynArts`GraphID[2], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID19",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]], {}],
+FeynArts`FAFeynAmp[FeynArts`GraphID[2], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID20",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] FeynArts`SumOver[FeynArts`Index[Colour, 5], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] FeynArts`IndexDelta[FeynArts`Index[Colour, 3], FeynArts`Index[Colour, 5]] FeynArts`IndexDelta[FeynArts`Index[Colour, 5], FeynArts`Index[Colour, 4]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]] FeynArts`IndexDelta[FeynArts`Index[Colour, 3], FeynArts`Index[Colour, 5]] FeynArts`IndexDelta[FeynArts`Index[Colour, 5], FeynArts`Index[Colour, 4]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID21",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] FeynArts`SumOver[FeynArts`Index[Colour, 5], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]) FeynArts`IndexDelta[FeynArts`Index[Colour, 3], FeynArts`Index[Colour, 5]] FeynArts`IndexDelta[FeynArts`Index[Colour, 5], FeynArts`Index[Colour, 6]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID22",
+"Quiet[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] FeynArts`SumOver[FeynArts`Index[Colour, 5], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"absent\""},
+{"fcstFCFAConvert-ID23",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] FeynArts`SumOver[FeynArts`Index[Colour, 5], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID24",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] c (a + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] (e + f FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]])), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID25",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 2], FeynArts`Index[Colour, 4]]) (c FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 3]] + e FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID26",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]]) (c + e FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID27",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 3]] FeynArts`IndexDelta[FeynArts`Index[Colour, 3], FeynArts`Index[Colour, 2]] + e FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 2]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""},
+{"fcstFCFAConvert-ID28",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 1], 3, FeynArts`External] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 2], FeynArts`Index[Colour, 3]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 3]] FeynArts`IndexDelta[FeynArts`Index[Colour, 2], FeynArts`Index[Colour, 4]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"none\""},
+{"fcstFCFAConvert-ID29",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 1], 3, FeynArts`External] a FeynArts`IndexDelta[FeynArts`Index[Colour, 2], FeynArts`Index[Colour, 3]], {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"absent\""},
+{"fcstFCFAConvert-ID30",
+"Quiet[Check[Check[FCFAConvert[FeynArts`FAFeynAmpList[FeynArts`Process -> {{1, k1, 0}, {2, k2, 0}} -> {{3, k3, 0}, {4, k4, 0}}][
+FeynArts`FAFeynAmp[FeynArts`GraphID[1], FeynArts`Integral[], FeynArts`SumOver[FeynArts`Index[Colour, 4], 3] FeynArts`SumOver[FeynArts`Index[Colour, 5], 3] (a FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]] + b FeynArts`IndexDelta[FeynArts`Index[Colour, 1], FeynArts`Index[Colour, 4]] FeynArts`IndexDelta[FeynArts`Index[Colour, 4], FeynArts`Index[Colour, 2]] FeynArts`IndexDelta[FeynArts`Index[Colour, 3], FeynArts`Index[Colour, 5]] FeynArts`IndexDelta[FeynArts`Index[Colour, 5], FeynArts`Index[Colour, 6]]), {}]], DropSumOver -> True];
+\"none\", \"absent\", FCFAConvert::sumOverWarn], \"mixed\", FCFAConvert::sumOverMixedWarn], {FCFAConvert::sumOverWarn, FCFAConvert::sumOverMixedWarn}]",
+"\"mixed\""}
+};
