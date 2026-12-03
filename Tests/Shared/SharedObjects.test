@@ -1693,5 +1693,11 @@ D], Momentum[FCGV[\"nb\"], D]]"},
 {"fcstShareObjectsLightCone-ID89", "SPLR[-p1,q1]",
 "SPLR[-p1, q1, FCGV[\"n\"], FCGV[\"nb\"]]"},
 {"fcstShareObjectsLightCone-ID90", "SPLRD[p1+q1,p2]",
-"SPLRD[p2, p1 + q1, FCGV[\"n\"], FCGV[\"nb\"]]"}
+"SPLRD[p2, p1 + q1, FCGV[\"n\"], FCGV[\"nb\"]]"},
+{"fcstShareObjectsLightCone-ID91", "Length[LightConePerpendicularComponent[p1+p2]]",
+"1"},
+{"fcstShareObjectsLightCone-ID92", "Length[LightConePerpendicularComponent[CartesianMomentum[p1]]]",
+"1"},
+{"fcstShareObjectsLightCone-ID93", "LightConePerpendicularComponent[LorentzIndex[mu,D]]",
+"LightConePerpendicularComponent[LorentzIndex[mu, D], Momentum[FCGV[\"n\"], D], Momentum[FCGV[\"nb\"], D]]"}
 })

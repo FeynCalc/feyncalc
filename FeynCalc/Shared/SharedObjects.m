@@ -2179,7 +2179,7 @@ LightConePerpendicularComponent[0, __] :=
 LightConePerpendicularComponent[Momentum[n_,___], ___, Momentum[n_,___], ___] :=
 	0;
 
-LightConePerpendicularComponent[head_[x_,dim___]] :=
+LightConePerpendicularComponent[(head:Momentum|LorentzIndex)[x_,dim___]] :=
 	LightConePerpendicularComponent[head[x,dim], Momentum[$FCDefaultLightconeVectorN,dim], Momentum[$FCDefaultLightconeVectorNB,dim]];
 
 LightConePerpendicularComponent[LightConePerpendicularComponent[x_,n_,nb_],n_,nb_] :=
