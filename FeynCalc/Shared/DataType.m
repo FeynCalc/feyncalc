@@ -287,7 +287,7 @@ setDataTypeNonCommutative[exp_, bool_]:=
 		(* If we are in the parallel mode and on the master kernel, need to check whether these values have already been set on subkernels*)
 		If[$ParallelizeFeynCalc && ($KernelID===0),
 			If[!FCValuesSynchronizedQ[{DataType}, DownValues],
-				Message[ScalarProduct::notsync]
+				Message[DataType::notsync]
 			]
 		];
 
@@ -331,7 +331,7 @@ setDataTypeFCTensor[exp_, bool_]:=
 		(* If we are in the parallel mode and on the master kernel, need to check whether these values have already been set on subkernels*)
 		If[$ParallelizeFeynCalc && ($KernelID===0),
 			If[!FCValuesSynchronizedQ[{DataType}, DownValues],
-				Message[ScalarProduct::notsync]
+				Message[DataType::notsync]
 			]
 		];
 
