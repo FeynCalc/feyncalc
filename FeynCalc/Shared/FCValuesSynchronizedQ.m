@@ -43,10 +43,23 @@ Options[FCValuesSynchronizedQ] = {
 };
 
 
+(*	For OwnValues the symbols are passed by their full names, so that they are not evaluated	*)
+compareValues[head_String,vtype_,spsVerbose_]:=
+	Block[{currentKernel,parallelKernels},
+	currentKernel = ToExpression[head, InputForm, vtype];
+		parallelKernels = With[{xxx=head,yyy=vtype},ParallelEvaluate[ToExpression[xxx, InputForm, yyy], DistributedContexts -> None]];
+		compareKernels[head, currentKernel, parallelKernels, spsVerbose]
+	];
+
 compareValues[head_,vtype_,spsVerbose_]:=
 	Block[{currentKernel,parallelKernels},
 	currentKernel = vtype[head];
 		parallelKernels = With[{xxx=head,yyy=vtype},ParallelEvaluate[yyy[xxx], DistributedContexts -> None]];
+		compareKernels[head, currentKernel, parallelKernels, spsVerbose]
+	];
+
+compareKernels[head_, currentKernel_, parallelKernels_, spsVerbose_]:=
+	Block[{},
 		Table[
 		If[	Length[currentKernel]=!=Length[parallelKernels[[i]]],
 			FCPrint[1,"FCValuesSynchronizedQ: Length mismatch between downvalues for "<>ToString[head]<>" on the master kernel and a subkernel: ",
@@ -60,16 +73,38 @@ compareValues[head_,vtype_,spsVerbose_]:=
 		True
 	];
 
-FCValuesSynchronizedQ[s_/;Head[s]=!=List, rest___] :=
-	FCValuesSynchronizedQ[{s}, rest];
+(*	The first argument is held, so that OwnValues of symbols that have a value can be compared.
+	For DownValues and UpValues it is evaluated as usual.	*)
+SetAttributes[FCValuesSynchronizedQ, HoldFirst];
 
-FCValuesSynchronizedQ[symbols_List, vtype_/;MemberQ[{DownValues,UpValues,OwnValues},vtype],OptionsPattern[]] :=
+FCValuesSynchronizedQ[s_, vtype:(DownValues|UpValues), opts:OptionsPattern[]] :=
+	valuesSynchronizedQ[Flatten[{s}], vtype, opts];
+
+FCValuesSynchronizedQ[s_, OwnValues, opts:OptionsPattern[]] :=
+	valuesSynchronizedQ[symbolNames[s], OwnValues, opts];
+
+SetAttributes[symbolNames, HoldAll];
+SetAttributes[symbolName, HoldAll];
+
+symbolNames[s_List] :=
+	Map[Function[x, symbolName[x], HoldAll], Unevaluated[s]];
+
+symbolNames[s_] :=
+	{symbolName[s]};
+
+symbolName[x_Symbol] :=
+	Context[x] <> SymbolName[Unevaluated[x]];
+
+symbolName[x_] :=
+	x;
+
+valuesSynchronizedQ[symbols_List, vtype_, opts:OptionsPattern[]] :=
 	Block[{currentKernel,parallelKernels, res, spsVerbose, lensPK},
 
-		If[	OptionValue[FCVerbose]===False,
+		If[	OptionValue[FCValuesSynchronizedQ,{opts},FCVerbose]===False,
 				spsVerbose=$VeryVerbose,
-				If[MatchQ[OptionValue[FCVerbose], _Integer],
-					spsVerbose=OptionValue[FCVerbose]
+				If[MatchQ[OptionValue[FCValuesSynchronizedQ,{opts},FCVerbose], _Integer],
+					spsVerbose=OptionValue[FCValuesSynchronizedQ,{opts},FCVerbose]
 				];
 		];
 
