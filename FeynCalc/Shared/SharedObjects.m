@@ -3182,8 +3182,6 @@ SPLRD/:
 	Set[SPLRD[a_, n_, nb_] , c_]:=
 		(SPLRD[a,a,n,nb]=c);
 
-initialDataTypeDownValues			= DownValues[DataType];
-
 initialPairDownValues 				= DownValues[Pair];
 initialCartesianPairDownValues		= DownValues[CartesianPair];
 initialTemporalPairDownValues		= DownValues[TemporalPair];

@@ -58,5 +58,8 @@ Tests`Shared`fcstFCClearDataTypes = {
 "{False, {False, False}}"},
 {"fcstFCClearDataTypes-ID15",
 "$ParallelizeFeynCalc = True; \n FCClearDataTypes[]; \n DataType[cdtP15, FCVariable] = True; \n FCClearDataTypes[FCParallelize -> False]; \n res = {DataType[cdtP15, FCVariable], ParallelEvaluate[DataType[cdtP15, FCVariable], DistributedContexts -> None]}; \n FCClearDataTypes[]; \n $ParallelizeFeynCalc = False; \n res",
-"{False, {True, True}}"}
+"{False, {True, True}}"},
+{"fcstFCClearDataTypes-ID16",
+"DataType[cdtA16, FCVariable] = True; \n FCClearDataTypes[]; \n {DataType[SMP, FCVariable], DataType[DiracSlash, NonCommutative], DataType[FieldStrength, NonCommutative], DataType[QuarkPropagator, NonCommutative]}",
+"{True, True, True, True}"}
 };

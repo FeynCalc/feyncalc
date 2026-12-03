@@ -335,6 +335,9 @@ If[ $LoadAddOns=!={},
 ];
 EndPackage[];
 
+(*	Save the data type values after loading FeynCalc and the add-ons, so that FCClearDataTypes can restore them	*)
+FeynCalc`Package`initialDataTypeDownValues = DownValues[FeynCalc`DataType];
+
 If[ FeynCalc`Private`AddToTheContextPath=!={} && ListQ[FeynCalc`Private`AddToTheContextPath],
 	$ContextPath = Join[FeynCalc`Private`AddToTheContextPath,$ContextPath]
 ]
