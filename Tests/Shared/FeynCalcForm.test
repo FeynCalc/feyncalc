@@ -1,0 +1,62 @@
+
+
+(* :Title: FeynCalcForm.test											*)
+
+(*
+	This software is covered by the GNU General Public License 3.
+	Copyright (C) 1990-2026 Rolf Mertig
+	Copyright (C) 1997-2026 Frederik Orellana
+	Copyright (C) 2014-2026 Vladyslav Shtabovenko
+*)
+
+(* :Summary:  Framework independent unit tests for FeynCalcForm								*)
+
+(* ------------------------------------------------------------------------ *)
+
+Tests`Shared`fcstFeynCalcForm = {
+{"fcstFeynCalcForm-ID1",
+"ToString[FeynCalcForm[SP[p, q]]]",
+"\"SP[p, q]\""},
+{"fcstFeynCalcForm-ID2",
+"ToString[FeynCalcForm[SPD[p, q]]]",
+"\"SPD[p, q]\""},
+{"fcstFeynCalcForm-ID3",
+"ToString[FeynCalcForm[FV[p, mu]]]",
+"\"FV[p, mu]\""},
+{"fcstFeynCalcForm-ID4",
+"ToString[FeynCalcForm[MT[mu, nu]]]",
+"\"MT[mu, nu]\""},
+{"fcstFeynCalcForm-ID5",
+"ToString[FeynCalcForm[GA[mu] . GS[p]]]",
+"\"GA[mu] GS[p]\""},
+{"fcstFeynCalcForm-ID6",
+"ToString[FeynCalcForm[GA5]]",
+"\"ga[5]\""},
+{"fcstFeynCalcForm-ID7",
+"ToString[FeynCalcForm[FAD[{q, m}]]]",
+"\"FAD[{q, m}]\""},
+{"fcstFeynCalcForm-ID8",
+"ToString[FeynCalcForm[FAD[q, q - p]]]",
+"\"FAD[q, -p + q]\""},
+{"fcstFeynCalcForm-ID9",
+"ToString[FeynCalcForm[SUNT[a]]]",
+"\"T[a]\""},
+{"fcstFeynCalcForm-ID10",
+"ToString[FeynCalcForm[SUNF[a, b, c]]]",
+"\"f[a, b, c]\""},
+{"fcstFeynCalcForm-ID11",
+"ToString[FeynCalcForm[SUNDelta[a, b]]]",
+"\"d[a, b]\""},
+{"fcstFeynCalcForm-ID12",
+"ToString[FeynCalcForm[LC[mu, nu, rho, si]]]",
+"\"LC[mu, nu, rho, si]\""},
+{"fcstFeynCalcForm-ID13",
+"ToString[FeynCalcForm[DiracTrace[GA[mu] . GA[nu]]]]",
+"\"tr[GA[mu] GA[nu]]\""},
+{"fcstFeynCalcForm-ID14",
+"ToString[FeynCalcForm[Spinor[Momentum[p], m] . GA[mu] . Spinor[Momentum[q], m]]]",
+"\"u[p, m] . GA[mu] . u[q, m]\""},
+{"fcstFeynCalcForm-ID15",
+"ToString[FCF[SP[p, q], FinalSubstitutions -> {p -> k}]]",
+"\"SP[k, q]\""}
+};

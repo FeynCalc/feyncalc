@@ -1,0 +1,62 @@
+
+
+(* :Title: FCValuesSynchronizedQ.test									*)
+
+(*
+	This software is covered by the GNU General Public License 3.
+	Copyright (C) 1990-2026 Rolf Mertig
+	Copyright (C) 1997-2026 Frederik Orellana
+	Copyright (C) 2014-2026 Vladyslav Shtabovenko
+*)
+
+(* :Summary:  Framework independent unit tests for FCValuesSynchronizedQ						*)
+
+(* ------------------------------------------------------------------------ *)
+
+Tests`Shared`fcstFCValuesSynchronizedQ = {
+{"fcstFCValuesSynchronizedQ-ID1",
+"Quiet[FCValuesSynchronizedQ[{vsqA1}, DownValues], FCValuesSynchronizedQ::nokernels]",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID2",
+"Quiet[Check[FCValuesSynchronizedQ[{vsqA2}, DownValues]; False, True, FCValuesSynchronizedQ::nokernels], FCValuesSynchronizedQ::nokernels]",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID3",
+"Quiet[FCValuesSynchronizedQ[vsqA3, UpValues], FCValuesSynchronizedQ::nokernels]",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID4",
+"FCValuesSynchronizedQ[{vsqA4}, SubValues]",
+"FCValuesSynchronizedQ[{vsqA4}, SubValues]"},
+{"fcstFCValuesSynchronizedQ-ID5",
+"FCValuesSynchronizedQ[{vsqA5}]",
+"FCValuesSynchronizedQ[{vsqA5}]"},
+{"fcstFCValuesSynchronizedQ-ID6",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA6]; \n ParallelEvaluate[ClearAll[vsqA6], DistributedContexts -> None]; \n res = FCValuesSynchronizedQ[{vsqA6}, DownValues]; \n $ParallelizeFeynCalc = False; \n res",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID7",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA7]; \n ParallelEvaluate[ClearAll[vsqA7], DistributedContexts -> None]; \n vsqA7[1] = 2; \n res = FCValuesSynchronizedQ[{vsqA7}, DownValues]; \n ClearAll[vsqA7]; \n $ParallelizeFeynCalc = False; \n res",
+"False"},
+{"fcstFCValuesSynchronizedQ-ID8",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA8]; \n ParallelEvaluate[ClearAll[vsqA8], DistributedContexts -> None]; \n ParallelEvaluate[vsqA8[1] = 2;, DistributedContexts -> None]; \n vsqA8[1] = 2; \n res = FCValuesSynchronizedQ[{vsqA8}, DownValues]; \n ClearAll[vsqA8]; \n ParallelEvaluate[ClearAll[vsqA8], DistributedContexts -> None]; \n $ParallelizeFeynCalc = False; \n res",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID9",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA9]; \n ParallelEvaluate[ClearAll[vsqA9], DistributedContexts -> None]; \n ParallelEvaluate[vsqA9[1] = 3;, DistributedContexts -> None]; \n vsqA9[1] = 2; \n res = FCValuesSynchronizedQ[{vsqA9}, DownValues]; \n ClearAll[vsqA9]; \n ParallelEvaluate[ClearAll[vsqA9], DistributedContexts -> None]; \n $ParallelizeFeynCalc = False; \n res",
+"False"},
+{"fcstFCValuesSynchronizedQ-ID10",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA10]; \n ParallelEvaluate[ClearAll[vsqA10], DistributedContexts -> None]; \n ParallelEvaluate[vsqA10[1] = 2;, DistributedContexts -> None]; \n vsqA10[1] = 2; \n vsqA10[2] = 3; \n res = FCValuesSynchronizedQ[{vsqA10}, DownValues]; \n ClearAll[vsqA10]; \n ParallelEvaluate[ClearAll[vsqA10], DistributedContexts -> None]; \n $ParallelizeFeynCalc = False; \n res",
+"False"},
+{"fcstFCValuesSynchronizedQ-ID11",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqB11]; \n ParallelEvaluate[ClearAll[vsqB11], DistributedContexts -> None]; \n vsqB11 /: vsqC11[vsqB11] = 1; \n res = FCValuesSynchronizedQ[{vsqB11}, UpValues]; \n ClearAll[vsqB11]; \n $ParallelizeFeynCalc = False; \n res",
+"False"},
+{"fcstFCValuesSynchronizedQ-ID12",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqB12]; \n ParallelEvaluate[ClearAll[vsqB12], DistributedContexts -> None]; \n ParallelEvaluate[vsqB12 /: vsqC12[vsqB12] = 1;, DistributedContexts -> None]; \n vsqB12 /: vsqC12[vsqB12] = 1; \n res = FCValuesSynchronizedQ[{vsqB12}, UpValues]; \n ClearAll[vsqB12]; \n ParallelEvaluate[ClearAll[vsqB12], DistributedContexts -> None]; \n $ParallelizeFeynCalc = False; \n res",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID13",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA13]; \n ParallelEvaluate[ClearAll[vsqA13], DistributedContexts -> None]; \n res = FCValuesSynchronizedQ[vsqA13, DownValues]; \n $ParallelizeFeynCalc = False; \n res",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID14",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA14]; \n ParallelEvaluate[ClearAll[vsqA14], DistributedContexts -> None]; \n res = FCValuesSynchronizedQ[{vsqA14}, DownValues, FCVerbose -> 0]; \n $ParallelizeFeynCalc = False; \n res",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID15",
+"$ParallelizeFeynCalc = True; \n ClearAll[vsqA15, vsqE15]; \n ParallelEvaluate[ClearAll[vsqA15, vsqE15], DistributedContexts -> None]; \n vsqE15[1] = 1; \n res = FCValuesSynchronizedQ[{vsqA15, vsqE15}, DownValues]; \n ClearAll[vsqE15]; \n $ParallelizeFeynCalc = False; \n res",
+"False"}
+};

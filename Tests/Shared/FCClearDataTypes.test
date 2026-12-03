@@ -1,0 +1,62 @@
+
+
+(* :Title: FCClearDataTypes.test										*)
+
+(*
+	This software is covered by the GNU General Public License 3.
+	Copyright (C) 1990-2026 Rolf Mertig
+	Copyright (C) 1997-2026 Frederik Orellana
+	Copyright (C) 2014-2026 Vladyslav Shtabovenko
+*)
+
+(* :Summary:  Framework independent unit tests for FCClearDataTypes							*)
+
+(* ------------------------------------------------------------------------ *)
+
+Tests`Shared`fcstFCClearDataTypes = {
+{"fcstFCClearDataTypes-ID1",
+"DataType[cdtA1, FCVariable] = True; \n FCClearDataTypes[]; \n DataType[cdtA1, FCVariable]",
+"False"},
+{"fcstFCClearDataTypes-ID2",
+"DataType[cdtA2, FCVariable] = True; \n DataType[cdtB2, FreeIndex] = True; \n FCClearDataTypes[]; \n {DataType[cdtA2, FCVariable], DataType[cdtB2, FreeIndex]}",
+"{False, False}"},
+{"fcstFCClearDataTypes-ID3",
+"DataType[cdtA3, cdtB3, FCVariable] = True; \n FCClearDataTypes[]; \n DataType[cdtA3, cdtB3, FCVariable]",
+"{False, False}"},
+{"fcstFCClearDataTypes-ID4",
+"DataType[cdtA4, FCVariable] = True; \n FCClearDataTypes[]",
+"Null"},
+{"fcstFCClearDataTypes-ID5",
+"DataType[cdtA5, FCVariable] = True; \n FCClearDataTypes[FCVerbose -> 0]; \n DataType[cdtA5, FCVariable]",
+"False"},
+{"fcstFCClearDataTypes-ID6",
+"DataType[cdtA6, FCVariable] = True; \n FCClearDataTypes[]; \n DataType[cdtA6, FCVariable] = True; \n res = DataType[cdtA6, FCVariable]; \n FCClearDataTypes[]; \n res",
+"True"},
+{"fcstFCClearDataTypes-ID7",
+"DataType[cdtA7, FCVariable] = True; \n FCClearDataTypes[]; \n FCClearDataTypes[]; \n DataType[cdtA7, FCVariable]",
+"False"},
+{"fcstFCClearDataTypes-ID8",
+"DataType[cdtT8, FCTensor] = True; \n FCClearDataTypes[]; \n DataType[cdtT8, FCTensor]",
+"False"},
+{"fcstFCClearDataTypes-ID9",
+"DataType[cdtN9, NonCommutative] = True; \n FCClearDataTypes[]; \n DataType[cdtN9, NonCommutative]",
+"False"},
+{"fcstFCClearDataTypes-ID10",
+"DataType[cdtF10, ImplicitDiracIndex] = True; \n FCClearDataTypes[]; \n DataType[cdtF10, ImplicitDiracIndex]",
+"False"},
+{"fcstFCClearDataTypes-ID11",
+"DataType[cdtA11, FCVariable] = True; \n res = FCI[FV[cdtA11 p, mu]]; \n FCClearDataTypes[]; \n {res, FCI[FV[cdtA11 p, mu]]}",
+"{cdtA11 Pair[LorentzIndex[mu], Momentum[p]], Pair[LorentzIndex[mu], Momentum[cdtA11 p]]}"},
+{"fcstFCClearDataTypes-ID12",
+"DataType[cdtA12, FCVariable] = True; \n FCClearDataTypes[]; \n {DataType[DiracGamma, NonCommutative], DataType[PauliSigma, NonCommutative]}",
+"{True, True}"},
+{"fcstFCClearDataTypes-ID13",
+"DataType[cdtA13, FCVariable] = True; \n FCClearDataTypes[]; \n DownValues[DataType] === FeynCalc`Package`initialDataTypeDownValues",
+"True"},
+{"fcstFCClearDataTypes-ID14",
+"$ParallelizeFeynCalc = True; \n FCClearDataTypes[]; \n DataType[cdtP14, FCVariable] = True; \n FCClearDataTypes[]; \n res = {DataType[cdtP14, FCVariable], ParallelEvaluate[DataType[cdtP14, FCVariable], DistributedContexts -> None]}; \n $ParallelizeFeynCalc = False; \n res",
+"{False, {False, False}}"},
+{"fcstFCClearDataTypes-ID15",
+"$ParallelizeFeynCalc = True; \n FCClearDataTypes[]; \n DataType[cdtP15, FCVariable] = True; \n FCClearDataTypes[FCParallelize -> False]; \n res = {DataType[cdtP15, FCVariable], ParallelEvaluate[DataType[cdtP15, FCVariable], DistributedContexts -> None]}; \n FCClearDataTypes[]; \n $ParallelizeFeynCalc = False; \n res",
+"{False, {True, True}}"}
+};
