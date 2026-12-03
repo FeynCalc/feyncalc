@@ -119,7 +119,7 @@ valuesSynchronizedQ[symbols_List, vtype_, opts:OptionsPattern[]] :=
 			Return[True]
 		];
 
-		If[	MatchQ[res,{True..}],
+		If[	MatchQ[res,{True...}],
 				res=True,
 				res=False
 		];

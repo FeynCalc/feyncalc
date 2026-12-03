@@ -73,5 +73,11 @@ Tests`Shared`fcstFCValuesSynchronizedQ = {
 "False"},
 {"fcstFCValuesSynchronizedQ-ID20",
 "$ParallelizeFeynCalc = True; \n ClearAll[vsqA20, vsqL20]; \n ParallelEvaluate[ClearAll[vsqA20, vsqL20], DistributedContexts -> None]; \n vsqL20 = {vsqA20}; \n res = FCValuesSynchronizedQ[vsqL20, DownValues]; \n ClearAll[vsqL20]; \n $ParallelizeFeynCalc = False; \n res",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID21",
+"$ParallelizeFeynCalc = True; \n res = FCValuesSynchronizedQ[{}, DownValues]; \n $ParallelizeFeynCalc = False; \n res",
+"True"},
+{"fcstFCValuesSynchronizedQ-ID22",
+"$ParallelizeFeynCalc = True; \n res = FCValuesSynchronizedQ[{}, OwnValues]; \n $ParallelizeFeynCalc = False; \n res",
 "True"}
 };
