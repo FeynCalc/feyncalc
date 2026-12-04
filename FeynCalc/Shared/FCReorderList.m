@@ -46,7 +46,7 @@ takeFu[l_List, {i_}] :=
 (* This does the same as CANONICA's SectorBoundariesFromDE *)
 
 FCReorderList[li_List, ru_List] :=
-	Block[{len, ordering, raw, res},
+	Block[{len, ordering, res},
 
 		len = Length[li];
 		ordering = rangeFu /@ ru;

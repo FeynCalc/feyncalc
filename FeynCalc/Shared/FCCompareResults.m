@@ -53,7 +53,7 @@ FCCompareResults[r1_, r2:Except[_?OptionQ], opts:OptionsPattern[]]:=
 
 FCCompareResults[obtainedResult_List, knownResult_List/;(knownResult==={} || !OptionQ[knownResult]), OptionsPattern[]]:=
 	Block[{	res1, res2, diff, factoring, match=False, text, function, interrupt,
-			interruptCommand, noFrontEnd, tmp, set},
+			interruptCommand, noFrontEnd},
 
 		noFrontEnd = TrueQ[$FrontEnd===Null];
 

@@ -99,7 +99,7 @@ symbolName[x_] :=
 	x;
 
 valuesSynchronizedQ[symbols_List, vtype_, opts:OptionsPattern[]] :=
-	Block[{currentKernel,parallelKernels, res, spsVerbose, lensPK},
+	Block[{currentKernel,parallelKernels, res, spsVerbose},
 
 		If[	OptionValue[FCValuesSynchronizedQ,{opts},FCVerbose]===False,
 				spsVerbose=$VeryVerbose,
