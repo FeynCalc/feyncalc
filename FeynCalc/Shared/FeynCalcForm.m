@@ -250,11 +250,11 @@ feynCalcForm[x_,opt___Rule]:=
 					DiracGamma[LorentzIndex[v_]] :>
 						DiracMatrix[v, Dimension -> 4],
 					DiracGamma[LorentzIndex[v_,di_],di_] :>
-						DiracMatrix[v, Dimension -> 4],
+						DiracMatrix[v, Dimension -> di],
 					DiracGamma[Momentum[v_]] :>
 						DiracSlash[v, Dimension -> 4],
 					DiracGamma[Momentum[v_,di_],di_] :>
-						DiracSlash[v, Dimension -> 4]
+						DiracSlash[v, Dimension -> di]
 				} /.
 				{
 					DiracGamma[5] :> "ga[5]",
@@ -296,7 +296,7 @@ feynCalcForm[x_,opt___Rule]:=
 				fcdot[Spinor[p_, 0, ___], a__]  :>
 					DOT["u"[p/.Momentum->iDentity], a],
 				fcdot[a__,Spinor[-p_, 0, ___] ] :>
-					DOT["v"[-p/.Momentum->iDentity], a],
+					DOT[a, "v"[-p/.Momentum->iDentity]],
 				fcdot[a__, Spinor[p_, 0, ___]]  :>
 					DOT[a, "u"[p/.Momentum->iDentity]]
 				} /.
@@ -342,8 +342,7 @@ feynCalcForm[x_,opt___Rule]:=
 					QuantumField[pa:FCPartialD[_].., a_, lori___Momentum, suni___SUNIndex] :>
 						("Q"[pa, a, lori, suni]/.FCPartialD -> "P")
 				}/.
-				FCPartialD[a_] :> "
-					P"[a]/.
+				FCPartialD[a_] :> "P"[a]/.
 				fcdot:>
 					fcdot2/. (*fcdot2 -> DOT /.*)
 				DiracTrace[v__] :>
