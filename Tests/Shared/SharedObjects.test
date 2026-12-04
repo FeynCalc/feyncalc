@@ -281,7 +281,10 @@ Tests`Shared`fcstSharedObjectsCheckAbort = {
 {"fcstSharedObjectsCheckAbort-ID27", "CheckAbort[LC[a,b,c][d,e],True]", "True"},
 {"fcstSharedObjectsCheckAbort-ID28", "CheckAbort[LC[a,b,c,d,e],True]", "True"},
 {"fcstSharedObjectsCheckAbort-ID29", "CheckAbort[LCD[a,b,c][d,e],True]", "True"},
-{"fcstSharedObjectsCheckAbort-ID30", "CheckAbort[LCD[a,b,c,d,e],True]", "True"}
+{"fcstSharedObjectsCheckAbort-ID30", "CheckAbort[LCD[a,b,c,d,e],True]", "True"},
+{"fcstSharedObjectsCheckAbort-ID31", "CheckAbort[PolarizationVector[p,mu,c],True]", "True"},
+{"fcstSharedObjectsCheckAbort-ID32", "CheckAbort[PolarizationVector[p,mu,c,Transversality->True],True]", "True"},
+{"fcstSharedObjectsCheckAbort-ID33", "CheckAbort[PolarizationVector[p],True]", "True"}
 }
 
 Tests`Shared`fcstSharedObjectsBehaviorDiracGamma =
@@ -939,10 +942,6 @@ I (CartesianMomentum[p1, D - 1] + 2 CartesianMomentum[q, D - 1])]",
 {"fcstSharedObjectsBehavior-ID307", "Polarization[-p, -I]", "Polarization[-p, -I]"},
 {"fcstSharedObjectsBehavior-ID308", "Polarization[-p, -I,  Transversality->True]", "Polarization[-p, -I,  Transversality->True]"},
 {"fcstSharedObjectsBehavior-ID309", "Polarization[-p, -I,  Transversality->False]", "Polarization[-p, -I,  Transversality->False]"},
-{"fcstSharedObjectsBehavior-ID310", "PolarizationVector[p, mu, c]", "Pair[LorentzIndex[mu], Momentum[Polarization[p, I, SUNIndex[c]]]]"},
-{"fcstSharedObjectsBehavior-ID311", "PolarizationVector[p, mu, c,  Transversality->True]", "Pair[LorentzIndex[mu], Momentum[Polarization[p, I, SUNIndex[c], Transversality -> True]]]"},
-{"fcstSharedObjectsBehavior-ID312", "PolarizationVector[p, mu, c,  Transversality->False]", "Pair[LorentzIndex[mu], Momentum[Polarization[p, I, SUNIndex[c], Transversality -> False]]]"},
-{"fcstSharedObjectsBehavior-ID313", "PolarizationVector[p, {mu, c}]","Pair[LorentzIndex[mu], Momentum[Polarization[p, I, SUNIndex[c]]]]"},
 {"fcstSharedObjectsBehavior-ID314", "PolarizationVector[p, {mu, c},  Transversality->True]","Pair[LorentzIndex[{mu, c}], Momentum[Polarization[p, I, Transversality -> True]]]"},
 {"fcstSharedObjectsBehavior-ID315", "PolarizationVector[p, {mu, c},  Transversality->False]","Pair[LorentzIndex[{mu, c}], Momentum[Polarization[p, I, Transversality -> False]]]"},
 {"fcstSharedObjectsBehavior-ID316", "PropagatorDenominator[Momentum[x]]", "PropagatorDenominator[Momentum[x], 0]"},

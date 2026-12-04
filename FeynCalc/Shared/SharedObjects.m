@@ -2399,34 +2399,20 @@ FCPartialD[(1)..] =
 FCPartialD[x_, y__]/; MatchQ[{x,y},{(__LorentzIndex | __ExplicitLorentzIndex | __CartesianIndex | __Momentum | __CartesianMomentum)}] :=
 	DOT @@ Map[FCPartialD, {x, y}];
 
-PolarizationVector[x_,{y_,z_}] :=
-	PolarizationVector[x, y, z];
-
 PolarizationVector[x:Except[_?OptionQ].., opts:OptionsPattern[Polarization]] :=
-	(PolarizationVector[x,
-	Flatten[Join[FilterRules[Options[Polarization],Except[{opts}]],
-	{opts}]]] = polVec[x,opts])/; FreeQ[{x}, Pattern] &&
-	(*Hack to keep unevaluated when given "FeynArts arguments". F.Orellana, 29/3-2003*)
-		(Length[{x}]===2 ||
-		(*FA uses particle name (which is alway not AtomQ) as first argument*)
-		AtomQ[{x}[[1]]] ||
-		Head[{x}[[-1]]===SUNIndex]);
+        polVec[x, opts]/; FCPatternFreeQ[{x}] && Length[{x}]===2;
+
+PolarizationVector[x:Except[_?OptionQ].., OptionsPattern[Polarization]] :=
+	(
+	Message[PolarizationVector::argrx, "PolarizationVector[" <> ToString[{x}] <> "]", Length[{x}], 2];
+	Abort[]
+	)/; FCPatternFreeQ[{x}] && Length[{x}]=!=2;
 
 polVec[Polarization[k__], mu_, opts:OptionsPattern[]] :=
 	Pair[Momentum[Polarization[k, opts]], LorentzIndex[mu]];
 
-polVec[Polarization[k__],mu_, glu_, opts:OptionsPattern[]] :=
-	Pair[Momentum[Polarization[k, I, SUNIndex[glu], opts]], LorentzIndex[mu]];
-
 polVec[k_,mu_ , opts:OptionsPattern[]] :=
 	Pair[Momentum[Polarization[k, I, opts]], LorentzIndex[mu]];
-
-polVec[k_,mu_,glu_, opts:OptionsPattern[]] :=
-	If[ FreeQ[glu, Blank],
-		Pair[Momentum[Polarization[k, I, SUNIndex[glu/.SUNIndex->Identity],opts]], LorentzIndex[mu]],
-		Pair[Momentum[Polarization[k, I, glu]], LorentzIndex[mu]]
-	];
-
 
 PropagatorDenominator[a_ /; FCPatternFreeQ[{a}]] :=
 	PropagatorDenominator[a, 0];
