@@ -57,7 +57,8 @@ Options[Solve2] = {
 	FCParallelize		-> False,
 	FCVerbose 			-> False,
 	Factoring 			-> Factor2,
-	FinalSubstitutions	-> {}
+	FinalSubstitutions	-> {},
+	Select				-> First
 };
 
 Options[Solve3] = {
@@ -65,8 +66,8 @@ Options[Solve3] = {
 	FCVerbose 			-> False,
 	Factoring 			-> {Factor2,Together},
 	FinalSubstitutions	-> {},
-	Solve2				-> True,
-	Together			-> True
+	Select				-> First,
+	Solve2				-> True
 };
 
 Solve2[a_/;Head[a]=!=List, b__] :=
@@ -77,7 +78,7 @@ Solve2[a_, b_/;Head[b]=!=List, c___] :=
 
 Solve2[eqsRaw_List, vars_/;!OptionQ[{vars}], OptionsPattern[]] :=
 	Block[{	eqs, optFactoring , eqsFinal, newVars, optFinalSubstitutions,
-			eqSol, abbr, isoHold, repRule, optVerbose, sol, time, optFCParallelize},
+			eqSol, abbr, isoHold, repRule, optVerbose, sol, time, optFCParallelize, optSelect},
 
 		If [OptionValue[FCVerbose]===False,
 			optVerbose=$VeryVerbose,
@@ -89,6 +90,7 @@ Solve2[eqsRaw_List, vars_/;!OptionQ[{vars}], OptionsPattern[]] :=
 		optFactoring 			= OptionValue[Factoring];
 		optFinalSubstitutions	= OptionValue[FinalSubstitutions];
 		optFCParallelize		= OptionValue[FCParallelize];
+		optSelect				= OptionValue[Select];
 
 
 		FCPrint[1, "Solve2: Entering.", FCDoControl->optVerbose];
@@ -105,7 +107,7 @@ Solve2[eqsRaw_List, vars_/;!OptionQ[{vars}], OptionsPattern[]] :=
 		FCPrint[1, "Solve2: Applying Collect2.", FCDoControl->optVerbose];
 
 		If[	Head[eqs]===List && Length[eqs]===1,
-			eqs=First[eqs];s
+			eqs=First[eqs]
 		];
 
 		eqsFinal = Isolate[Collect2[eqs, newVars, Factoring -> optFactoring, FCParallelize->optFCParallelize],newVars,IsolateNames->isoHold];
@@ -129,7 +131,8 @@ Solve2[eqsRaw_List, vars_/;!OptionQ[{vars}], OptionsPattern[]] :=
 			Return[{}],
 
 			If[	Length[eqSol]>1,
-				Message[Solve2::multsol],
+				Message[Solve2::multsol];
+				eqSol = optSelect[eqSol],
 				eqSol = First[eqSol]
 			]
 		];
@@ -175,11 +178,12 @@ Solve3[a_/;Head[a]=!=List, b__] :=
 
 Solve3[eqsRaw_List, vars_List, OptionsPattern[]] :=
 	Block[{factor, factorSpecial, optFactoring, optFinalSubstitutions,
-		res = {}, time, optVerbose, eqs, optFCParallelize},
+		res = {}, time, optVerbose, eqs, optFCParallelize, optSelect},
 
 		optFactoring			= OptionValue[Factoring];
 		optFinalSubstitutions	= OptionValue[FinalSubstitutions];
 		optFCParallelize		= OptionValue[FCParallelize];
+		optSelect				= OptionValue[Select];
 
 		If [OptionValue[FCVerbose]===False,
 			optVerbose=$VeryVerbose,
@@ -231,7 +235,7 @@ Solve3[eqsRaw_List, vars_List, OptionsPattern[]] :=
 
 					time2 = AbsoluteTime[];
 					FCPrint[2, "Solve3: solveRotate: Applying Solve2.", FCDoControl->optVerbose];
-					eqSol = Solve2[firstEq, currentVar, Factoring -> factor, FCParallelize->optFCParallelize, FCVerbose->0];
+					eqSol = Solve2[firstEq, currentVar, Factoring -> factor, FCParallelize->optFCParallelize, FCVerbose->0, Select->optSelect];
 					FCPrint[2, "Solve3: solveRotate: Solve2 done, timing: ", N[AbsoluteTime[] - time2, 4], FCDoControl->optVerbose];
 
 					If[	eqSol === {},
@@ -315,7 +319,8 @@ Solve3[eqsRaw_List, vars_List, OptionsPattern[]] :=
 				Return[{}],
 
 			If[	Length[res]>1,
-				Message[Solve2::multsol],
+				Message[Solve3::multsol];
+				res = optSelect[res],
 				res = First[res]
 			]
 		];

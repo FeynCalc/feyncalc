@@ -84,7 +84,19 @@ x10==33},{x1,x2,x3,x4,x5,x6,x7,x8,x9,x10}]",
 "{x1 -> 571469/45546, x2 -> 145121/15182, x3 -> -25969/45546, x4 -> \
 25349/7591, x5 -> -35557/45546, x6 -> -399347/45546, x7 -> \
 -74902/22773, x8 -> 149695/45546, x9 -> -66607/15182, x10 -> \
-277591/45546}"}
+277591/45546}"},
+{"fcstSolve2-ID8","Quiet[Solve2[{x^2 == 4, y - x == 1}, {x, y}], Solve2::multsol]",
+"{x -> -2, y -> -1}"},
+{"fcstSolve2-ID9","Quiet[Solve2[{x^2 == 4, y - x == 1}, {x, y}, Select -> Last], Solve2::multsol]",
+"{x -> 2, y -> 3}"},
+{"fcstSolve2-ID10","Quiet[Check[Solve2[{x^2 == 1}, {x}], multsol, Solve2::multsol], Solve2::multsol]",
+"multsol"},
+{"fcstSolve2-ID11","CheckAbort[Quiet[Solve2[{x^2 == 1}, {x}, Select -> (Abort[] &)], Solve2::multsol], aborted]",
+"aborted"},
+{"fcstSolve2-ID12","$ParallelizeFeynCalc = True; \n res = Quiet[Solve2[{x^2 == 4, y - x == 1}, {x, y}, FCParallelize -> True], Solve2::multsol]; \n $ParallelizeFeynCalc = False; \n res",
+"{x -> -2, y -> -1}"},
+{"fcstSolve2-ID13","$ParallelizeFeynCalc = True; \n res = Quiet[Solve2[{x^2 == 4, y - x == 1}, {x, y}, FCParallelize -> True, Select -> Last], Solve2::multsol]; \n $ParallelizeFeynCalc = False; \n res",
+"{x -> 2, y -> 3}"}
 };
 
 Tests`Shared`fcstSolve3 = {
@@ -156,5 +168,25 @@ x10==33},{x1,x2,x3,x4,x5,x6,x7,x8,x9,x10}]",
 -74902/22773, x8 -> 149695/45546, x9 -> -66607/15182, x10 -> \
 277591/45546}"},
 {"fcstSolve3-ID8","$ParallelizeFeynCalc = True; \n res = Solve3[{x - y == 0, y - z == 0}, {x, y}, FCParallelize -> True]; \n $ParallelizeFeynCalc = False; \n res",
-	"{x -> z, y -> z}"}
+	"{x -> z, y -> z}"},
+{"fcstSolve3-ID11","Quiet[Solve3[{x^2 == 4, y - x == 1}, {x, y}], Solve2::multsol]",
+"{x -> -2, y -> -1}"},
+{"fcstSolve3-ID12","Quiet[Solve3[{x^2 == 4, y - x == 1}, {x, y}, Select -> Last], Solve2::multsol]",
+"{x -> 2, y -> 3}"},
+{"fcstSolve3-ID13","Quiet[Solve3[{x^2 == 1}, {x}, Solve2 -> False], Solve3::multsol]",
+"{x -> -1}"},
+{"fcstSolve3-ID14","Quiet[Solve3[{x^2 == 1}, {x}, Solve2 -> False, Select -> Last], Solve3::multsol]",
+"{x -> 1}"},
+{"fcstSolve3-ID15","Quiet[Check[Solve3[{x^2 == 1}, {x}, Solve2 -> False], multsol, Solve3::multsol], Solve3::multsol]",
+"multsol"},
+{"fcstSolve3-ID16","Quiet[Solve3[{x^2 == 4, y - x == 1}, {x, y}, Solve2 -> False, Select -> Last], Solve3::multsol]",
+"{x -> 2, y -> 3}"},
+{"fcstSolve3-ID17","$ParallelizeFeynCalc = True; \n res = Quiet[Solve3[{x^2 == 4, y - x == 1, z - a y == 0}, {x, y, z}, FCParallelize -> True], Solve2::multsol]; \n $ParallelizeFeynCalc = False; \n res",
+"{x -> -2, y -> -1, z -> -a}"},
+{"fcstSolve3-ID18","$ParallelizeFeynCalc = True; \n res = Quiet[Solve3[{x^2 == 4, y - x == 1, z - a y == 0}, {x, y, z}, FCParallelize -> True, Select -> Last], Solve2::multsol]; \n $ParallelizeFeynCalc = False; \n res",
+"{x -> 2, y -> 3, z -> 3*a}"},
+{"fcstSolve3-ID19","$ParallelizeFeynCalc = True; \n res = Quiet[Solve3[{x^2 == 4, y - x == 1, z - a y == 0}, {x, y, z}, FCParallelize -> True, Solve2 -> False, Select -> Last], Solve3::multsol]; \n $ParallelizeFeynCalc = False; \n res",
+"{x -> 2, y -> 3, z -> 3*a}"},
+{"fcstSolve3-ID20","$ParallelizeFeynCalc = True; \n res = Quiet[Check[Solve3[{x^2 == 4, y - x == 1}, {x, y}, FCParallelize -> True], multsol, Solve2::multsol], Solve2::multsol]; \n $ParallelizeFeynCalc = False; \n res",
+"multsol"}
 };
