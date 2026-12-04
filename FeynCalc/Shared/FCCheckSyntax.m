@@ -63,7 +63,7 @@ checkEinsteinSummation[expr0_, head_]:=
 	Block[{expr=expr0, ex,times,freeLiList,fullLiList,dummyLiList,null1,null2,listExpr},
 
 		If[	!FreeQ[expr, Power],
-			expr = expr /. Power[a_, b_Integer?Positive] /; !FreeQ[a, LorentzIndex] :>
+			expr = expr /. Power[a_, b_Integer?Positive] /; !FreeQ[a, head] :>
 				Apply[times, Table[a, {b}]];
 		];
 
@@ -94,7 +94,7 @@ checkEinsteinSummation[expr0_, head_]:=
 				Which[
 
 					freeLiList=!=getFreeIndices[#,head],
-					Message[FCCheckSyntax::failmsg, "Different number of free indices in ", ex];
+					Message[FCCheckSyntax::failmsg, "Different free indices in ", #];
 					Abort[],
 
 					getMoreThanTwoIndices[#,head]=!={},

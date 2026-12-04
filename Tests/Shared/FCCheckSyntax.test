@@ -31,7 +31,10 @@ Tests`Shared`fcstFCCheckSyntaxLorentz =
 ", "FV[p, mu]^2 + FV[p, nu]^2"},
 {"fcstFCCheckSyntaxLorentz-ID6",
 "CheckAbort[FCCheckSyntax[FV[p,mu]FV[p,mu]+FV[p,nu]FV[p,nu]FV[p,\
-rho]],True]", "True"}
+rho]],True]", "True"},
+{"fcstFCCheckSyntaxLorentz-ID7",
+"Block[{Message = (msg = {##}) &}, CheckAbort[FCCheckSyntax[FV[p,mu]+FV[q,mu]+FV[r,nu]], Null]]; \n Last[msg]",
+"Pair[LorentzIndex[nu], Momentum[r]]"}
 });
 
 Tests`Shared`fcstFCCheckSyntaxCartesian =
@@ -44,13 +47,18 @@ Tests`Shared`fcstFCCheckSyntaxCartesian =
 "CheckAbort[FCCheckSyntax[CV[p,i]CV[p,i]],True]", "CV[p, i]^2"},
 {"fcstFCCheckSyntaxCartesian-ID4",
 "CheckAbort[FCCheckSyntax[CV[p,i]CV[p,i]CV[p,i]],True]",
-"CV[p, i]^3"},
+"True"},
 {"fcstFCCheckSyntaxCartesian-ID5",
 "CheckAbort[FCCheckSyntax[CV[p,i]CV[p,i]+CV[p,j]CV[p,j]],True]",
-"True"},
+"CV[p, i]^2 + CV[p, j]^2"},
 {"fcstFCCheckSyntaxCartesian-ID6",
 "CheckAbort[FCCheckSyntax[CV[p,i]CV[p,i]+CV[p,j]CV[p,j]CV[p,k]],\
-True]", "True"}
+True]", "True"},
+{"fcstFCCheckSyntaxCartesian-ID7",
+"CheckAbort[FCCheckSyntax[CV[p,i]^2+CV[q,j]^2],True]",
+"CV[p, i]^2 + CV[q, j]^2"},
+{"fcstFCCheckSyntaxCartesian-ID8",
+"CheckAbort[FCCheckSyntax[CV[p,i]^3],True]", "True"}
 })
 
 Tests`Shared`fcstFCCheckSyntaxColor =
