@@ -838,7 +838,7 @@ FCProductSplit[expr_, {}, OptionsPattern[]]:=
 	{expr,1};
 
 FCProductSplit[expr_, vars_List /; vars =!= {}, OptionsPattern[]] :=
-	Block[{dummy1,dummy2,exprAsList,pow,free,notfree,list},
+	Block[{dummy1,dummy2,exprAsList,free,notfree},
 
 		If[	!MatchQ[expr,_Times],
 			If[	NTerms[expr,Expand->False] > 1,
@@ -847,22 +847,7 @@ FCProductSplit[expr_, vars_List /; vars =!= {}, OptionsPattern[]] :=
 			];
 		];
 
-		If[	!FreeQ[exprAsList,Power],
-
-			(*
-			Using List instead of list may mess up powers inside functions.
-			We don't want to touch those at all
-			*)
-
-			exprAsList = list@@(expr*dummy1*dummy2);
-			exprAsList /. Power -> pow //. {
-				list[a___,pow[b_,n_Integer?Positive],c___] :> list[a,Sequence@@ConstantArray[b,n],c],
-				list[a___,pow[b_,n_Integer?Negative],c___] :> list[a,Sequence@@ConstantArray[1/b,-n],c]
-			} /. pow -> Power;
-			exprAsList = exprAsList/.list->List,
-
-			exprAsList = List@@(expr*dummy1*dummy2)
-		];
+		exprAsList = List@@(expr*dummy1*dummy2);
 
 
 		free = SelectFree[exprAsList,vars] /. dummy1|dummy2 :> Unevaluated[Sequence[]];
