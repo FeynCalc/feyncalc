@@ -251,7 +251,7 @@ Solve3[eqsRaw_List, vars_List, OptionsPattern[]] :=
 
 					If[!FreeQ2[eqSol[[2]], vars],
 						time2 = AbsoluteTime[];
-						If[	$ParallelizeFeynCalc && optFCParallelize,
+						If[	$ParallelizeFeynCalc && optFCParallelize && !AtomQ[eqSol[[2]]],
 							FCPrint[1, "Solve3: solveRotate: Applying Cancel in parallel.", FCDoControl->optVerbose];
 							eqSol[[2]] = ParallelMap[Cancel[#]&,eqSol[[2]], DistributedContexts->None,
 							Method->"ItemsPerEvaluation" -> Ceiling[N[Length[eqSol[[2]]]/$KernelCount]/10]],
