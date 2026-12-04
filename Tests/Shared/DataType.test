@@ -35,5 +35,7 @@ Tests`Shared`fcstDataType = {
 {"fcstDataType-ID11","$ParallelizeFeynCalc = True; \n FCClearDataTypes[]; \n tmp = {NonCommFreeQ[pdA . pdB], ParallelEvaluate[NonCommFreeQ[pdA . pdB], DistributedContexts -> None]}; \n DataType[pdA, NonCommutative] = True; \n res = {tmp, {NonCommQ[pdA], NonCommFreeQ[pdA . pdB]}, ParallelEvaluate[{NonCommQ[pdA], NonCommFreeQ[pdA . pdB], MemberQ[$NonComm, pdA]}, DistributedContexts -> None]}; \n $ParallelizeFeynCalc = False; \n res",
 "{{True, {True, True}}, {True, False}, {{True, False, True}, {True, False, True}}}"},
 {"fcstDataType-ID12","$ParallelizeFeynCalc = True; \n DataType[pdA, NonCommutative] = False; \n res = {{NonCommQ[pdA], NonCommFreeQ[pdA . pdB]}, ParallelEvaluate[{NonCommQ[pdA], NonCommFreeQ[pdA . pdB], MemberQ[$NonComm, pdA]}, DistributedContexts -> None]}; \n $ParallelizeFeynCalc = False; \n res",
-"{{False, True}, {{False, True, False}, {False, True, False}}}"}
+"{{False, True}, {{False, True, False}, {False, True, False}}}"},
+{"fcstDataType-ID13","{DuplicateFreeQ[$NonComm], ParallelEvaluate[DuplicateFreeQ[$NonComm], DistributedContexts -> None]}",
+"{True, {True, True}}"}
 };

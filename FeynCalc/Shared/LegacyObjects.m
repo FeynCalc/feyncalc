@@ -159,7 +159,6 @@ End[]
 Begin["`LegacyObjects`Private`"];
 
 DeclareNonCommutative[ChiralityProjector];
-DeclareNonCommutative[DiracSpinor];
 DeclareNonCommutative[DiracMatrix];
 DeclareNonCommutative[DiracSlash];
 
@@ -183,7 +182,7 @@ ChiralityProjector[-1, OptionsPattern[]] :=
 	DiracGamma[7]/; OptionValue[FCI];
 
 DiracMatrix[(a:5|6|7), OptionsPattern[]] :=
-	DiracGamma[a]/; OptionValue[FCI] && MatchQ[OptionValue[Dimension],_];
+	DiracGamma[a]/; OptionValue[FCI];
 
 DiracMatrix[a_, OptionsPattern[]] :=
 	DiracGamma[LorentzIndex[a, OptionValue[Dimension]],
