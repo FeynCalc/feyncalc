@@ -77,7 +77,7 @@ FCCompareResults[obtainedResult_List, knownResult_List/;(knownResult==={} || !Op
 			]
 		];
 
-		If[ Length[res1]=!=Length[res2],
+		If[ Length[obtainedResult]=!=Length[knownResult],
 			Message[FCCompareResults::failmsg, "The list of the obtained and the list of the known results are of different lengths."];
 			Abort[]
 		];

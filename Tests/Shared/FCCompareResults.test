@@ -14,5 +14,6 @@
 Tests`Shared`fcstFCCompareResults = {
 {"fcstFCCompareResults-ID1","FCCompareResults[{{D}, {D}}, {{D}, {D}},Function->False]", "True"},
 {"fcstFCCompareResults-ID2","FCCompareResults[{}, {},Function->False]", "True"},
-{"fcstFCCompareResults-ID3","FCCompareResults[{1,2}, {1,2},Function->False]", "True"}
+{"fcstFCCompareResults-ID3","FCCompareResults[{1,2}, {1,2},Function->False]", "True"},
+{"fcstFCCompareResults-ID4","Quiet[Check[CheckAbort[FCCompareResults[{a + b, c}, {a}, Function -> False], True], False, Thread::tdlen], {FCCompareResults::failmsg, Thread::tdlen}]", "True"}
 };
