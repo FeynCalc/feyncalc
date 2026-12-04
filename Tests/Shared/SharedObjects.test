@@ -277,7 +277,11 @@ Tests`Shared`fcstSharedObjectsCheckAbort = {
 {"fcstSharedObjectsCheckAbort-ID23", "CheckAbort[GAE[7],True]", "True"},
 {"fcstSharedObjectsCheckAbort-ID24", "CheckAbort[DiracGamma[5,D-4],True]", "True"},
 {"fcstSharedObjectsCheckAbort-ID25", "CheckAbort[DiracGamma[6,D-4],True]", "True"},
-{"fcstSharedObjectsCheckAbort-ID26", "CheckAbort[DiracGamma[7,D-4],True]", "True"}
+{"fcstSharedObjectsCheckAbort-ID26", "CheckAbort[DiracGamma[7,D-4],True]", "True"},
+{"fcstSharedObjectsCheckAbort-ID27", "CheckAbort[LC[a,b,c][d,e],True]", "True"},
+{"fcstSharedObjectsCheckAbort-ID28", "CheckAbort[LC[a,b,c,d,e],True]", "True"},
+{"fcstSharedObjectsCheckAbort-ID29", "CheckAbort[LCD[a,b,c][d,e],True]", "True"},
+{"fcstSharedObjectsCheckAbort-ID30", "CheckAbort[LCD[a,b,c,d,e],True]", "True"}
 }
 
 Tests`Shared`fcstSharedObjectsBehaviorDiracGamma =

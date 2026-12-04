@@ -2035,16 +2035,20 @@ GSE[x_, y__] :=
 (* ------------------------------------------------------------------------ *)
 
 LC[x___][y___]/; (Length[{x,y}] =!= 4) && (FCPatternFreeQ[{x,y}]) :=
-	Message[LC::argrx, "LC["<>ToString[{x}]<>"]["<>ToString[{y}]<>"]", Length[{x,y}], 4];
+	(Message[LC::argrx, "LC["<>ToString[{x}]<>"]["<>ToString[{y}]<>"]", Length[{x,y}], 4];
+	Abort[]);
 
 LCD[x___][y___]/; (Length[{x,y}] =!= 4) && (FCPatternFreeQ[{x,y}]) :=
-	Message[LCD::argrx, "LCD["<>ToString[{x}]<>"]["<>ToString[{y}]<>"]", Length[{x,y}], 4];
+	(Message[LCD::argrx, "LCD["<>ToString[{x}]<>"]["<>ToString[{y}]<>"]", Length[{x,y}], 4];
+	Abort[]);
 
 LC[x___]/; (Length[{x}] > 4) && (FCPatternFreeQ[{x}]) :=
-	Message[LC::argrx, "LC["<>ToString[{x}]<>"]", Length[{x}], 4];
+	(Message[LC::argrx, "LC["<>ToString[{x}]<>"]", Length[{x}], 4];
+	Abort[]);
 
 LCD[x___]/; (Length[{x}] > 4) && (FCPatternFreeQ[{x}]) :=
-	Message[LCD::argrx, "LCD["<>ToString[{x}]<>"]", Length[{x}], 4];
+	(Message[LCD::argrx, "LCD["<>ToString[{x}]<>"]", Length[{x}], 4];
+	Abort[]);
 
 LC[___,mu_,___,mu_,___][___]:=
 	0;
