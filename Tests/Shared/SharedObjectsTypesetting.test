@@ -7287,7 +7287,10 @@ Momentum[nb, D]]], TraditionalForm]",
 "SubscriptBox[FormBox[RowBox[{FormBox[FormBox[\"p\", \
 TraditionalForm], TraditionalForm], FormBox[\"\\\"\[CenterDot]\\\"\", \
 TraditionalForm], FormBox[FormBox[\"q\", TraditionalForm], \
-TraditionalForm]}], TraditionalForm], \"\[Perpendicular]\"]"}
+TraditionalForm]}], TraditionalForm], \"\[Perpendicular]\"]"},
+{"fcstSharedObjectsTypesetting-ID811",
+"MakeBoxes[PCHN[PauliXi[Complex[0, -1]], PauliEtaC[Complex[0, 1]]], TraditionalForm]",
+"FormBox[RowBox[{\"(\", FormBox[SuperscriptBox[\"\[Xi]\", \"\[Dagger]\"], TraditionalForm], \".\", FormBox[SubscriptBox[\"\[Eta]\", \"c\"], TraditionalForm], \")\"}], TraditionalForm]"}
 });
 
 Tests`Shared`fcstSharedObjectsTypesettingNr =

@@ -562,7 +562,7 @@ PauliChain /:
 		SubscriptBox[RowBox[{"(",ToBoxes[a,TraditionalForm],")"}],TBox[ind]];
 PCHN /:
 	MakeBoxes[ PCHN[a : (PauliXi[Complex[0, -1]] | PauliEta[Complex[0, -1]] | PauliEtaC[Complex[0, -1]]),b_/;
-		!MemberQ[{PauliXi,PauliEta},Head[b]]], TraditionalForm ]:=
+		!MemberQ[{PauliXi,PauliEta,PauliEtaC},Head[b]]], TraditionalForm ]:=
 		ToBoxes[PauliChain[a,PauliIndex[b]], TraditionalForm];
 
 (* U_i or V_i *)
