@@ -51,7 +51,6 @@ Begin["`Collect2`Private`"];
 
 Options[Collect2] = {
 	Denominator 				-> False,
-	Dot 						-> False,
 	Expanding 					-> True,
 	FCFactorOut 				-> 1,
 	FCVerbose 					-> False,
@@ -123,9 +122,9 @@ Collect2[x_, z__, y_, opts:OptionsPattern[]] :=
 	Collect2[x, {z,y}, opts] /; (Head[y]=!=List && !OptionQ[y] && Head[x]=!=List && !OptionQ[x]);
 
 Collect2[expr_/; !MemberQ[{List,Equal},Head[expr]], vv_List/; (!OptionQ[vv] || vv==={}), opts:OptionsPattern[]] :=
-	Block[{monomList,ru,ex,holdForm2,factoring,optIsolateNames,tog,fr0,frx,lin,tv={},mp,monomialHead,cd,co,dde,
-		new = 0, unity,res,compCON,ccflag = False, factor,expanding, times,time,time0, sparseArray, tmp,
-		null1,null2,coeffArray,tvm,coeffHead,optIsolateFast,tempIso,factorOut, monomRepRule={}, coeffs,
+	Block[{monomList,ex,holdForm2,factoring,optIsolateNames,tog,fr0,frx,lin,tv={},monomialHead,cd,dde,
+		new = 0, unity,res,compCON,ccflag = False, factor,expanding,time, sparseArray,
+		null1,null2,coeffArray,tvm,optIsolateFast,tempIso,factorOut, monomRepRule={}, coeffs,
 		nonAtomicMonomials,optHead,firstHead,secondHead=Null,optInitialFunction,numerator,denominator,
 		optNumerator, optFactoringDenominator, optTimeConstrained, ident, optVerbose,optFCParallelize, frh},
 
@@ -166,14 +165,6 @@ Collect2[expr_/; !MemberQ[{List,Equal},Head[expr]], vv_List/; (!OptionQ[vv] || v
 			firstHead 	= optHead
 		];
 
-		Which[
-			OptionValue[Dot] === True,
-			times = Dot,
-			OptionValue[Dot] === False,
-			times = Times,
-			True,
-			times = OptionValue[Dot]
-		];
 
 		Switch[factoring,
 			False,
@@ -414,8 +405,6 @@ Collect2[expr_/; !MemberQ[{List,Equal},Head[expr]], vv_List/; (!OptionQ[vv] || v
 		FCPrint[1, "Collect2: Putting res togehter.", FCDoControl->optVerbose];
 		res = ((new + lin) /. holdForm2[ka_][j_] -> holdForm[ka[j]] /.	frx->Plus);
 		FCPrint[1, "Collect2: Done putting res togehter, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
-
-		FCPrint[1, "Collect2: Done releasing tempIso, timing: ", N[AbsoluteTime[] - time, 4], FCDoControl->optVerbose];
 
 		If[ccflag,
 			res = res /. compCON -> ComplexConjugate
