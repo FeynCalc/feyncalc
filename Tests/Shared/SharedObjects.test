@@ -921,7 +921,7 @@ I (CartesianMomentum[p1, D - 1] + 2 CartesianMomentum[q, D - 1])]",
 "-CartesianPair[CartesianMomentum[p1, -1 + D] + 2*CartesianMomentum[q, -1 + D], CartesianMomentum[p1, -1 + D] + 2*CartesianMomentum[q, -1 + D]]"},
 {"fcstSharedObjectsBehavior-ID292", "CartesianPair[I CartesianIndex[a],
 I (CartesianMomentum[p1, D - 1] + 2 CartesianMomentum[q, D - 1])]",
-"-CartesianPair[CartesianIndex[a], CartesianMomentum[p1, -1 + D] + 2*CartesianMomentum[q, -1 + D]]"},
+"I*CartesianPair[I*CartesianIndex[a], CartesianMomentum[p1, -1 + D] + 2*CartesianMomentum[q, -1 + D]]"},
 {"fcstSharedObjectsBehavior-ID293", "TemporalPair[0, x]", "0"},
 {"fcstSharedObjectsBehavior-ID294", "TemporalPair[n TemporalMomentum[p], x]", "n TemporalPair[ TemporalMomentum[p], x]"},
 {"fcstSharedObjectsBehavior-ID295", "FCPartialD[(1)]", "1"},
@@ -1035,7 +1035,13 @@ Momentum[nb]]", "0"},
 {"fcstSharedObjectsBehavior-ID388", "LCD[mu,mu][p1,p2]",
 "0"},
 {"fcstSharedObjectsBehavior-ID389", "LCD[mu,nu][p2,p2]",
-"0"}
+"0"},
+{"fcstSharedObjectsBehavior-ID390", "Head[CartesianPair[3 CartesianIndex[i], CartesianIndex[j]]]",
+"CartesianPair"},
+{"fcstSharedObjectsBehavior-ID391", "Head[CartesianPair[I CartesianIndex[i], CartesianIndex[j]]]",
+"CartesianPair"},
+{"fcstSharedObjectsBehavior-ID392", "CartesianPair[3 CartesianMomentum[p], CartesianIndex[j]]",
+"3 CartesianPair[CartesianIndex[j], CartesianMomentum[p]]"}
 }
 
 Tests`Shared`fcstSharedObjectsDiracIndex =

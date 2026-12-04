@@ -2772,10 +2772,10 @@ CartesianPair[n_ x_CartesianMomentum, y_] :=
 	n CartesianPair[x, y];
 
 CartesianPair[n_Integer x_,y_] :=
-	n CartesianPair[x, y]/; !MemberQ[{CartesianIndex,ExplicitLorentzIndex},x]
+	n CartesianPair[x, y]/; !MemberQ[{CartesianIndex,ExplicitLorentzIndex},Head[x]]
 
 CartesianPair[n_Complex x_,y_] :=
-	n CartesianPair[x, y]/; !MemberQ[{CartesianIndex,ExplicitLorentzIndex},x]
+	n CartesianPair[x, y]/; !MemberQ[{CartesianIndex,ExplicitLorentzIndex},Head[x]]
 
 CartesianPair[(a : CartesianIndex | CartesianMomentum)[x_, _Symbol-1], (b : CartesianIndex | CartesianMomentum)[y_]] :=
 	CartesianPair[a[x], b[y]];
