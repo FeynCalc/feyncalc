@@ -701,7 +701,7 @@ FCCheckVersion[major_Integer?NonNegative, minor_Integer?NonNegative, build_Integ
 		ToString[major]<>"."<> ToString[minor]<>"."<> ToString[build]<>".";
 		{a, b, c} = ToExpression[StringSplit[$FeynCalcVersion, "."]];
 
-		If[	FromDigits[{a,b,c}] < FromDigits[{major,minor,build}],
+		If[	a < major || (a === major && (b < minor || (b === minor && c < build))),
 			If[	($FrontEnd === Null || $Notebooks===False),
 				Print[str];
 				Quit[],

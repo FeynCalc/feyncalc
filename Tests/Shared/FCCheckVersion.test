@@ -1,0 +1,35 @@
+
+
+(* :Title: FCCheckVersion.test													*)
+
+(*
+	This software is covered by the GNU General Public License 3.
+	Copyright (C) 1990-2026 Rolf Mertig
+	Copyright (C) 1997-2026 Frederik Orellana
+	Copyright (C) 2014-2026 Vladyslav Shtabovenko
+*)
+
+(* :Summary:  Framework independent unit tests for FCCheckVersion				*)
+
+(* ------------------------------------------------------------------------ *)
+
+Tests`Shared`fcstFCCheckVersion = {
+{"fcstFCCheckVersion-ID1",
+"Block[{$FeynCalcVersion = \"10.1.10\", $FrontEnd = Null, Print, Quit = Function[Throw[\"tooOld\"]]}, Catch[FCCheckVersion[10, 2, 0]]]",
+"\"tooOld\""},
+{"fcstFCCheckVersion-ID2",
+"Block[{$FeynCalcVersion = \"10.1.10\", $FrontEnd = Null, Print, Quit = Function[Throw[\"tooOld\"]]}, Catch[FCCheckVersion[9, 3, 10]]]",
+"Null"},
+{"fcstFCCheckVersion-ID3",
+"Block[{$FeynCalcVersion = \"10.1.10\", $FrontEnd = Null, Print, Quit = Function[Throw[\"tooOld\"]]}, Catch[FCCheckVersion[10, 1, 10]]]",
+"Null"},
+{"fcstFCCheckVersion-ID4",
+"Block[{$FeynCalcVersion = \"9.3.1\", $FrontEnd = Null, Print, Quit = Function[Throw[\"tooOld\"]]}, Catch[FCCheckVersion[10, 0, 0]]]",
+"\"tooOld\""},
+{"fcstFCCheckVersion-ID5",
+"Block[{$FeynCalcVersion = \"10.2.2\", $FrontEnd = Null, Print, Quit = Function[Throw[\"tooOld\"]]}, Catch[FCCheckVersion[10, 2, 3]]]",
+"\"tooOld\""},
+{"fcstFCCheckVersion-ID6",
+"Block[{$FeynCalcVersion = \"10.10.0\", $FrontEnd = Null, Print, Quit = Function[Throw[\"tooOld\"]]}, Catch[FCCheckVersion[10, 9, 20]]]",
+"Null"}
+};
