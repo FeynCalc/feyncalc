@@ -19,5 +19,21 @@ Tests`Shared`fcstDataType = {
 {"fcstDataType-ID3","DataType[z, FCVariable] = True; \n tmp=FCI[FAD[q - z p]]; \n DataType[z, FCVariable] = True; \n tmp",
 "FeynAmpDenominator[PropagatorDenominator[-z Momentum[p, D] + Momentum[q, D], 0]]"},
 {"fcstDataType-ID4","DataType[z, FCVariable] = True; \n tmp=FCI[SFAD[{{0, (z p).q}}]]; \n DataType[z, FCVariable] = True; \n tmp",
-"FeynAmpDenominator[StandardPropagatorDenominator[0, z Pair[Momentum[p, D], Momentum[q, D]], 0, {1, 1}]]"}
+"FeynAmpDenominator[StandardPropagatorDenominator[0, z Pair[Momentum[p, D], Momentum[q, D]], 0, {1, 1}]]"},
+{"fcstDataType-ID5","ClearAll[ncA, ncB]; \n r1 = {NonCommQ[ncA], NonCommFreeQ[ncA], NonCommFreeQ[ncA.ncB], NonCommFreeQ[f[ncA]], NonCommFreeQ[{ncA, 2 ncA}]}; \n DataType[ncA, NonCommutative] = True; \n {r1, NonCommQ[ncA], NonCommFreeQ[ncA], NonCommFreeQ[ncA.ncB], NonCommFreeQ[f[ncA]], NonCommFreeQ[{ncA, 2 ncA}], MemberQ[$NonComm, ncA], DataType[ncA, NonCommutative]}",
+"{{False, True, True, True, True}, True, False, False, False, False, True, True}"},
+{"fcstDataType-ID6","DataType[ncA, NonCommutative] = False; \n {NonCommQ[ncA], NonCommFreeQ[ncA], NonCommFreeQ[ncA.ncB], NonCommFreeQ[f[ncA]], NonCommFreeQ[{ncA, 2 ncA}], MemberQ[$NonComm, ncA], DataType[ncA, NonCommutative]}",
+"{False, True, True, True, True, False, False}"},
+{"fcstDataType-ID7","Table[DataType[ncA, NonCommutative] = b; {NonCommQ[ncA], NonCommFreeQ[ncA], NonCommFreeQ[2 ncA.ncB], DataType[ncA, NonCommutative]}, {b, {True, False, True, False}}]",
+"{{True, False, False, True}, {False, True, True, False}, {True, False, False, True}, {False, True, True, False}}"},
+{"fcstDataType-ID8","DataType[ncA, NonCommutative] = True; \n {DotSimplify[ncA.(2 ncB).ncA - ncB ncA.ncA], DotSimplify[ncA.ncB - ncB.ncA]}",
+"{ncB*ncA . ncA, 0}"},
+{"fcstDataType-ID9","DataType[ncA, ncB, NonCommutative] = True; \n {DotSimplify[ncA.ncB - ncB.ncA], DotSimplify[ncA.(2 ncB).ncA], NonCommQ[ncB], NonCommFreeQ[ncA + ncB]}",
+"{ncA . ncB - ncB . ncA, 2*ncA . ncB . ncA, True, False}"},
+{"fcstDataType-ID10","DataType[ncA, ncB, NonCommutative] = False; \n {DotSimplify[ncA.ncB - ncB.ncA], DotSimplify[ncA.(2 ncB).ncA], NonCommQ[ncA], NonCommQ[ncB], NonCommFreeQ[ncA.ncB], Intersection[$NonComm, {ncA, ncB}]}",
+"{0, 2*ncA^2*ncB, False, False, True, {}}"},
+{"fcstDataType-ID11","$ParallelizeFeynCalc = True; \n FCClearDataTypes[]; \n tmp = {NonCommFreeQ[pdA . pdB], ParallelEvaluate[NonCommFreeQ[pdA . pdB], DistributedContexts -> None]}; \n DataType[pdA, NonCommutative] = True; \n res = {tmp, {NonCommQ[pdA], NonCommFreeQ[pdA . pdB]}, ParallelEvaluate[{NonCommQ[pdA], NonCommFreeQ[pdA . pdB], MemberQ[$NonComm, pdA]}, DistributedContexts -> None]}; \n $ParallelizeFeynCalc = False; \n res",
+"{{True, {True, True}}, {True, False}, {{True, False, True}, {True, False, True}}}"},
+{"fcstDataType-ID12","$ParallelizeFeynCalc = True; \n DataType[pdA, NonCommutative] = False; \n res = {{NonCommQ[pdA], NonCommFreeQ[pdA . pdB]}, ParallelEvaluate[{NonCommQ[pdA], NonCommFreeQ[pdA . pdB], MemberQ[$NonComm, pdA]}, DistributedContexts -> None]}; \n $ParallelizeFeynCalc = False; \n res",
+"{{False, True}, {{False, True, False}, {False, True, False}}}"}
 };

@@ -180,9 +180,6 @@ DataType /:
 				setDataType[exp, type, bool]
 		];
 
-		setDataType[exp, type, bool];
-		FCPrint[1,"DataType: Setting DataType value on value on the main kernel. ", FCDoControl->dtVerbose];
-
 		bool
 	];
 
@@ -214,7 +211,7 @@ setDataType[exp_,type_,bool_]:=
 (* Setting DataType[x,NonCommutative]=True or DataType[x,NonCommutative]=False
 	updates $NonComm and NonCommFreeQ *)
 setDataTypeNonCommutative[exp_, bool_]:=
-	Block[{ndt, ndf, dt, ncq, nnt, nnf, downvalues, hp, dvals, tmp},
+	Block[{ndt, ndf, dt, hp, dvals, tmp},
 
 		If[	bool,
 			(* True *)
@@ -253,35 +250,22 @@ setDataTypeNonCommutative[exp_, bool_]:=
 			]
 		];
 
-		nnt = (RuleDelayed @@ {hp[ncq[exp]], True}) /. ncq -> NonCommFreeQ;
-		nnf = (RuleDelayed @@ {HoldPattern @@ {ncq[exp]}, False}) /. ncq -> NonCommQ;
-
 		(* 	Careful, the downvalues of NonCommFreeQ and NonCommQ swell up a lot due to
 			the memoization of those function. So one should avoid modifying them unless
-			absolutely necessary. *)
+			absolutely necessary. Here we only remove the memoized values that involve exp,
+			they will be recomputed on the next call. Reading and setting the downvalues
+			is expensive, so we do each of them only once. *)
 
 		(* Update NonCommFreeQ *)
-		If[	!FreeQ[DownValues[NonCommFreeQ],exp],
-			dvals = DownValues[NonCommFreeQ];
-			If[	bool,
-				(*True*)
-				set[downvalues[NonCommFreeQ],Prepend[SelectFree[dvals, exp], nnf]] /. {set :> Set, downvalues :> DownValues},
-
-				(*False*)
-				set[downvalues[NonCommFreeQ],Prepend[SelectFree[dvals, exp], nnt]] /. {set :> Set, downvalues :> DownValues}
-			]
+		dvals = DownValues[NonCommFreeQ];
+		If[	!FreeQ[dvals, exp],
+			DownValues[NonCommFreeQ] = Delete[dvals, List /@ Union[First /@ Position[dvals, exp]]]
 		];
 
 		(* Update NonCommQ *)
-		If[	!FreeQ[DownValues[NonCommQ],exp],
-			dvals = DownValues[NonCommQ];
-			If[	bool,
-				(*True*)
-				set[downvalues[NonCommQ],Prepend[SelectFree[dvals, exp], nnt]] /. {set :> Set, downvalues :> DownValues},
-
-				(*False*)
-				set[downvalues[NonCommQ],Prepend[SelectFree[dvals, exp], nnf]] /. {set :> Set, downvalues :> DownValues}
-			]
+		dvals = DownValues[NonCommQ];
+		If[	!FreeQ[dvals, exp],
+			DownValues[NonCommQ] = Delete[dvals, List /@ Union[First /@ Position[dvals, exp]]]
 		];
 
 		(* If we are in the parallel mode and on the master kernel, need to check whether these values have already been set on subkernels*)
@@ -299,7 +283,7 @@ setDataTypeNonCommutative[exp_, bool_]:=
 (* Setting DataType[x,FCTensor]=True or DataType[x,FCTensor]=False
 	updates $FCTensorList *)
 setDataTypeFCTensor[exp_, bool_]:=
-	Block[{ndt, ndf, dt, ncq, nnn, nnt, set, downvalues, hp},
+	Block[{ndt, ndf, dt, hp},
 
 		If[	bool,
 			(* True *)
