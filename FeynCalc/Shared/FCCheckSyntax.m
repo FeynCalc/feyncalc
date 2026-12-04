@@ -56,11 +56,8 @@ getFreeIndices[ex_, head_]:=
 getMoreThanTwoIndices[ex_, head_]:=
 	Cases[ex, Blank[head], Infinity]//ReplaceAll[#, head[z_, ___] :> z] & // Tally // Cases[#, {z_, n_}/;(n>2) :> z] &;
 
-getAllIndices[ex_, head_]:=
-	Cases[ex, Blank[head], Infinity] // DeleteDuplicates // Sort // ReplaceAll[#, head[z_, ___] :> z] & // DeleteDuplicates // Sort
-
 checkEinsteinSummation[expr0_, head_]:=
-	Block[{expr=expr0, ex,times,freeLiList,fullLiList,dummyLiList,null1,null2,listExpr},
+	Block[{expr=expr0, ex,times,freeLiList,listExpr},
 
 		If[	!FreeQ[expr, Power],
 			expr = expr /. Power[a_, b_Integer?Positive] /; !FreeQ[a, head] :>
@@ -79,13 +76,7 @@ checkEinsteinSummation[expr0_, head_]:=
 		(* List of the free indices *)
 		freeLiList = getFreeIndices[ex,head];
 
-		(* List of all indices that appear in the expression *)
-		fullLiList = getAllIndices[ex,head];
-
-		(* List of all dummy Lorentz indices that appear in the expression *)
-		dummyLiList = Complement[fullLiList, freeLiList];
-
-		(* Check that there is only one dsHead per term and no nested dsHeads *)
+		(* Check that all terms have the same free indices and that no index appears more than twice *)
 
 			Scan[
 				(
@@ -132,8 +123,7 @@ nonComCheck[ex_,head_,powerHead_,timesHead_]:=
 	];
 
 FCCheckSyntax[expr_, OptionsPattern[]] :=
-	Block[{fullLiList, freeLiList, ex, times, i, sel, sel2, tmp, timesGamma, timesSUNT,
-		timesSigma,dotHold},
+	Block[{ex, times, timesGamma, timesSUNT, timesSigma, dotHold},
 
 
 		FCPrint[1, "FCCheckSyntax: Entering."];
@@ -143,11 +133,6 @@ FCCheckSyntax[expr_, OptionsPattern[]] :=
 			ex = FCI[expr],
 			ex = expr
 		];
-		(*
-		If[	!FreeQ[expr,DOT] && OptionValue[DotExpand],
-			ex = DotExpand[ex]
-		];*)
-
 		If[	!FreeQ[expr,DOT] && OptionValue[DotSimplify],
 			ex = DotSimplify[ex]
 		];
