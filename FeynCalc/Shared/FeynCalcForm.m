@@ -42,9 +42,6 @@ hold::usage="";
 
 FCF = FeynCalcForm;
 
-bra = "(";
-ket = ")";
-
 Options[FeynCalcForm] = {FinalSubstitutions -> {}};
 
 (* for future changes ... *)
@@ -100,9 +97,6 @@ timefix[n_]:=
 		3569<n<36000, tim[N[n/3600,2], "h"],
 		36000<n,      tim[N[n/3600,4], "h"]
 	];
-
-sunfuser[a_,b_,c_,___]:=
-	fsunU[a, b, c]/.fsunU->"f";
 
 sumst[x_Plus]:=
 	SequenceForm["(",x,")"];
@@ -175,14 +169,6 @@ ditr[x_,___] :=
 
 fdprop[a__] :=
 	1 / denfa[hold[a]];
-compind[a_] :=
-	If[	Head[a] === Symbol,
-		StringJoin[ToString[a],"*"],
-		a * "*"
-	];
-
-myscriptsbox[x_] := x;
-
 
 epsd[a___, (b_/;(Head[b] ===LorentzIndex) || (Head[b] === Momentum))[c_,di_], d___] :=
 	Subscript["eps", di // diF][a,b[c,di],d];
@@ -229,12 +215,12 @@ feynCalcForm[x_,opt___Rule]:=
 				{Pair[ LorentzIndex[v_],LorentzIndex[w_] ] :> "g"[v, w],
 				Pair[ LorentzIndex[v_,di_],LorentzIndex[w_,di_] ] :>
 					(Subscript["g", di // diF][v, w])} /.
+				Pair[ Momentum[v_,di_Symbol-4],Momentum[w_,di_Symbol-4] ] :>
+					Subscript[(SequenceForm@@Flatten[{"(",v//sumst ,{"."},w//sumst,")"}]), (di-4)//diF]/.
 				Pair[ Momentum[v_,___],Momentum[v_,___] ] :>
 					v^2 /.
 				Pair[ Momentum[v_,___],Momentum[w_,___] ] :>
 					(SequenceForm@@Flatten[ {v//sumst ,{"."},w//sumst} ]) /.
-				Pair[ Momentum[v_,di_Symbol-4],Momentum[w_,di_Symbol-4] ] :>
-					Subscript[(SequenceForm@@Flatten[{"(",v//sumst ,{"."},w//sumst,")"}]), di//diF]/.
 				Pair[ LorentzIndex[w_,___],Momentum[Subscript[v_,s_],___ ]]:>
 					(SequenceForm@@Flatten[ {sumst[v[s]],"[",w,"]"} ]) /.
 				Pair[ LorentzIndex[w_, ___],Momentum[v_, ___] ] :>

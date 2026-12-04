@@ -76,5 +76,11 @@ Tests`Shared`fcstFeynCalcForm = {
 "Subscript[\"gs\", D][p]"},
 {"fcstFeynCalcForm-ID21",
 "FeynCalcForm[FCI[GSE[p]]]",
-"Subscript[\"gs\", \"D-4\"][p]"}
+"Subscript[\"gs\", \"D-4\"][p]"},
+{"fcstFeynCalcForm-ID22",
+"FeynCalcForm[FCI[SPE[p, q]]]",
+"Subscript[SequenceForm[\"(\", p, \".\", q, \")\"], \"D-4\"]"},
+{"fcstFeynCalcForm-ID23",
+"FeynCalcForm[FCI[SPE[p, p]]]",
+"Subscript[SequenceForm[\"(\", p, \".\", p, \")\"], \"D-4\"]"}
 };
