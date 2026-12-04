@@ -356,7 +356,7 @@ diracS[n_Integer x_ndot, opts:OptionsPattern[]]:=
 diracS[x_ndot,opts:OptionsPattern[]] := Expand[ (diracS[#,opts]& /@ x) ]/.ndot->DOT;
 (*   pull out a common numerical factor *)
 diracS[x_, OptionsPattern[]] :=
-	Block[{dtemp,dix,eins,numf,resd},
+	Block[{dix,eins,numf,resd},
 		dix = Factor2[ eins Expand[x]];
 		numf = NumericalFactor[dix];
 		resd = numf DiracGamma[ Momentum[Cancel[(dix/.eins->1)/numf],
@@ -417,7 +417,7 @@ paIndex[a: (_PauliXi | _PauliEta | _PauliEtaC)]:=
 	a;
 
 paIndex[a_]:=
-	PauliIndex[a/.PauliIndex->Identity]/;!MemberQ[Head[a],{PauliXi,PauliEta}]
+	PauliIndex[a/.PauliIndex->Identity]/;!MemberQ[{PauliXi,PauliEta,PauliEtaC},Head[a]]
 
 pchn[a: (_PauliXi | _PauliEta | _PauliEtaC),b_]:=
 	(
@@ -782,13 +782,6 @@ lcl[{x___},{y___}]:=
 
 lcdl[{x___},{y___}]:=
 	(Eps@@Join[Map[LorentzIndex[#, D]& ,{x}], Map[Momentum[#, D]& ,{y}]]/;	Length[Join[{x},{y}]]===4);
-
-clcl[{x___},{y___}]:=
-	(Eps@@Join[CartesianIndex/@{x}, CartesianMomentum/@{y}]/;	Length[Join[{x},{y}]]===3);
-
-clcdl[{x___},{y___}]:=
-	(Eps@@Join[Map[CartesianIndex[#, D-1]& ,{x}], Map[CartesianMomentum[#, D-1]& ,{y}]]/; Length[Join[{x},{y}]]===3);
-
 
 clcl[{x___},{y___}]:=
 	(Eps@@Join[CartesianIndex/@{x}, CartesianMomentum/@{y}]/;	Length[Join[{x},{y}]]===3);
