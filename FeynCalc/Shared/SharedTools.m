@@ -871,7 +871,7 @@ FCProductSplit[expr_, vars_List /; vars =!= {}, OptionsPattern[]] :=
 		free 	= Times@@free;
 		notfree = Times@@notfree;
 
-		If[ Factor[free*notfree - expr] || ! FreeQ2[free, vars],
+		If[ !PossibleZeroQ[free*notfree - expr] || !FreeQ2[free, vars],
 			Message[FCProductSplit::failmsg, "Error! Splitting" <>ToString[expr,InputForm]<> " w.r.t " <>ToString[vars,InputForm]<> " failed!"];
 			Abort[]
 		];
