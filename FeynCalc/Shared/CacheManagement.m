@@ -112,7 +112,7 @@ FCUseCache[fcFunc_, args_List, opts_List: {}] :=
 				relevantDownValuesAssociation = Append[relevantDownValuesAssociation,{hashValue -> currentDownValues}],
 
 				If[	hashedDownValues=!=currentDownValues,
-					Message[FCUseCache::fail,"Detected a hash collision for " <> fcFunc];
+					Message[FCUseCache::fail,"Detected a hash collision for " <> ToString[fcFunc]];
 					Abort[]
 				];
 			];
