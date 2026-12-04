@@ -8,7 +8,7 @@
 
 
 (* ::Text:: *)
-(*`FeynCalcForm[expr]` changes the printed output to a an easy-to-read form. It allows a readable output also when running a terminal based Mathematica session. Whether the result of `FeynCalcForm[expr]` is displayed or not, depends on the setting of `$PrePrint`.*)
+(*`FeynCalcForm[expr]` changes the printed output to an easy-to-read form. It allows a readable output also when running a terminal based Mathematica session. Whether the result of `FeynCalcForm[expr]` is displayed or not, depends on the setting of `$PrePrint`.*)
 
 
 (* ::Text:: *)
